@@ -925,41 +925,131 @@ footer {
 
 
   <!-- 未來可期：紀念日、共同故事與願望 -->
-  <section class="page" id="future">
-    <div class="eyebrow">OUR FUTURE</div>
-    <h1>✨ 未來可期</h1>
-    <p class="intro">把走過的日子與想去的未來，都收藏在這裡。</p>
 
-    <div class="diary-list">
-      <h2>♡ 重要日子</h2>
-      <div id="future-calendar">
-        <div class="placeholder">
-          ♡<br>
-          這裡會放置月曆與重要紀念日。
-        </div>
+<!-- 未來可期：紀念日、共同故事與願望 -->
+<section class="page" id="future">
+  <div class="eyebrow">OUR FUTURE</div>
+  <h1>✨ 未來可期</h1>
+  <p class="intro">把走過的日子與想去的未來，都收藏在這裡。</p>
+
+  <!-- 重要日子 -->
+  <div class="diary-list future-panel">
+    <h2>📅 重要的日子</h2>
+    <p class="future-description">
+      收藏每一個值得期待的日子。
+    </p>
+
+    <details class="diary-form future-add-panel">
+      <summary>♡ 新增重要日子</summary>
+
+      <input
+        type="text"
+        id="calendar-title"
+        placeholder="紀念日、生日或約會名稱"
+      >
+
+      <input type="date" id="calendar-date">
+
+      <textarea
+        id="calendar-content"
+        placeholder="關於這一天的小備註..."
+        rows="2"
+      ></textarea>
+
+      <button type="button" id="calendar-submit">
+        收藏這一天 ♡
+      </button>
+
+      <p id="calendar-message"></p>
+    </details>
+
+    <div id="future-calendar">
+      <div class="placeholder">
+        ♡<br>
+        還沒有重要日子，來新增第一個吧！
       </div>
     </div>
+  </div>
 
-    <div class="diary-list">
-      <h2>♡ 我們的故事</h2>
-      <div id="future-timeline">
-        <div class="placeholder">
-          ♡<br>
-          記錄我們一起經歷的重要時刻。
-        </div>
+  <!-- 我們的故事 -->
+  <div class="diary-list future-panel">
+    <h2>♡ 我們的故事</h2>
+    <p class="future-description">
+      把平凡的日子，寫成我們的故事。
+    </p>
+
+    <details class="diary-form future-add-panel">
+      <summary>♡ 新增一段故事</summary>
+
+      <input
+        type="text"
+        id="timeline-title"
+        placeholder="為這段回憶取個名字"
+      >
+
+      <input type="date" id="timeline-date">
+
+      <textarea
+        id="timeline-content"
+        placeholder="那一天，我們..."
+        rows="4"
+      ></textarea>
+
+      <button type="button" id="timeline-submit">
+        收藏這段回憶 ♡
+      </button>
+
+      <p id="timeline-message"></p>
+    </details>
+
+    <div id="future-timeline">
+      <div class="placeholder">
+        ♡<br>
+        屬於我們的故事，正在慢慢累積。
       </div>
     </div>
+  </div>
 
-    <div class="diary-list">
-      <h2>♡ 未來願望清單</h2>
-      <div id="future-wishlist">
-        <div class="placeholder">
-          ♡<br>
-          收藏想一起完成的事情、想去的地方，以及未來的小目標。
-        </div>
+  <!-- 未來願望清單 -->
+  <div class="diary-list future-panel">
+    <h2>☁️ 一起完成的願望</h2>
+    <p class="future-description">
+      慢慢地，把想做的事情變成回憶。
+    </p>
+
+    <details class="diary-form future-add-panel">
+      <summary>♡ 新增共同願望</summary>
+
+      <input
+        type="text"
+        id="wishlist-title"
+        placeholder="想和對方一起完成的事情"
+      >
+
+      <textarea
+        id="wishlist-content"
+        placeholder="關於這個願望的小小想像..."
+        rows="2"
+      ></textarea>
+
+      <button type="button" id="wishlist-submit">
+        收藏這個願望 ♡
+      </button>
+
+      <p id="wishlist-message"></p>
+    </details>
+
+    <div id="wishlist-progress"></div>
+
+    <div id="future-wishlist">
+      <div class="placeholder">
+        ♡<br>
+        還有好多事情，等著我們一起完成。
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
 </main>
 
 
