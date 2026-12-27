@@ -1072,11 +1072,123 @@ footer {
     <p class="intro">生活是久處不厭。<br></p>
 
     <div class="counter">
-      <span>我們的日常紀錄</span>
-      <strong id="love-days">計算中...</strong>
-      <span>相愛相殺已經 <span id="love-days-text">計算中</span> 天了 ♡</span>
+
+<!-- 咪與汪：雙人心動面板 -->
+<div class="couple-counter">
+
+  <div class="couple-row">
+
+    <!-- 咪的頭貼 -->
+    <div class="couple-person">
+      <div class="couple-avatar mimi">
+        <span id="mimi-avatar-placeholder">咪</span>
+        <img id="mimi-avatar" alt="咪的頭貼" hidden>
+      </div>
+
+      <div class="couple-name">咪</div>
+
+      <button type="button"
+        id="mimi-avatar-button"
+        class="avatar-change auth-hidden">
+        更換頭貼
+      </button>
     </div>
+
+    <!-- 中間的心電圖 -->
+    <div class="couple-progress">
+
+      <div class="heartbeat-track">
+        <svg viewBox="0 0 240 65"
+          xmlns="http://www.w3.org/2000/svg">
+
+          <defs>
+            <linearGradient id="heartbeat-gradient">
+              <stop offset="0%" stop-color="#9CBBDD"/>
+              <stop offset="100%" stop-color="#B5A8DB"/>
+            </linearGradient>
+
+            <clipPath id="heartbeat-clip">
+              <rect id="heartbeat-fill"
+                x="0" y="0"
+                width="0" height="65"/>
+            </clipPath>
+          </defs>
+
+          <path
+            class="heartbeat-base"
+            d="M5 33 H35 L43 24 L51 42 L61 7
+            L73 56 L84 33 H110 L118 24
+            L126 42 L136 7 L148 56 L159 33
+            H185 L193 24 L201 42 L211 7
+            L223 56 L232 33 H235"
+          />
+
+          <g clip-path="url(#heartbeat-clip)">
+
+            <path
+              class="heartbeat-active"
+              d="M5 33 H35 L43 24 L51 42 L61 7
+              L73 56 L84 33 H110 L118 24
+              L126 42 L136 7 L148 56 L159 33
+              H185 L193 24 L201 42 L211 7
+              L223 56 L232 33 H235"
+            />
+
+            <path
+              class="heartbeat-light"
+              d="M5 33 H35 L43 24 L51 42 L61 7
+              L73 56 L84 33 H110 L118 24
+              L126 42 L136 7 L148 56 L159 33
+              H185 L193 24 L201 42 L211 7
+              L223 56 L232 33 H235"
+            />
+
+          </g>
+
+        </svg>
+      </div>
+
+      <strong id="love-days">計算中...</strong>
+
+    </div>
+
+    <!-- 汪的頭貼 -->
+    <div class="couple-person">
+      <div class="couple-avatar wang">
+        <span id="wang-avatar-placeholder">汪</span>
+        <img id="wang-avatar" alt="汪的頭貼" hidden>
+      </div>
+
+      <div class="couple-name">汪</div>
+
+      <button type="button"
+        id="wang-avatar-button"
+        class="avatar-change auth-hidden">
+        更換頭貼
+      </button>
+    </div>
+
   </div>
+
+  <input type="file"
+    id="couple-avatar-input"
+    accept="image/jpeg,image/png,image/webp,image/gif"
+    hidden>
+
+  <p id="avatar-message"></p>
+
+  <div class="couple-bottom">
+    相愛相殺已經
+    <span id="love-days-text">計算中</span>
+    天了 ♡
+  </div>
+
+  <div class="couple-since">
+    SINCE 2026.08.19
+  </div>
+
+</div>
+
 
   <h2 class="section-title">Our Little Memories</h2>
 
