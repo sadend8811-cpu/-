@@ -1437,6 +1437,99 @@ function getYouTubeId(value) {
   }
 }
 
+// 讀取已收藏的影片
+async function loadGameVideos() {
+  videoEntries.textContent = '正在載入咪的遊戲日常 ♡';
+
+  const { data, error } = await supabase
+    .from('game_videos')
+    .select('*')
+    .order('video_date', { ascending: false })
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    videoEntries.textContent =
+      '影片讀取失敗：' + error.message;
+    return;
+  }
+
+  videoEntries.replaceChildren();
+
+  if (!data || data.length === 0) {
+    videoEntries.textContent =
+      '還沒有收藏影片，來記錄咪的遊戲日常吧！';
+    return;
+  }
+
+  data.forEach(video => {
+    const article = document.createElement('article');
+    article.className = 'diary-entry';
+
+    const title = document.createElement('h3');
+    title.textContent = video.title;
+
+    const meta = document.createElement('div');
+    meta.className = 'diary-meta';
+    meta.textContent =
+      `${video.video_date} · ${video.author_nickname} 收藏`;
+
+    article.append(title, meta);
+
+    const youtubeId = getYouTubeId(video.youtube_url);
+
+    if (youtubeId) {
+      const player = document.createElement('iframe');
+
+      player.src =
+        `https://www.youtube-nocookie.com/embed/${youtubeId}`;
+
+      player.title = video.title;
+      player.style.width = '100%';
+      player.style.aspectRatio = '16 / 9';
+      player.style.border = '0';
+      player.style.borderRadius = '12px';
+      player.style.marginTop = '12px';
+      player.loading = 'lazy';
+      player.allowFullscreen = true;
+      player.allow =
+        'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+
+      article.appendChild(player);
+
+      const link = document.createElement('a');
+      link.href =
+        `https://www.youtube.com/watch?v=${youtubeId}`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = '在 YouTube 開啟影片 ↗';
+      link.style.display = 'block';
+      link.style.marginTop = '8px';
+
+      article.appendChild(link);
+    }
+
+    // 顯示汪的備註
+    const noteBox = document.createElement('div');
+    noteBox.style.background = 'var(--cream)';
+    noteBox.style.padding = '15px';
+    noteBox.style.borderRadius = '12px';
+    noteBox.style.marginTop = '15px';
+
+    const noteTitle = document.createElement('h4');
+    noteTitle.textContent = '📝 汪的備註';
+
+    const noteContent = document.createElement('div');
+    noteContent.style.whiteSpace = 'pre-wrap';
+    noteContent.textContent =
+      video.note || '還沒有留下備註 ♡';
+
+    noteBox.append(noteTitle, noteContent);
+    article.appendChild(noteBox);
+
+    videoEntries.appendChild(article);
+  });
+}
+
 // 新增影片
 videoSubmit.addEventListener('click', async () => {
   const title = videoTitle.value.trim();
