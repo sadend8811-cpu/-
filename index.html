@@ -8,15 +8,17 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
 
+
 :root {
-  --cream: #faf6ef;
-  --paper: #fffdf9;
-  --pink: #e8bfc5;
-  --brown: #796457;
-  --dark: #51463e;
-  --muted: #a99b8e;
-  --line: #eee5db;
+  --cream: #F5F6FC;
+  --paper: #FFFEFF;
+  --pink: #DCD8F0;
+  --brown: #74799B;
+  --dark: #45465F;
+  --muted: #9698B0;
+  --line: #E8E7F1;
 }
+
 * { box-sizing: border-box; }
 body {
   margin: 0;
@@ -28,7 +30,7 @@ button { font: inherit; cursor: pointer; }
 .top {
   text-align: center;
   padding: 38px 16px 25px;
-  background: #f4e7e2;
+  background: #E9EAF7;
 }
 .logo {
   font-family: 'Playfair Display', serif;
@@ -99,14 +101,14 @@ h1 {
   margin: 25px auto 0;
   padding: 20px;
   max-width: 380px;
-  background: #f8eeeb;
+  background: #EDEBFA;
   border-radius: 15px;
 }
 .counter strong {
   display: block;
   font-family: 'Playfair Display', serif;
   font-size: 38px;
-  color: #ad7c80;
+  color: #8983B8;
   margin: 8px;
 }
 .section-title {
@@ -204,11 +206,13 @@ footer {
         生活裡每個微小的瞬間，<br>
         都值得好好收藏。
       </p>
-      <div class="counter">
-        <span>我們已經一起度過</span>
-        <strong>♡ 待設定 ♡</strong>
-        <span>希望未來還有好多好多天。</span>
-      </div>
+
+<div class="counter">
+  <span>我們的日常紀錄</span>
+  <strong id="love-days">計算中...</strong>
+  <span>相愛相殺已經 <span id="love-days-text">計算中</span> 天了 ♡</span>
+</div>
+
     </div>
     <h2 class="section-title">Our Little Memories</h2>
     <div class="grid">
@@ -301,7 +305,9 @@ footer {
   Made with love ♡ Our Little World
 </footer>
 
+
 <script>
+// 導覽列切換
 const buttons = document.querySelectorAll('nav button');
 const pages = document.querySelectorAll('.page');
 
@@ -314,7 +320,29 @@ buttons.forEach(button => {
     window.scrollTo({top: 0, behavior: 'smooth'});
   });
 });
+
+// 自動計算相愛相殺天數
+function updateLoveDays() {
+  const startDate = Date.UTC(2026, 7, 19);
+  const now = new Date();
+
+  const today = Date.UTC(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  );
+
+  const days = Math.floor((today - startDate) / 86400000);
+
+  document.getElementById('love-days').textContent =
+    '♡ ' + days + ' 天 ♡';
+
+  document.getElementById('love-days-text').textContent = days;
+}
+
+updateLoveDays();
 </script>
+
 
 </body>
 </html>
