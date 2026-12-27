@@ -802,7 +802,9 @@ authForm.addEventListener('submit', async (event) => {
 // ===================================
 // 5. 驗證會員資格
 // ===================================
-
+// 目前登入者的資料
+let currentUserId = null;
+let currentNickname = '';
 async function handleSession(session) {
 
   if (!session) {
@@ -838,7 +840,10 @@ async function handleSession(session) {
     return;
   }
 
-  showWebsite(data.nickname);
+ currentUserId = session.user.id;
+currentNickname = data.nickname;
+
+showWebsite(data.nickname);
 }
 
 // ===================================
@@ -965,6 +970,7 @@ async function initializeAuth() {
   supabase.auth.onAuthStateChange((_event, session) => {
     setTimeout(() => {
       if (session) {
+
         handleSession(session);
       } else {
         showLogin();
