@@ -1157,6 +1157,69 @@ async function loadDiaryEntries() {
 
     article.append(title, meta, body);
 
+      // 只有日記作者能看到編輯與刪除按鈕
+      if (entry.user_id === currentUserId) {
+        const actions = document.createElement('div');
+        actions.className = 'diary-actions';
+
+        // 編輯按鈕
+        const editButton = document.createElement('button');
+        editButton.textContent = '編輯 ♡';
+
+        editButton.addEventListener('click', async () => {
+          const newTitle = prompt('修改日記標題：', entry.title);
+          if (newTitle === null) return;
+
+          const newContent = prompt('修改日記內容：', entry.content);
+          if (newContent === null) return;
+
+          if (!newTitle.trim() || !newContent.trim()) {
+            alert('標題和內容不能留空喔！');
+            return;
+          }
+
+          const { error } = await supabase
+            .from('diary_entries')
+            .update({
+              title: newTitle.trim(),
+              content: newContent.trim()
+            })
+            .eq('id', entry.id)
+            .eq('user_id', currentUserId);
+
+          if (error) {
+            alert('修改失敗：' + error.message);
+            return;
+          }
+
+          await loadDiaryEntries();
+        });
+
+        // 刪除按鈕
+        const deleteButton = document.createElement('button');
+        deleteButton.textContent = '刪除';
+
+        deleteButton.addEventListener('click', async () => {
+          if (!confirm('確定要刪除這篇日記嗎？')) return;
+
+          const { error } = await supabase
+            .from('diary_entries')
+            .delete()
+            .eq('id', entry.id)
+            .eq('user_id', currentUserId);
+
+          if (error) {
+            alert('刪除失敗：' + error.message);
+            return;
+          }
+
+          await loadDiaryEntries();
+        });
+
+        actions.append(editButton, deleteButton);
+        article.appendChild(actions);
+      }
+
     diaryEntries.appendChild(article);
   });
 }
