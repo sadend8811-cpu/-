@@ -2053,29 +2053,99 @@ buttons.forEach(button => {
 // 12. 原本的紀念日計算
 // ===================================
 
+
+// ===================================
+// HOME：交往天數與心動軌跡
+// ===================================
+
 function updateLoveDays() {
 
-  const startDate = Date.UTC(2026, 7, 19);
-  const now = new Date();
+  // 交往起始日期
 
-  const today = Date.UTC(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate()
+  const startDate = Date.UTC(2026, 7, 19);
+
+  // 統一使用台灣時間
+
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Taipei',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(new Date());
+
+  const year = Number(
+    parts.find(p => p.type === 'year').value
   );
 
-  const days = Math.floor(
-    (today - startDate) / 86400000
+  const month = Number(
+    parts.find(p => p.type === 'month').value
+  );
+
+  const day = Number(
+    parts.find(p => p.type === 'day').value
+  );
+
+  const today = Date.UTC(year, month - 1, day);
+
+  // 累計交往天數
+
+  const days = Math.max(
+    0,
+    Math.floor((today - startDate) / 86400000)
   );
 
   document.getElementById('love-days').textContent =
-    '♡ ' + days + ' 天 ♡';
+    days + ' DAYS';
 
   document.getElementById('love-days-text').textContent =
     days;
+
+  // 計算當年度的紀念日週期
+
+  let cycleYear = year;
+
+  if (today < Date.UTC(year, 7, 19)) {
+    cycleYear--;
+  }
+
+  cycleYear = Math.max(2026, cycleYear);
+
+  const cycleStart = Date.UTC(cycleYear, 7, 19);
+
+  const cycleEnd = Date.UTC(cycleYear + 1, 7, 19);
+
+  const progress = Math.max(
+    0,
+    Math.min(
+      1,
+      (today - cycleStart) / (cycleEnd - cycleStart)
+    )
+  );
+
+  // 隨著交往天數點亮心電圖
+
+  const heartbeatFill =
+    document.getElementById('heartbeat-fill');
+
+  if (heartbeatFill) {
+
+    heartbeatFill.setAttribute(
+      'width',
+      5 + 232 * progress
+    );
+
+  }
+
 }
 
+// 網頁開啟時立即計算
+
 updateLoveDays();
+
+// 每分鐘自動確認日期
+
+setInterval(updateLoveDays, 60000);
+
 
 
 // ===================================
