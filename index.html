@@ -613,73 +613,60 @@ footer {
 
 
   
-  <!-- 咪的天：影片收藏與留言 -->
-  <section class="page" id="games">
-    <div class="eyebrow">OUR VIDEO COLLECTION</div>
-    <h1>🎬 咪的天</h1>
-    <p class="intro">收藏我們喜歡的影片，留下每一次觀看的心情。</p>
+  
+<!-- 咪的天：遊戲影片紀錄 -->
+<section class="page" id="games">
+  <div class="eyebrow">MIMI'S GAMING MEMORIES</div>
+  <h1>🎬 咪的天</h1>
+  <p class="intro">收藏咪的遊戲日常，記錄每一個精彩又可愛的瞬間。</p>
 
-    <div class="diary-form">
-      <h2>♡ 收藏一部影片</h2>
+  <div class="diary-form">
+    <h2>♡ 收藏咪的遊戲影片</h2>
 
-      <input
-        type="text"
-        id="video-title"
-        placeholder="幫這部影片取個名字"
-      >
+    <input
+      type="text"
+      id="video-title"
+      placeholder="幫這部影片取個名字"
+    >
 
-      <input
-        type="url"
-        id="video-url"
-        placeholder="貼上 YouTube 網址"
-      >
+    <input
+      type="url"
+      id="video-url"
+      placeholder="貼上 YouTube 影片網址"
+    >
 
-      <textarea
-        id="video-note"
-        placeholder="寫下影片備註，或想分享給對方的話..."
-        rows="3"
-      ></textarea>
+    <label for="video-date">🎮 遊戲日期</label>
 
-      <button type="button" id="video-submit">
-        收藏影片 ♡
-      </button>
+    <input
+      type="date"
+      id="video-date"
+    >
 
-      <p id="video-message"></p>
-    </div>
+    <textarea
+      id="video-note"
+      placeholder="汪的備註：記下咪的精彩操作或有趣瞬間..."
+      rows="4"
+    ></textarea>
 
-    <div class="diary-list">
-      <h2>我們收藏的影片</h2>
+    <button type="button" id="video-submit">
+      收藏咪的精彩瞬間 ♡
+    </button>
 
-      <div id="video-entries">
-        <div class="placeholder">
-          ♡<br>
-          這裡會放置我們收藏的 YouTube 影片。
-        </div>
+    <p id="video-message"></p>
+  </div>
+
+  <div class="diary-list">
+    <h2>咪的遊戲日常</h2>
+
+    <div id="video-entries">
+      <div class="placeholder">
+        ♡<br>
+        還沒有收藏影片，來記錄咪的遊戲日常吧！
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="diary-list">
-      <h2>♡ 留言區</h2>
-      <p class="intro">看完影片後，別忘了留下想對彼此說的話。</p>
-
-      <div id="video-comments">
-        <div class="placeholder">
-          ♡<br>
-          這裡會顯示影片留言。
-        </div>
-      </div>
-
-      <textarea
-        id="video-comment-input"
-        placeholder="寫下你的留言..."
-        rows="3"
-      ></textarea>
-
-      <button type="button" id="video-comment-submit">
-        發送留言 ♡
-      </button>
-    </div>
-  </section>
 
   <!-- 未來可期：紀念日、共同故事與願望 -->
   <section class="page" id="future">
