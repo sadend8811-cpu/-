@@ -563,14 +563,15 @@ footer {
       </div>
     </div>
   </section>
+ 
 
 <section class="page" id="diary">
   <div class="eyebrow">LITTLE MOMENTS</div>
-  <h1>📖 Our Diary</h1>
-  <p class="intro">每一天，都有值得記錄的小故事。</p>
+  <h1>🥣 柴米油鹽醬醋茶</h1>
+  <p class="intro">把生活裡的小事，通通收藏起來。</p>
 
   <div class="diary-form">
-    <h2>♡ 寫下今天的故事</h2>
+    <h2>♡ 記錄生活</h2>
 
     <input
       type="text"
@@ -589,6 +590,18 @@ footer {
       rows="6"
     ></textarea>
 
+    <div class="diary-photo-upload">
+      <label for="diary-images">📷 替今天的日記加點照片（選填）</label>
+      <input
+        type="file"
+        id="diary-images"
+        accept="image/*"
+        multiple
+      >
+      <p>可以不放照片，也可以一次選擇多張 ♡</p>
+      <div id="diary-image-preview"></div>
+    </div>
+
     <button type="button" id="diary-submit">
       收藏這篇日記 ♡
     </button>
@@ -603,6 +616,7 @@ footer {
     </div>
   </div>
 </section>
+
 
   <section class="page" id="calendar">
     <div class="eyebrow">SAVE THE DATE</div>
