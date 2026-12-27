@@ -1251,6 +1251,44 @@ async function loadDiaryEntries() {
   });
 }
 
+async function uploadDiaryPhotos() {
+  const files = Array.from(diaryImages.files);
+  const paths = [];
+
+  try {
+    for (const file of files) {
+      if (!file.type.startsWith('image/')) {
+        throw new Error('請選擇圖片檔案');
+      }
+
+      const ext = file.name.split('.').pop();
+      const path =
+        `${currentUserId}/${crypto.randomUUID()}.${ext}`;
+
+      const { error } = await supabase.storage
+        .from('diary-photos')
+        .upload(path, file, {
+          upsert: false
+        });
+
+      if (error) throw error;
+
+      paths.push(path);
+    }
+
+    return paths;
+
+  } catch (error) {
+    if (paths.length > 0) {
+      await supabase.storage
+        .from('diary-photos')
+        .remove(paths);
+    }
+
+    throw error;
+  }
+}
+
 // 新增日記
 diarySubmit.addEventListener('click', async () => {
   const title = diaryTitle.value.trim();
