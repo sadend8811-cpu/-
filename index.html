@@ -1184,6 +1184,44 @@ async function loadDiaryEntries() {
 
     article.append(title, meta, body);
 
+    
+      // 顯示日記照片
+      if (entry.photo_paths && entry.photo_paths.length > 0) {
+        const gallery = document.createElement('div');
+
+        gallery.style.display = 'flex';
+        gallery.style.flexWrap = 'wrap';
+        gallery.style.gap = '10px';
+        gallery.style.marginTop = '15px';
+
+        entry.photo_paths.forEach(async path => {
+          const { data, error } = await supabase.storage
+            .from('diary-photos')
+            .createSignedUrl(path, 3600);
+
+          if (error || !data) return;
+
+          const img = document.createElement('img');
+
+          img.src = data.signedUrl;
+          img.alt = '日記照片';
+          img.style.width = '140px';
+          img.style.height = '140px';
+          img.style.objectFit = 'cover';
+          img.style.borderRadius = '12px';
+          img.style.cursor = 'pointer';
+
+          img.addEventListener('click', () => {
+            window.open(data.signedUrl, '_blank', 'noopener,noreferrer');
+          });
+
+          gallery.appendChild(img);
+        });
+
+        article.appendChild(gallery);
+      }
+
+
       // 只有日記作者能看到編輯與刪除按鈕
       if (entry.user_id === currentUserId) {
         const actions = document.createElement('div');
