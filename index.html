@@ -933,6 +933,11 @@ function showWebsite(nickname) {
 
   accountBar.append(name, logoutButton);
   loadDiaryEntries();
+  loadGameVideos();
+
+videoNote.hidden = currentNickname !== '汪';
+videoNote.style.display =
+  currentNickname === '汪' ? '' : 'none';
 }
 
 // ===================================
