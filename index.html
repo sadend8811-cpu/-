@@ -423,6 +423,234 @@ footer {
   }
 }
 
+/* ===================================
+   咪的天：影片與留言日常
+=================================== */
+
+#games .game-card {
+  background: var(--paper);
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#games .game-card:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+#games .game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#games .game-header > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#games .game-header h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: var(--dark);
+}
+
+#games .game-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: none;
+  border-radius: 14px;
+  background: var(--cream);
+}
+
+#games .game-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--brown);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+#games .game-link:hover {
+  text-decoration: underline;
+}
+
+/* 留言日常 */
+
+#games .game-comment-box {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+#games .game-comment-box h4 {
+  margin: 0 0 18px;
+  font-size: 15px;
+  color: var(--brown);
+}
+
+#games .game-comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+#games .game-comment-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+#games .game-comment-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #DCD8F0;
+  color: var(--brown);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#games .mimi-avatar {
+  background: #DFE8F5;
+  color: #7486A5;
+}
+
+#games .game-comment-bubble {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 15px;
+  border-radius: 4px 15px 15px 15px;
+  background: var(--cream);
+}
+
+#games .game-comment-content {
+  color: var(--dark);
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#games .game-comment-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+#games .game-comment-empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 15px 0;
+}
+
+/* 留言輸入框 */
+
+#games .game-comment-input {
+  display: block;
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--dark);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  resize: vertical;
+  outline: none;
+}
+
+#games .game-comment-input:focus {
+  border-color: var(--brown);
+}
+
+#games .game-comment-input::placeholder {
+  color: var(--muted);
+}
+
+#games .game-comment-submit {
+  display: block;
+  margin: 12px 0 0 auto;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 30px;
+  background: var(--pink);
+  color: var(--dark);
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+#games .game-comment-submit:hover {
+  background: #CCC7E5;
+}
+
+#games .game-comment-submit:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+#games .game-small-button {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+#games .game-small-button:hover {
+  background: #F5E5EB;
+  color: #B77B91;
+}
+
+#games .game-comment-message {
+  color: var(--brown);
+  font-size: 12px;
+  text-align: right;
+  margin: 8px 0 0;
+}
+
+#games .game-comment-message:empty {
+  display: none;
+}
+
+/* 手機版 */
+
+@media (max-width: 600px) {
+  #games .game-card {
+    padding: 16px 0;
+  }
+
+  #games .game-comment-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+
+  #games .game-comment-bubble {
+    padding: 10px 12px;
+  }
+
+  #games .game-comment-row {
+    gap: 8px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -635,18 +863,6 @@ footer {
       placeholder="貼上 YouTube 影片網址"
     >
 
-    <label for="video-date">🎮 遊戲日期</label>
-
-    <input
-      type="date"
-      id="video-date"
-    >
-
-    <textarea
-      id="video-note"
-      placeholder="汪的備註：記下咪的精彩操作或有趣瞬間..."
-      rows="4"
-    ></textarea>
 
     <button type="button" id="video-submit">
       收藏咪的精彩瞬間 ♡
@@ -935,9 +1151,7 @@ function showWebsite(nickname) {
   loadDiaryEntries();
   loadGameVideos();
 
-videoNote.hidden = currentNickname !== '汪';
-videoNote.style.display =
-  currentNickname === '汪' ? '' : 'none';
+
 }
 
 // ===================================
@@ -1401,8 +1615,6 @@ diarySubmit.addEventListener('click', async () => {
 
 const videoTitle = document.getElementById('video-title');
 const videoUrl = document.getElementById('video-url');
-const videoDate = document.getElementById('video-date');
-const videoNote = document.getElementById('video-note');
 const videoSubmit = document.getElementById('video-submit');
 const videoMessage = document.getElementById('video-message');
 const videoEntries = document.getElementById('video-entries');
@@ -1443,13 +1655,14 @@ function getYouTubeId(value) {
 }
 
 // 讀取已收藏的影片
+
+// 讀取已收藏的影片
 async function loadGameVideos() {
   videoEntries.textContent = '正在載入咪的遊戲日常 ♡';
 
   const { data, error } = await supabase
     .from('game_videos')
     .select('*')
-    .order('video_date', { ascending: false })
     .order('created_at', { ascending: false });
 
   if (error) {
@@ -1468,32 +1681,63 @@ async function loadGameVideos() {
 
   data.forEach(video => {
     const article = document.createElement('article');
-    article.className = 'diary-entry';
+    article.className = 'game-card';
+
+    const header = document.createElement('div');
+    header.className = 'game-header';
+
+    const heading = document.createElement('div');
 
     const title = document.createElement('h3');
     title.textContent = video.title;
 
     const meta = document.createElement('div');
     meta.className = 'diary-meta';
-    meta.textContent =
-      `${video.video_date} · ${video.author_nickname} 收藏`;
+    meta.textContent = `${video.author_nickname} 收藏`;
 
-    article.append(title, meta);
+    heading.append(title, meta);
+    header.appendChild(heading);
 
+    // 只能刪除自己收藏的影片
+    if (video.user_id === currentUserId) {
+      const deleteButton = document.createElement('button');
+      deleteButton.className = 'game-small-button';
+      deleteButton.textContent = '刪除';
+
+      deleteButton.addEventListener('click', async () => {
+        if (!confirm('確定刪除這部影片及所有留言嗎？')) {
+          return;
+        }
+
+        const { data: deleted, error } = await supabase
+          .from('game_videos')
+          .delete()
+          .eq('id', video.id)
+          .eq('user_id', currentUserId)
+          .select('id');
+
+        if (error || !deleted?.length) {
+          alert('刪除失敗：' + (error?.message || '沒有刪除權限'));
+          return;
+        }
+
+        await loadGameVideos();
+      });
+
+      header.appendChild(deleteButton);
+    }
+
+    article.appendChild(header);
+
+    // YouTube 播放器
     const youtubeId = getYouTubeId(video.youtube_url);
 
     if (youtubeId) {
       const player = document.createElement('iframe');
-
+      player.className = 'game-player';
       player.src =
         `https://www.youtube-nocookie.com/embed/${youtubeId}`;
-
       player.title = video.title;
-      player.style.width = '100%';
-      player.style.aspectRatio = '16 / 9';
-      player.style.border = '0';
-      player.style.borderRadius = '12px';
-      player.style.marginTop = '12px';
       player.loading = 'lazy';
       player.allowFullscreen = true;
       player.allow =
@@ -1502,51 +1746,193 @@ async function loadGameVideos() {
       article.appendChild(player);
 
       const link = document.createElement('a');
+      link.className = 'game-link';
       link.href =
         `https://www.youtube.com/watch?v=${youtubeId}`;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.textContent = '在 YouTube 開啟影片 ↗';
-      link.style.display = 'block';
-      link.style.marginTop = '8px';
 
       article.appendChild(link);
     }
 
-    // 顯示汪的備註
-    const noteBox = document.createElement('div');
-    noteBox.style.background = 'var(--cream)';
-    noteBox.style.padding = '15px';
-    noteBox.style.borderRadius = '12px';
-    noteBox.style.marginTop = '15px';
+    // 每部影片的獨立留言區
+    const commentBox = document.createElement('div');
+    commentBox.className = 'game-comment-box';
 
-    const noteTitle = document.createElement('h4');
-    noteTitle.textContent = '📝 汪的備註';
+    const commentTitle = document.createElement('h4');
+    commentTitle.textContent = '♡ 留言日常';
 
-    const noteContent = document.createElement('div');
-    noteContent.style.whiteSpace = 'pre-wrap';
-    noteContent.textContent =
-      video.note || '還沒有留下備註 ♡';
+    const commentList = document.createElement('div');
+    commentList.className = 'game-comment-list';
 
-    noteBox.append(noteTitle, noteContent);
-    article.appendChild(noteBox);
+    const commentInput = document.createElement('textarea');
+    commentInput.className = 'game-comment-input';
+    commentInput.placeholder = '今天想留下什麼呢？';
+    commentInput.rows = 3;
 
+    const commentButton = document.createElement('button');
+    commentButton.className = 'game-comment-submit';
+    commentButton.textContent = '發送留言 ♡';
+
+    const commentMessage = document.createElement('p');
+    commentMessage.className = 'game-comment-message';
+
+    commentBox.append(
+      commentTitle,
+      commentList,
+      commentInput,
+      commentButton,
+      commentMessage
+    );
+
+    article.appendChild(commentBox);
     videoEntries.appendChild(article);
+
+    // 讀取這部影片的留言
+    async function loadComments() {
+      const { data: comments, error } = await supabase
+        .from('game_video_comments')
+        .select('*')
+        .eq('video_id', video.id)
+        .order('created_at', { ascending: true });
+
+      commentList.replaceChildren();
+
+      if (error) {
+        commentList.textContent =
+          '留言讀取失敗：' + error.message;
+        return;
+      }
+
+      if (!comments || comments.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'game-comment-empty';
+        empty.textContent = '還沒有留言，留下第一句話吧 ♡';
+        commentList.appendChild(empty);
+        return;
+      }
+
+      comments.forEach(comment => {
+        const row = document.createElement('div');
+        row.className = 'game-comment-row';
+
+        const avatar = document.createElement('div');
+        avatar.className = 'game-comment-avatar';
+
+        if (comment.author_nickname === '咪') {
+          avatar.classList.add('mimi-avatar');
+        }
+
+        avatar.textContent = comment.author_nickname;
+
+        const bubble = document.createElement('div');
+        bubble.className = 'game-comment-bubble';
+
+        const content = document.createElement('div');
+        content.className = 'game-comment-content';
+        content.textContent = comment.content;
+
+        const footer = document.createElement('div');
+        footer.className = 'game-comment-footer';
+
+        const time = document.createElement('span');
+        time.textContent = new Date(
+          comment.created_at
+        ).toLocaleTimeString('zh-TW', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+          timeZone: 'Asia/Taipei'
+        });
+
+        footer.appendChild(time);
+
+        // 只能刪除自己的留言
+        if (comment.user_id === currentUserId) {
+          const remove = document.createElement('button');
+          remove.className = 'game-small-button';
+          remove.textContent = '刪除';
+
+          remove.addEventListener('click', async () => {
+            if (!confirm('確定刪除這則留言嗎？')) return;
+
+            const { data: deleted, error } = await supabase
+              .from('game_video_comments')
+              .delete()
+              .eq('id', comment.id)
+              .eq('user_id', currentUserId)
+              .select('id');
+
+            if (error || !deleted?.length) {
+              alert('留言刪除失敗');
+              return;
+            }
+
+            await loadComments();
+          });
+
+          footer.appendChild(remove);
+        }
+
+        bubble.append(content, footer);
+        row.append(avatar, bubble);
+        commentList.appendChild(row);
+      });
+    }
+
+    // 發送留言
+    commentButton.addEventListener('click', async () => {
+      const content = commentInput.value.trim();
+
+      if (!content) {
+        commentMessage.textContent = '先寫一點留言吧 ♡';
+        return;
+      }
+
+      commentButton.disabled = true;
+      commentMessage.textContent = '正在發送...';
+
+      try {
+        const { error } = await supabase
+          .from('game_video_comments')
+          .insert({
+            video_id: video.id,
+            user_id: currentUserId,
+            author_nickname: currentNickname,
+            content: content
+          });
+
+        if (error) throw error;
+
+        commentInput.value = '';
+        commentMessage.textContent = '';
+
+        await loadComments();
+
+      } catch (error) {
+        commentMessage.textContent =
+          '留言失敗：' + error.message;
+
+      } finally {
+        commentButton.disabled = false;
+      }
+    });
+
+    loadComments();
   });
 }
 
+
 // 新增影片
+
 videoSubmit.addEventListener('click', async () => {
   const title = videoTitle.value.trim();
   const url = videoUrl.value.trim();
-  const date = videoDate.value;
-  const note = currentNickname === '汪'
-    ? videoNote.value.trim()
-    : '';
 
-  if (!title || !url || !date) {
+  if (!title || !url) {
     videoMessage.textContent =
-      '請填寫影片標題、網址和遊戲日期 ♡';
+      '請填寫影片標題與 YouTube 網址 ♡';
     return;
   }
 
@@ -1559,7 +1945,7 @@ videoSubmit.addEventListener('click', async () => {
   }
 
   videoSubmit.disabled = true;
-  videoMessage.textContent = '正在收藏咪的精彩瞬間 ♡';
+  videoMessage.textContent = '正在收藏影片 ♡';
 
   try {
     const { error } = await supabase
@@ -1569,20 +1955,17 @@ videoSubmit.addEventListener('click', async () => {
         author_nickname: currentNickname,
         title: title,
         youtube_url:
-          `https://www.youtube.com/watch?v=${youtubeId}`,
-        video_date: date,
-        note: note
+          `https://www.youtube.com/watch?v=${youtubeId}`
       });
 
     if (error) throw error;
 
     videoTitle.value = '';
     videoUrl.value = '';
-    videoDate.value = '';
-    videoNote.value = '';
 
     videoMessage.textContent =
-      '收藏成功！咪的精彩瞬間已經保存好了 ♡';
+      '收藏成功 ♡';
+
     await loadGameVideos();
 
   } catch (error) {
@@ -1593,6 +1976,7 @@ videoSubmit.addEventListener('click', async () => {
     videoSubmit.disabled = false;
   }
 });
+
 
 </script>
 </body>
