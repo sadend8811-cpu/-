@@ -691,6 +691,285 @@ footer {
   content: '−';
 }
 
+/* ===================================
+   未來可期：共同回憶與願望
+=================================== */
+
+#future .future-panel {
+  padding: 28px;
+}
+
+#future .future-panel h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+
+#future .future-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+/* 新增表單收合 */
+
+#future .future-add-panel {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 18px 0;
+  box-shadow: none;
+}
+
+#future .future-add-panel summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+  color: var(--brown);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#future .future-add-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+#future .future-add-panel summary::after {
+  content: '+';
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--brown);
+  font-size: 19px;
+}
+
+#future .future-add-panel[open] summary::after {
+  content: '−';
+}
+
+#future .future-add-panel[open] summary {
+  margin-bottom: 18px;
+}
+
+#future .future-add-panel p {
+  font-size: 13px;
+  color: var(--brown);
+}
+
+#future .future-add-panel p:empty {
+  display: none;
+}
+
+#future .placeholder {
+  border-color: var(--line);
+  font-size: 13px;
+  padding: 30px 16px;
+}
+
+/* 手機版 */
+
+@media (max-width: 600px) {
+  #future .future-panel {
+    padding: 20px;
+  }
+
+  #future .future-add-panel {
+    padding: 14px;
+  }
+}
+
+/* ===================================
+   未來可期：紀錄卡片與完成進度
+=================================== */
+
+#future .future-item {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 20px;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+
+#future .future-item-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#future .future-item h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--dark);
+}
+
+#future .future-item-date {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+  letter-spacing: 1px;
+}
+
+#future .future-item-content {
+  color: var(--brown);
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  margin-top: 12px;
+}
+
+#future .future-item-author {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 15px;
+}
+
+/* 重要日子倒數 */
+
+#future .future-countdown {
+  background: #EDEBFA;
+  color: #8983B8;
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 14px;
+  font-size: 25px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* 故事時間軸 */
+
+#future #future-timeline {
+  border-left: 2px solid var(--pink);
+  padding-left: 20px;
+  margin-left: 8px;
+}
+
+#future .future-timeline-item {
+  position: relative;
+}
+
+#future .future-timeline-item::before {
+  content: '♡';
+  position: absolute;
+  left: -31px;
+  top: 20px;
+  width: 20px;
+  height: 20px;
+  background: var(--pink);
+  color: var(--brown);
+  border-radius: 50%;
+  text-align: center;
+  line-height: 20px;
+  font-size: 12px;
+}
+
+/* 願望清單 */
+
+#future .future-wish-checkbox {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: #A9A2CB;
+  cursor: pointer;
+}
+
+#future .future-completed {
+  background: #F0EEF8;
+}
+
+#future .future-completed h3 {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+#future #wishlist-progress {
+  margin: 22px 0;
+}
+
+#future .future-progress-text {
+  font-size: 13px;
+  color: var(--brown);
+  margin-bottom: 10px;
+}
+
+#future .future-progress-bar {
+  height: 10px;
+  background: var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#future .future-progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg, #C9D7EF, #B5A8DB
+  );
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+/* 編輯與刪除按鈕 */
+
+#future .future-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+#future .future-actions button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--brown);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+#future .future-actions button:hover {
+  background: var(--pink);
+}
+
+#future .future-edit-form {
+  margin: 16px 0 0;
+  padding: 15px;
+  box-shadow: none;
+}
+
+#future .future-edit-form button {
+  font-size: 12px;
+  padding: 10px 16px;
+  margin-right: 6px;
+}
+
+#future .future-edit-form p {
+  font-size: 12px;
+  color: var(--brown);
+}
+
+#future button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* 手機版 */
+
+@media (max-width: 600px) {
+  #future .future-item {
+    padding: 16px;
+  }
+
+  #future .future-countdown {
+    font-size: 22px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1277,9 +1556,10 @@ function showWebsite(nickname) {
 
   logoutButton.addEventListener('click', logout);
 
-  accountBar.append(name, logoutButton);
-  loadDiaryEntries();
-  loadGameVideos();
+accountBar.append(name, logoutButton);
+loadDiaryEntries();
+loadGameVideos();
+loadFutureEntries();
 
 
 }
@@ -2105,6 +2385,512 @@ videoSubmit.addEventListener('click', async () => {
   } finally {
     videoSubmit.disabled = false;
   }
+});
+
+// ===================================
+// 未來可期：新增共同紀錄
+// ===================================
+
+// 計算重要日子的倒數天數
+function getFutureCountdown(date) {
+  if (!date) return '';
+
+  const today = new Date().toLocaleDateString('sv-SE', {
+    timeZone: 'Asia/Taipei'
+  });
+
+  const days = Math.round(
+    (Date.parse(date) - Date.parse(today)) / 86400000
+  );
+
+  if (days === 0) return '就是今天 ♡';
+
+  if (days > 0) return `還有 ${days} 天`;
+
+  return `已經過了 ${Math.abs(days)} 天`;
+}
+
+// 讀取未來可期的共同紀錄
+async function loadFutureEntries() {
+
+  const { data, error } = await supabase
+    .from('future_entries')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    ['calendar', 'timeline', 'wishlist'].forEach(category => {
+      document.getElementById(`future-${category}`)
+        .textContent = '讀取失敗：' + error.message;
+    });
+
+    return;
+  }
+
+  const entries = data || [];
+
+// 計算共同願望完成進度
+const wishes = entries.filter(
+  entry => entry.category === 'wishlist'
+);
+
+const completed = wishes.filter(
+  entry => entry.is_completed
+).length;
+
+const percent = wishes.length
+  ? Math.round(completed / wishes.length * 100)
+  : 0;
+
+const progress =
+  document.getElementById('wishlist-progress');
+
+progress.replaceChildren();
+
+const progressText = document.createElement('div');
+progressText.className = 'future-progress-text';
+progressText.textContent =
+  `願望完成進度 ♡ ${completed} / ${wishes.length}（${percent}%）`;
+
+const progressBar = document.createElement('div');
+progressBar.className = 'future-progress-bar';
+
+const progressFill = document.createElement('div');
+progressFill.className = 'future-progress-fill';
+progressFill.style.width = `${percent}%`;
+
+progressBar.appendChild(progressFill);
+progress.append(progressText, progressBar);
+
+  ['calendar', 'timeline', 'wishlist'].forEach(category => {
+
+    const container =
+      document.getElementById(`future-${category}`);
+
+    container.replaceChildren();
+
+    const items = entries.filter(
+      entry => entry.category === category
+    );
+
+    // 重要日子依日期排列
+    if (category === 'calendar') {
+      items.sort((a, b) =>
+        (a.event_date || '').localeCompare(b.event_date || '')
+      );
+    }
+
+    // 故事依時間軸排列
+    if (category === 'timeline') {
+      items.sort((a, b) =>
+        (a.event_date || '').localeCompare(b.event_date || '')
+      );
+    }
+
+    if (items.length === 0) {
+
+      const empty = document.createElement('div');
+      empty.className = 'placeholder';
+
+      const messages = {
+        calendar: '還沒有重要日子，來新增第一個吧！',
+        timeline: '屬於我們的故事，正在慢慢累積。',
+        wishlist: '還有好多事情，等著我們一起完成。'
+      };
+
+      empty.textContent = '♡ ' + messages[category];
+
+      container.appendChild(empty);
+
+      return;
+    }
+
+    items.forEach(entry => {
+
+      const card = document.createElement('div');
+      card.className = `future-item future-${category}-item`;
+
+      const header = document.createElement('div');
+      header.className = 'future-item-header';
+
+      const title = document.createElement('h3');
+      title.textContent = entry.title;
+
+      
+// 共同願望勾選功能
+if (category === 'wishlist') {
+
+  const checkbox = document.createElement('input');
+  checkbox.type = 'checkbox';
+  checkbox.className = 'future-wish-checkbox';
+  checkbox.checked = entry.is_completed;
+  checkbox.setAttribute(
+    'aria-label',
+    `完成願望：${entry.title}`
+  );
+
+  card.classList.toggle(
+    'future-completed',
+    entry.is_completed
+  );
+
+  checkbox.addEventListener('change', async () => {
+
+    const checked = checkbox.checked;
+    checkbox.disabled = true;
+
+    try {
+
+      const { data, error } = await supabase
+        .from('future_entries')
+        .update({
+          is_completed: checked
+        })
+        .eq('id', entry.id)
+        .eq('category', 'wishlist')
+        .select('id');
+
+      if (error || !data?.length) {
+        throw new Error(
+          error?.message || '沒有修改權限'
+        );
+      }
+
+      await loadFutureEntries();
+
+    } catch (error) {
+
+      checkbox.checked = !checked;
+      alert('更新願望失敗：' + error.message);
+
+    } finally {
+
+      checkbox.disabled = false;
+
+    }
+
+  });
+
+  header.appendChild(checkbox);
+}
+
+header.appendChild(title);
+
+      card.appendChild(header);
+
+      // 顯示日期
+      if (entry.event_date) {
+
+        const date = document.createElement('div');
+        date.className = 'future-item-date';
+        date.textContent = entry.event_date.replace(/-/g, '.');
+
+        card.appendChild(date);
+      }
+
+      // 顯示重要日子的倒數
+      if (category === 'calendar') {
+
+        const countdown = document.createElement('div');
+        countdown.className = 'future-countdown';
+
+        countdown.textContent =
+          getFutureCountdown(entry.event_date);
+
+        card.appendChild(countdown);
+      }
+
+      // 顯示故事或備註
+      if (entry.content) {
+
+        const content = document.createElement('div');
+        content.className = 'future-item-content';
+        content.textContent = entry.content;
+
+        card.appendChild(content);
+      }
+
+      const author = document.createElement('div');
+      author.className = 'future-item-author';
+      author.textContent = `${entry.author_nickname} 收藏 ♡`;
+
+      card.appendChild(author);
+
+      
+// ===================================
+// 未來可期：編輯與刪除
+// ===================================
+
+const actions = document.createElement('div');
+actions.className = 'future-actions';
+
+// 雙方都可以編輯共同紀錄
+const editButton = document.createElement('button');
+editButton.type = 'button';
+editButton.textContent = '編輯 ♡';
+
+editButton.addEventListener('click', () => {
+
+  if (card.querySelector('.future-edit-form')) {
+    return;
+  }
+
+  const form = document.createElement('div');
+  form.className = 'diary-form future-edit-form';
+
+  const editTitle = document.createElement('input');
+  editTitle.type = 'text';
+  editTitle.value = entry.title;
+  editTitle.placeholder = '修改標題';
+
+  const editContent = document.createElement('textarea');
+  editContent.value = entry.content || '';
+  editContent.rows = 3;
+  editContent.placeholder = '修改內容或備註';
+
+  form.appendChild(editTitle);
+
+  let editDate = null;
+
+  if (category !== 'wishlist') {
+
+    editDate = document.createElement('input');
+    editDate.type = 'date';
+    editDate.value = entry.event_date || '';
+
+    form.appendChild(editDate);
+  }
+
+  form.appendChild(editContent);
+
+  const saveButton = document.createElement('button');
+  saveButton.type = 'button';
+  saveButton.textContent = '儲存修改 ♡';
+
+  const cancelButton = document.createElement('button');
+  cancelButton.type = 'button';
+  cancelButton.textContent = '取消';
+
+  const editMessage = document.createElement('p');
+
+  cancelButton.addEventListener('click', () => {
+    form.remove();
+  });
+
+  saveButton.addEventListener('click', async () => {
+
+    const title = editTitle.value.trim();
+    const content = editContent.value.trim();
+    const date = editDate?.value || null;
+
+    if (!title) {
+      editMessage.textContent = '標題不能留空喔 ♡';
+      return;
+    }
+
+    if (category !== 'wishlist' && !date) {
+      editMessage.textContent = '請選擇日期 ♡';
+      return;
+    }
+
+    saveButton.disabled = true;
+    cancelButton.disabled = true;
+    editMessage.textContent = '正在儲存修改 ♡';
+
+    try {
+
+      const { data, error } = await supabase
+        .from('future_entries')
+        .update({
+          title: title,
+          content: content,
+          event_date: date
+        })
+        .eq('id', entry.id)
+        .select('id');
+
+      if (error || !data?.length) {
+        throw new Error(
+          error?.message || '沒有修改權限'
+        );
+      }
+
+      await loadFutureEntries();
+
+    } catch (error) {
+
+      editMessage.textContent =
+        '修改失敗：' + error.message;
+
+    } finally {
+
+      saveButton.disabled = false;
+      cancelButton.disabled = false;
+
+    }
+
+  });
+
+  form.append(
+    saveButton,
+    cancelButton,
+    editMessage
+  );
+
+  card.appendChild(form);
+
+});
+
+actions.appendChild(editButton);
+
+// 只有原本的收藏者可以刪除
+if (entry.user_id === currentUserId) {
+
+  const deleteButton = document.createElement('button');
+  deleteButton.type = 'button';
+  deleteButton.textContent = '刪除';
+
+  deleteButton.addEventListener('click', async () => {
+
+    if (!confirm('確定要刪除這筆共同紀錄嗎？')) {
+      return;
+    }
+
+    deleteButton.disabled = true;
+
+    try {
+
+      const { data, error } = await supabase
+        .from('future_entries')
+        .delete()
+        .eq('id', entry.id)
+        .eq('user_id', currentUserId)
+        .select('id');
+
+      if (error || !data?.length) {
+        throw new Error(
+          error?.message || '沒有刪除權限'
+        );
+      }
+
+      await loadFutureEntries();
+
+    } catch (error) {
+
+      alert('刪除失敗：' + error.message);
+
+    } finally {
+
+      deleteButton.disabled = false;
+
+    }
+
+  });
+
+  actions.appendChild(deleteButton);
+
+}
+
+card.appendChild(actions);
+
+
+      container.appendChild(card);
+
+    });
+
+  });
+
+}
+
+const futureCategories = [
+  'calendar',
+  'timeline',
+  'wishlist'
+];
+
+futureCategories.forEach(category => {
+
+  const titleInput =
+    document.getElementById(`${category}-title`);
+
+  const contentInput =
+    document.getElementById(`${category}-content`);
+
+  const dateInput =
+    document.getElementById(`${category}-date`);
+
+  const button =
+    document.getElementById(`${category}-submit`);
+
+  const message =
+    document.getElementById(`${category}-message`);
+
+  button.addEventListener('click', async () => {
+
+    const title = titleInput.value.trim();
+    const content = contentInput.value.trim();
+    const date = dateInput?.value || null;
+
+    if (!currentUserId) {
+      message.textContent = '請先登入 ♡';
+      return;
+    }
+
+    if (!title) {
+      message.textContent = '別忘了填寫標題喔 ♡';
+      return;
+    }
+
+    if (category !== 'wishlist' && !date) {
+      message.textContent = '請選擇日期 ♡';
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = '正在收藏我們的未來 ♡';
+
+    try {
+
+      const { error } = await supabase
+        .from('future_entries')
+        .insert({
+          user_id: currentUserId,
+          author_nickname: currentNickname,
+          category: category,
+          title: title,
+          content: content,
+          event_date: date,
+          is_completed: false
+        });
+
+      if (error) throw error;
+
+      titleInput.value = '';
+      contentInput.value = '';
+
+      if (dateInput) {
+        dateInput.value = '';
+      }
+
+      message.textContent = '收藏成功 ♡';
+
+      await loadFutureEntries();
+
+      button.closest('details').open = false;
+
+    } catch (error) {
+
+      message.textContent =
+        '收藏或更新畫面失敗：' + error.message;
+
+    } finally {
+
+      button.disabled = false;
+
+    }
+
+  });
+
 });
 
 
