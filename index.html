@@ -1913,6 +1913,7 @@ accountBar.append(name, logoutButton);
 loadDiaryEntries();
 loadGameVideos();
 loadFutureEntries();
+loadCoupleAvatars();
 
 
 }
@@ -1922,7 +1923,9 @@ loadFutureEntries();
 // ===================================
 
 function showLogin() {
-
+  currentUserId = null;
+  currentNickname = '';
+  resetCoupleAvatars();
   siteContent.classList.add('auth-hidden');
   authScreen.classList.remove('auth-hidden');
 
@@ -3246,6 +3249,334 @@ futureCategories.forEach(category => {
 
 });
 
+
+// ===================================
+// HOME：雙人頭貼與雲端同步
+// ===================================
+
+const avatarInput =
+  document.getElementById('couple-avatar-input');
+
+const avatarMessage =
+  document.getElementById('avatar-message');
+
+const mimiAvatarButton =
+  document.getElementById('mimi-avatar-button');
+
+const wangAvatarButton =
+  document.getElementById('wang-avatar-button');
+
+let avatarLoadingVersion = 0;
+let avatarUploading = false;
+
+// 重設頭貼畫面
+
+function resetCoupleAvatars() {
+
+  avatarLoadingVersion++;
+
+  for (const side of ['mimi', 'wang']) {
+
+    const image =
+      document.getElementById(`${side}-avatar`);
+
+    const placeholder =
+      document.getElementById(`${side}-avatar-placeholder`);
+
+    image.hidden = true;
+    image.removeAttribute('src');
+    placeholder.hidden = false;
+
+  }
+
+  mimiAvatarButton.classList.add('auth-hidden');
+  wangAvatarButton.classList.add('auth-hidden');
+
+  avatarInput.value = '';
+  avatarMessage.textContent = '';
+
+}
+
+// 讀取雲端頭貼
+
+async function loadCoupleAvatars() {
+
+  resetCoupleAvatars();
+
+  const userId = currentUserId;
+  const nickname = currentNickname;
+  const version = avatarLoadingVersion;
+
+  if (!userId) return;
+
+  if (nickname !== '咪' && nickname !== '汪') return;
+
+  const ownSide =
+    nickname === '咪' ? 'mimi' : 'wang';
+
+  const partnerSide =
+    nickname === '咪' ? 'wang' : 'mimi';
+
+  const ownButton =
+    nickname === '咪'
+      ? mimiAvatarButton
+      : wangAvatarButton;
+
+  ownButton.classList.remove('auth-hidden');
+
+  const { data, error } = await supabase
+    .from('couple_avatars')
+    .select('user_id, avatar_path');
+
+  if (
+    version !== avatarLoadingVersion ||
+    userId !== currentUserId
+  ) return;
+
+  if (error) {
+
+    avatarMessage.textContent =
+      '頭貼讀取失敗：' + error.message;
+
+    return;
+
+  }
+
+  const rows = data || [];
+
+  const ownAvatar = rows.find(
+    row => row.user_id === userId
+  );
+
+  const partnerAvatars = rows.filter(
+    row => row.user_id !== userId
+  );
+
+  const displayRows = [];
+
+  if (ownAvatar) {
+    displayRows.push({
+      side: ownSide,
+      row: ownAvatar
+    });
+  }
+
+  if (partnerAvatars.length === 1) {
+    displayRows.push({
+      side: partnerSide,
+      row: partnerAvatars[0]
+    });
+  }
+
+  for (const item of displayRows) {
+
+    const { data: photo, error: photoError } =
+      await supabase.storage
+        .from('couple-avatars')
+        .createSignedUrl(item.row.avatar_path, 3600);
+
+    if (
+      version !== avatarLoadingVersion ||
+      userId !== currentUserId
+    ) return;
+
+    if (photoError || !photo) continue;
+
+    const image =
+      document.getElementById(`${item.side}-avatar`);
+
+    const placeholder =
+      document.getElementById(
+        `${item.side}-avatar-placeholder`
+      );
+
+    image.onload = () => {
+
+      if (
+        version !== avatarLoadingVersion ||
+        userId !== currentUserId
+      ) return;
+
+      image.hidden = false;
+      placeholder.hidden = true;
+
+    };
+
+    image.onerror = () => {
+      image.hidden = true;
+      placeholder.hidden = false;
+    };
+
+    image.src = photo.signedUrl;
+
+  }
+
+}
+
+// 各自只能選擇自己的頭貼
+
+mimiAvatarButton.addEventListener('click', () => {
+
+  if (currentNickname !== '咪') return;
+  if (avatarUploading) return;
+
+  avatarInput.click();
+
+});
+
+wangAvatarButton.addEventListener('click', () => {
+
+  if (currentNickname !== '汪') return;
+  if (avatarUploading) return;
+
+  avatarInput.click();
+
+});
+
+// 上傳新的頭貼
+
+avatarInput.addEventListener('change', async () => {
+
+  const file = avatarInput.files[0];
+
+  if (!file || !currentUserId || avatarUploading) return;
+
+  if (
+    currentNickname !== '咪' &&
+    currentNickname !== '汪'
+  ) return;
+
+  const userId = currentUserId;
+
+  const extensions = {
+    'image/jpeg': 'jpg',
+    'image/png': 'png',
+    'image/webp': 'webp',
+    'image/gif': 'gif'
+  };
+
+  if (!extensions[file.type]) {
+
+    avatarMessage.textContent =
+      '請選擇 JPG、PNG、WEBP 或 GIF 圖片。';
+
+    avatarInput.value = '';
+    return;
+
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+
+    avatarMessage.textContent =
+      '頭貼大小不能超過 5MB 喔！';
+
+    avatarInput.value = '';
+    return;
+
+  }
+
+  avatarUploading = true;
+
+  mimiAvatarButton.disabled = true;
+  wangAvatarButton.disabled = true;
+
+  avatarMessage.textContent = '正在更換頭貼 ♡';
+
+  try {
+
+    // 取得原本的頭貼
+
+    const { data: oldAvatar, error: oldError } =
+      await supabase
+        .from('couple_avatars')
+        .select('avatar_path')
+        .eq('user_id', userId)
+        .maybeSingle();
+
+    if (oldError) throw oldError;
+
+    // 建立新的圖片路徑
+
+    const path =
+      `${userId}/${crypto.randomUUID()}.${extensions[file.type]}`;
+
+    // 上傳至私人儲存空間
+
+    const { error: uploadError } =
+      await supabase.storage
+        .from('couple-avatars')
+        .upload(path, file, {
+          upsert: false,
+          contentType: file.type
+        });
+
+    if (uploadError) throw uploadError;
+
+    // 更新頭貼資料
+
+    const { error: saveError } =
+      await supabase
+        .from('couple_avatars')
+        .upsert({
+          user_id: userId,
+          avatar_path: path,
+          updated_at: new Date().toISOString()
+        }, {
+          onConflict: 'user_id'
+        });
+
+    if (saveError) throw saveError;
+
+    // 新頭貼儲存成功後，清除舊照片
+
+    let cleanupFailed = false;
+
+    if (
+      oldAvatar?.avatar_path &&
+      oldAvatar.avatar_path !== path &&
+      oldAvatar.avatar_path.startsWith(`${userId}/`)
+    ) {
+
+      const { error: cleanupError } =
+        await supabase.storage
+          .from('couple-avatars')
+          .remove([oldAvatar.avatar_path]);
+
+      cleanupFailed = Boolean(cleanupError);
+
+    }
+
+    if (currentUserId !== userId) return;
+
+    await loadCoupleAvatars();
+
+    if (currentUserId !== userId) return;
+
+    avatarMessage.textContent = cleanupFailed
+      ? '頭貼已更新，但舊照片清除失敗。'
+      : '頭貼更換成功 ♡';
+
+  } catch (error) {
+
+    if (currentUserId === userId) {
+
+      avatarMessage.textContent =
+        '頭貼更換失敗：' + error.message;
+
+    }
+
+  } finally {
+
+    avatarUploading = false;
+
+    mimiAvatarButton.disabled = false;
+    wangAvatarButton.disabled = false;
+
+    avatarInput.value = '';
+
+  }
+
+});
 
 </script>
 </body>
