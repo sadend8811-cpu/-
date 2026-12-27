@@ -1265,21 +1265,41 @@ async function loadDiaryEntries() {
         deleteButton.textContent = '刪除';
 
         deleteButton.addEventListener('click', async () => {
-          if (!confirm('確定要刪除這篇日記嗎？')) return;
+       
+deleteButton.addEventListener('click', async () => {
+  if (!confirm('確定要刪除這篇日記與所有附加照片嗎？')) return;
 
-          const { error } = await supabase
-            .from('diary_entries')
-            .delete()
-            .eq('id', entry.id)
-            .eq('user_id', currentUserId);
+  deleteButton.disabled = true;
 
-          if (error) {
-            alert('刪除失敗：' + error.message);
-            return;
-          }
+  const { data, error } = await supabase
+    .from('diary_entries')
+    .delete()
+    .eq('id', entry.id)
+    .eq('user_id', currentUserId)
+    .select('id');
 
-          await loadDiaryEntries();
-        });
+  if (error || !data || data.length === 0) {
+    alert('日記刪除失敗：' + (error?.message || '沒有刪除權限'));
+    deleteButton.disabled = false;
+    return;
+  }
+
+  const ownPaths = (entry.photo_paths || []).filter(
+    path => path.startsWith(`${currentUserId}/`)
+  );
+
+  if (ownPaths.length > 0) {
+    const { error: photoError } = await supabase.storage
+      .from('diary-photos')
+      .remove(ownPaths);
+
+    if (photoError) {
+      alert('日記已刪除，但照片清除失敗：' + photoError.message);
+    }
+  }
+
+  await loadDiaryEntries();
+});
 
         actions.append(editButton, deleteButton);
         article.appendChild(actions);
