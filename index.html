@@ -1106,6 +1106,101 @@ function updateLoveDays() {
 updateLoveDays();
 
 
+// ===================================
+// 13. 共同日記：讀取與新增
+// ===================================
+
+const diaryTitle = document.getElementById('diary-title');
+const diaryDate = document.getElementById('diary-date');
+const diaryContent = document.getElementById('diary-content');
+const diarySubmit = document.getElementById('diary-submit');
+const diaryMessage = document.getElementById('diary-message');
+const diaryEntries = document.getElementById('diary-entries');
+
+// 讀取兩個人的共同日記
+async function loadDiaryEntries() {
+  diaryEntries.innerHTML = '<p>日記載入中 ♡</p>';
+
+  const { data, error } = await supabase
+    .from('diary_entries')
+    .select('*')
+    .order('entry_date', { ascending: false })
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    diaryEntries.textContent = '日記讀取失敗：' + error.message;
+    return;
+  }
+
+  diaryEntries.replaceChildren();
+
+  if (!data || data.length === 0) {
+    diaryEntries.textContent = '還沒有日記，來寫下第一篇回憶吧 ♡';
+    return;
+  }
+
+  data.forEach(entry => {
+    const article = document.createElement('article');
+    article.className = 'diary-entry';
+
+    const title = document.createElement('h3');
+    title.textContent = entry.title;
+
+    const meta = document.createElement('div');
+    meta.className = 'diary-meta';
+    meta.textContent =
+      `${entry.entry_date} · ${entry.author_nickname || '我們'}`;
+
+    const body = document.createElement('div');
+    body.className = 'diary-body';
+    body.textContent = entry.content;
+
+    article.append(title, meta, body);
+
+    diaryEntries.appendChild(article);
+  });
+}
+
+// 新增日記
+diarySubmit.addEventListener('click', async () => {
+  const title = diaryTitle.value.trim();
+  const content = diaryContent.value.trim();
+  const date = diaryDate.value;
+
+  if (!title || !content || !date) {
+    diaryMessage.textContent = '請填寫標題、日期和日記內容 ♡';
+    return;
+  }
+
+  diarySubmit.disabled = true;
+  diaryMessage.textContent = '正在收藏這篇日記 ♡';
+
+  const { error } = await supabase
+    .from('diary_entries')
+    .insert({
+      user_id: currentUserId,
+      title: title,
+      content: content,
+      entry_date: date,
+      author_nickname: currentNickname
+    });
+
+  diarySubmit.disabled = false;
+
+  if (error) {
+    diaryMessage.textContent = '儲存失敗：' + error.message;
+    return;
+  }
+
+  diaryTitle.value = '';
+  diaryContent.value = '';
+  diaryDate.value = '';
+
+  diaryMessage.textContent = '收藏成功！這篇回憶已經保存好了 ♡';
+
+  await loadDiaryEntries();
+});
+
 </script>
 </body>
 </html>
