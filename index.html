@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little World ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+
+:root {
+  --cream: #faf6ef;
+  --paper: #fffdf9;
+  --pink: #e8bfc5;
+  --brown: #796457;
+  --dark: #51463e;
+  --muted: #a99b8e;
+  --line: #eee5db;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'Noto Sans TC', sans-serif;
+}
+button { font: inherit; cursor: pointer; }
+.top {
+  text-align: center;
+  padding: 38px 16px 25px;
+  background: #f4e7e2;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  letter-spacing: 2px;
+  color: #795c55;
+}
+.subtitle {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #9b8177;
+  margin-top: 9px;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 15px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+nav button {
+  border: 0;
+  background: transparent;
+  color: var(--brown);
+  padding: 9px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+nav button.active, nav button:hover {
+  background: #f2e1e1;
+  color: #805d60;
+}
+main {
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 0 20px 60px;
+}
+.page { display: none; }
+.page.active { display: block; }
+.welcome {
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--paper);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+}
+.eyebrow {
+  color: #bd9294;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+h1 {
+  font-size: 25px;
+  font-weight: 500;
+  margin: 14px 0;
+}
+.intro {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 2;
+}
+.counter {
+  margin: 25px auto 0;
+  padding: 20px;
+  max-width: 380px;
+  background: #f8eeeb;
+  border-radius: 15px;
+}
+.counter strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  color: #ad7c80;
+  margin: 8px;
+}
+.section-title {
+  margin: 35px 0 18px;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 15px;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 20px;
+}
+.card h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 8px 0;
+}
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.emoji { font-size: 25px; }
+.tag {
+  display: inline-block;
+  background: #f4e8e5;
+  color: #a17b7b;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 11px;
+  margin-top: 8px;
+}
+.placeholder {
+  text-align: center;
+  padding: 38px 20px;
+  background: var(--paper);
+  border: 1px dashed #ddcfc2;
+  border-radius: 15px;
+  color: var(--muted);
+  line-height: 2;
+}
+.video-box {
+  background: #f4eeea;
+  border-radius: 12px;
+  aspect-ratio: 16/9;
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 12px;
+  color: #aa9990;
+}
+@media(max-width:600px) {
+  .grid { grid-template-columns: 1fr; }
+  .logo { font-size: 25px; }
+  nav { gap: 3px; padding: 10px 5px; }
+  nav button { font-size: 12px; padding: 8px 9px; }
+  main { margin-top: 20px; padding: 0 14px 40px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="logo">Our Little World ♡</div>
+  <div class="subtitle">EVERY LITTLE MOMENT WITH YOU</div>
+</header>
+
+<nav>
+  <button class="active" data-page="home">♡ HOME</button>
+  <button data-page="diary">📖 DIARY</button>
+  <button data-page="calendar">📅 CALENDAR</button>
+  <button data-page="gallery">📷 GALLERY</button>
+  <button data-page="letter">💌 LETTER</button>
+  <button data-page="story">♡ OUR STORY</button>
+  <button data-page="games">🎮 GAME</button>
+</nav>
+
+<main>
+  <section class="page active" id="home">
+    <div class="welcome">
+      <div class="eyebrow">WELCOME TO OUR WORLD</div>
+      <h1>屬於我們的溫柔小日子 ♡</h1>
+      <p class="intro">
+        生活裡每個微小的瞬間，<br>
+        都值得好好收藏。
+      </p>
+      <div class="counter">
+        <span>我們已經一起度過</span>
+        <strong>♡ 待設定 ♡</strong>
+        <span>希望未來還有好多好多天。</span>
+      </div>
+    </div>
+    <h2 class="section-title">Our Little Memories</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="emoji">📖</div>
+        <h3>生活日記</h3>
+        <p>把每天的小事，慢慢寫成我們的故事。</p>
+        <span class="tag">OUR DIARY</span>
+      </div>
+      <div class="card">
+        <div class="emoji">📷</div>
+        <h3>照片收藏</h3>
+        <p>收藏每一次約會、旅行和可愛瞬間。</p>
+        <span class="tag">OUR GALLERY</span>
+      </div>
+      <div class="card">
+        <div class="emoji">💌</div>
+        <h3>給彼此的信</h3>
+        <p>有些話，想好好留給未來的彼此。</p>
+        <span class="tag">LOVE LETTERS</span>
+      </div>
+      <div class="card">
+        <div class="emoji">🎮</div>
+        <h3>遊戲回憶</h3>
+        <p>收藏那些精彩、搞笑又難忘的遊戲影片。</p>
+        <span class="tag">GAME MOMENTS</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="diary">
+    <div class="eyebrow">LITTLE MOMENTS</div>
+    <h1>📖 Our Diary</h1>
+    <p class="intro">每一天，都有值得記錄的小故事。</p>
+    <div class="placeholder">
+      ♡<br>我們的日記將會收藏在這裡。<br>下一階段會加入新增、編輯、照片及私人日記功能。
+    </div>
+  </section>
+
+  <section class="page" id="calendar">
+    <div class="eyebrow">SAVE THE DATE</div>
+    <h1>📅 Our Calendar</h1>
+    <p class="intro">把重要的日子，一起圈起來。</p>
+    <div class="placeholder">
+      ♡<br>這裡將會放置月曆。<br>有日記和紀念日的日期會顯示標記。
+    </div>
+  </section>
+
+  <section class="page" id="gallery">
+    <div class="eyebrow">CAPTURE THE MOMENT</div>
+    <h1>📷 Our Gallery</h1>
+    <p class="intro">把喜歡的瞬間，變成永遠的收藏。</p>
+    <div class="placeholder">
+      ♡<br>這裡將會放置拍立得風格的照片牆。<br>之後可以上傳多張照片並分類。
+    </div>
+  </section>
+
+  <section class="page" id="letter">
+    <div class="eyebrow">WORDS FROM THE HEART</div>
+    <h1>💌 Love Letters</h1>
+    <p class="intro">有些心情，想留給你慢慢閱讀。</p>
+    <div class="placeholder">
+      ♡<br>這裡將會收藏你們寫給彼此的信。<br>未來也能設定指定日期開啟。
+    </div>
+  </section>
+
+  <section class="page" id="story">
+    <div class="eyebrow">OUR JOURNEY</div>
+    <h1>♡ Our Story</h1>
+    <p class="intro">從相遇開始，寫下只屬於我們的故事。</p>
+    <div class="placeholder">
+      ♡<br>這裡將會放置交往紀念日、重要事件和未來願望清單。
+    </div>
+  </section>
+
+  <section class="page" id="games">
+    <div class="eyebrow">PLAY & REMEMBER</div>
+    <h1>🎮 Game Moments</h1>
+    <p class="intro">那些精彩操作，值得一看再看。</p>
+    <div class="card">
+      <div class="video-box">▶</div>
+      <h3>我們的遊戲收藏</h3>
+      <p>未來可以貼上 YouTube 網址，自訂影片標題、遊戲名稱和備註。</p>
+      <span class="tag">YOUTUBE COLLECTION</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Made with love ♡ Our Little World
+</footer>
+
+<script>
+const buttons = document.querySelectorAll('nav button');
+const pages = document.querySelectorAll('.page');
+
+buttons.forEach(button => {
+  button.addEventListener('click', () => {
+    buttons.forEach(item => item.classList.remove('active'));
+    pages.forEach(page => page.classList.remove('active'));
+    button.classList.add('active');
+    document.getElementById(button.dataset.page).classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+});
+</script>
+
+</body>
+</html>
