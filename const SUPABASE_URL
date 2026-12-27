@@ -534,7 +534,7 @@ import { createClient } from
 // 1. Supabase 設定
 // ===================================
 
-const SUPABASE_URL = 'https://najsknaqccotglvctqtz.supabase.co/rest/v1/';
+const SUPABASE_URL = 'https://najsknaqccotglvctqtz.supabase.co/';
 const SUPABASE_KEY = 'sb_publishable_a0S86I6dHMj-BqnO7mbrbg_bYT0rC0l';
 
 const supabase = createClient(
