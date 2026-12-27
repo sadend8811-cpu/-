@@ -1390,6 +1390,111 @@ diarySubmit.addEventListener('click', async () => {
   await loadDiaryEntries();
 });
 
+// ===================================
+// 咪的天：影片收藏功能
+// ===================================
+
+const videoTitle = document.getElementById('video-title');
+const videoUrl = document.getElementById('video-url');
+const videoDate = document.getElementById('video-date');
+const videoNote = document.getElementById('video-note');
+const videoSubmit = document.getElementById('video-submit');
+const videoMessage = document.getElementById('video-message');
+const videoEntries = document.getElementById('video-entries');
+
+// 取得 YouTube 影片 ID
+function getYouTubeId(value) {
+  try {
+    const url = new URL(value);
+
+    if (url.protocol !== 'https:') return null;
+
+    let id = null;
+
+    if (url.hostname === 'youtu.be') {
+      id = url.pathname.split('/')[1];
+    } else if (
+      ['youtube.com', 'www.youtube.com', 'm.youtube.com']
+        .includes(url.hostname)
+    ) {
+      if (url.pathname === '/watch') {
+        id = url.searchParams.get('v');
+      } else {
+        const parts = url.pathname.split('/');
+
+        if (['shorts', 'embed', 'live'].includes(parts[1])) {
+          id = parts[2];
+        }
+      }
+    }
+
+    return /^[A-Za-z0-9_-]{11}$/.test(id || '')
+      ? id
+      : null;
+
+  } catch {
+    return null;
+  }
+}
+
+// 新增影片
+videoSubmit.addEventListener('click', async () => {
+  const title = videoTitle.value.trim();
+  const url = videoUrl.value.trim();
+  const date = videoDate.value;
+  const note = currentNickname === '汪'
+    ? videoNote.value.trim()
+    : '';
+
+  if (!title || !url || !date) {
+    videoMessage.textContent =
+      '請填寫影片標題、網址和遊戲日期 ♡';
+    return;
+  }
+
+  const youtubeId = getYouTubeId(url);
+
+  if (!youtubeId) {
+    videoMessage.textContent =
+      '請貼上正確的 YouTube 影片網址 ♡';
+    return;
+  }
+
+  videoSubmit.disabled = true;
+  videoMessage.textContent = '正在收藏咪的精彩瞬間 ♡';
+
+  try {
+    const { error } = await supabase
+      .from('game_videos')
+      .insert({
+        user_id: currentUserId,
+        author_nickname: currentNickname,
+        title: title,
+        youtube_url:
+          `https://www.youtube.com/watch?v=${youtubeId}`,
+        video_date: date,
+        note: note
+      });
+
+    if (error) throw error;
+
+    videoTitle.value = '';
+    videoUrl.value = '';
+    videoDate.value = '';
+    videoNote.value = '';
+
+    videoMessage.textContent =
+      '收藏成功！咪的精彩瞬間已經保存好了 ♡';
+
+  } catch (error) {
+    videoMessage.textContent =
+      '收藏失敗：' + error.message;
+
+  } finally {
+    videoSubmit.disabled = false;
+  }
+});
+
 </script>
 </body>
 </html>
