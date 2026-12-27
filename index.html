@@ -612,53 +612,113 @@ footer {
 </section>
 
 
-  <section class="page" id="calendar">
-    <div class="eyebrow">SAVE THE DATE</div>
-    <h1>📅 Our Calendar</h1>
-    <p class="intro">把重要的日子，一起圈起來。</p>
-    <div class="placeholder">
-      ♡<br>這裡將會放置月曆。<br>有日記和紀念日的日期會顯示標記。
-    </div>
-  </section>
-
-  <section class="page" id="gallery">
-    <div class="eyebrow">CAPTURE THE MOMENT</div>
-    <h1>📷 Our Gallery</h1>
-    <p class="intro">把喜歡的瞬間，變成永遠的收藏。</p>
-    <div class="placeholder">
-      ♡<br>這裡將會放置拍立得風格的照片牆。<br>之後可以上傳多張照片並分類。
-    </div>
-  </section>
-
-  <section class="page" id="letter">
-    <div class="eyebrow">WORDS FROM THE HEART</div>
-    <h1>💌 Love Letters</h1>
-    <p class="intro">有些心情，想留給你慢慢閱讀。</p>
-    <div class="placeholder">
-      ♡<br>這裡將會收藏你們寫給彼此的信。<br>未來也能設定指定日期開啟。
-    </div>
-  </section>
-
-  <section class="page" id="story">
-    <div class="eyebrow">OUR JOURNEY</div>
-    <h1>♡ Our Story</h1>
-    <p class="intro">從相遇開始，寫下只屬於我們的故事。</p>
-    <div class="placeholder">
-      ♡<br>這裡將會放置交往紀念日、重要事件和未來願望清單。
-    </div>
-  </section>
-
+  
+  <!-- 咪的天：影片收藏與留言 -->
   <section class="page" id="games">
-    <div class="eyebrow">PLAY & REMEMBER</div>
-    <h1>🎮 Game Moments</h1>
-    <p class="intro">那些精彩操作，值得一看再看。</p>
-    <div class="card">
-      <div class="video-box">▶</div>
-      <h3>我們的遊戲收藏</h3>
-      <p>未來可以貼上 YouTube 網址，自訂影片標題、遊戲名稱和備註。</p>
-      <span class="tag">YOUTUBE COLLECTION</span>
+    <div class="eyebrow">OUR VIDEO COLLECTION</div>
+    <h1>🎬 咪的天</h1>
+    <p class="intro">收藏我們喜歡的影片，留下每一次觀看的心情。</p>
+
+    <div class="diary-form">
+      <h2>♡ 收藏一部影片</h2>
+
+      <input
+        type="text"
+        id="video-title"
+        placeholder="幫這部影片取個名字"
+      >
+
+      <input
+        type="url"
+        id="video-url"
+        placeholder="貼上 YouTube 網址"
+      >
+
+      <textarea
+        id="video-note"
+        placeholder="寫下影片備註，或想分享給對方的話..."
+        rows="3"
+      ></textarea>
+
+      <button type="button" id="video-submit">
+        收藏影片 ♡
+      </button>
+
+      <p id="video-message"></p>
+    </div>
+
+    <div class="diary-list">
+      <h2>我們收藏的影片</h2>
+
+      <div id="video-entries">
+        <div class="placeholder">
+          ♡<br>
+          這裡會放置我們收藏的 YouTube 影片。
+        </div>
+      </div>
+    </div>
+
+    <div class="diary-list">
+      <h2>♡ 留言區</h2>
+      <p class="intro">看完影片後，別忘了留下想對彼此說的話。</p>
+
+      <div id="video-comments">
+        <div class="placeholder">
+          ♡<br>
+          這裡會顯示影片留言。
+        </div>
+      </div>
+
+      <textarea
+        id="video-comment-input"
+        placeholder="寫下你的留言..."
+        rows="3"
+      ></textarea>
+
+      <button type="button" id="video-comment-submit">
+        發送留言 ♡
+      </button>
     </div>
   </section>
+
+  <!-- 未來可期：紀念日、共同故事與願望 -->
+  <section class="page" id="future">
+    <div class="eyebrow">OUR FUTURE</div>
+    <h1>✨ 未來可期</h1>
+    <p class="intro">把走過的日子與想去的未來，都收藏在這裡。</p>
+
+    <div class="diary-list">
+      <h2>♡ 重要日子</h2>
+      <div id="future-calendar">
+        <div class="placeholder">
+          ♡<br>
+          這裡會放置月曆與重要紀念日。
+        </div>
+      </div>
+    </div>
+
+    <div class="diary-list">
+      <h2>♡ 我們的故事</h2>
+      <div id="future-timeline">
+        <div class="placeholder">
+          ♡<br>
+          記錄我們一起經歷的重要時刻。
+        </div>
+      </div>
+    </div>
+
+    <div class="diary-list">
+      <h2>♡ 未來願望清單</h2>
+      <div id="future-wishlist">
+        <div class="placeholder">
+          ♡<br>
+          收藏想一起完成的事情、想去的地方，以及未來的小目標。
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
 </main>
 
 <footer>
