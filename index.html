@@ -1289,6 +1289,7 @@ async function uploadDiaryPhotos() {
   }
 }
 
+
 // 新增日記
 diarySubmit.addEventListener('click', async () => {
   const title = diaryTitle.value.trim();
@@ -1301,30 +1302,46 @@ diarySubmit.addEventListener('click', async () => {
   }
 
   diarySubmit.disabled = true;
-  diaryMessage.textContent = '正在收藏這篇日記 ♡';
+  diaryMessage.textContent = '正在收藏日記與照片 ♡';
 
-  const { error } = await supabase
-    .from('diary_entries')
-    .insert({
-      user_id: currentUserId,
-      title: title,
-      content: content,
-      entry_date: date,
-      author_nickname: currentNickname
-    });
+  let photoPaths = [];
 
-  diarySubmit.disabled = false;
+  try {
+    photoPaths = await uploadDiaryPhotos();
 
-  if (error) {
+    const { error } = await supabase
+      .from('diary_entries')
+      .insert({
+        user_id: currentUserId,
+        title: title,
+        content: content,
+        entry_date: date,
+        author_nickname: currentNickname,
+        photo_paths: photoPaths
+      });
+
+    if (error) throw error;
+
+  } catch (error) {
+    if (photoPaths.length > 0) {
+      await supabase.storage
+        .from('diary-photos')
+        .remove(photoPaths);
+    }
+
     diaryMessage.textContent = '儲存失敗：' + error.message;
+    diarySubmit.disabled = false;
     return;
   }
 
   diaryTitle.value = '';
   diaryContent.value = '';
   diaryDate.value = '';
+  diaryImages.value = '';
+  diaryImagePreview.replaceChildren();
 
   diaryMessage.textContent = '收藏成功！這篇回憶已經保存好了 ♡';
+  diarySubmit.disabled = false;
 
   await loadDiaryEntries();
 });
