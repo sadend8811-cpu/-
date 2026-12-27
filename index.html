@@ -651,6 +651,46 @@ footer {
   }
 }
 
+/* 影片收藏表單收合 */
+
+#games .game-add-panel {
+  padding: 22px 26px;
+}
+
+#games .game-add-panel summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+#games .game-add-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+#games .game-add-panel summary::after {
+  content: '+';
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--brown);
+  font-size: 20px;
+}
+
+#games .game-add-panel[open] summary {
+  margin-bottom: 20px;
+}
+
+#games .game-add-panel[open] summary::after {
+  content: '−';
+}
+
 </style>
 </head>
 <body>
@@ -848,8 +888,8 @@ footer {
   <h1>🎬 咪的天</h1>
   <p class="intro">收藏咪的遊戲日常，記錄每一個精彩又可愛的瞬間。</p>
 
-  <div class="diary-form">
-    <h2>♡ 收藏咪的遊戲影片</h2>
+<details class="diary-form game-add-panel">
+  <summary>♡ 收藏新的遊戲影片</summary>
 
     <input
       type="text"
@@ -869,7 +909,7 @@ footer {
     </button>
 
     <p id="video-message"></p>
-  </div>
+ </details>
 
   <div class="diary-list">
     <h2>咪的遊戲日常</h2>
