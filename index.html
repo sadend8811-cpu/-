@@ -1583,6 +1583,7 @@ videoSubmit.addEventListener('click', async () => {
 
     videoMessage.textContent =
       '收藏成功！咪的精彩瞬間已經保存好了 ♡';
+    await loadGameVideos();
 
   } catch (error) {
     videoMessage.textContent =
