@@ -2874,6 +2874,115 @@ footer {
 #cinema .cinema-review-message:empty {
   display: none;
 }
+  /* ===================================
+   咪汪電影院：觀影統計
+=================================== */
+
+#cinema .cinema-stats {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  margin: 18px 0;
+  overflow: hidden;
+}
+
+#cinema .cinema-stats summary {
+  padding: 18px;
+  color: var(--brown);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#cinema .cinema-stats-body {
+  padding: 8px 18px 22px;
+}
+
+#cinema .cinema-stats-total {
+  text-align: center;
+  padding: 18px 0 24px;
+}
+
+#cinema .cinema-stats-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+#cinema .cinema-stats-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: #8983B8;
+  margin: 6px 0;
+}
+
+#cinema .cinema-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#cinema .cinema-stats-grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#cinema .cinema-stats-card {
+  background: #F5F4FA;
+  border-radius: 14px;
+  padding: 16px 6px;
+  text-align: center;
+}
+
+#cinema .cinema-stats-emoji {
+  font-size: 24px;
+}
+
+#cinema .cinema-stats-card .cinema-stats-number {
+  font-size: 25px;
+}
+
+#cinema .cinema-stats-genres {
+  border-top: 1px dashed var(--line);
+  margin-top: 20px;
+  padding-top: 18px;
+}
+
+#cinema .cinema-stats-genre-title {
+  font-size: 13px;
+  color: var(--brown);
+  margin-bottom: 16px;
+}
+
+#cinema .cinema-stats-genre-row {
+  display: grid;
+  grid-template-columns: 65px 1fr 40px;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  font-size: 12px;
+  color: var(--brown);
+}
+
+#cinema .cinema-stats-track {
+  height: 8px;
+  background: #E8E7F1;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#cinema .cinema-stats-fill {
+  height: 100%;
+  background: #B5A8DB;
+  border-radius: 20px;
+  transition: width .3s ease;
+}
+
+#cinema .cinema-stats-empty {
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+  padding: 12px 0;
+}
 </style>
 </head>
 <body>
@@ -7579,6 +7688,118 @@ function createCinemaReviewPanel(item) {
   });
 
   return panel;
+
+}
+  // ===================================
+// 咪汪電影院：觀影統計計算
+// ===================================
+
+function getCinemaStatistics() {
+
+  const completedKeys = new Set(
+
+    cinemaWatchlist
+      .filter(row => row.status === 'completed')
+      .map(row => row.title_key)
+
+  );
+
+  const completed = cinemaLibrary.filter(
+    item => completedKeys.has(item.key)
+  );
+
+  const movies = completed.filter(
+    item => item.media_type === 'movie'
+  ).length;
+
+  const anime = completed.filter(
+    item => item.media_type === 'anime'
+  ).length;
+
+  const animatedMovies = completed.filter(
+    item => item.media_type === 'animated_movie'
+  ).length;
+
+  const mutual = cinemaLibrary.filter(
+    item => cinemaIsMutual(item.key)
+  ).length;
+
+  // 共同平均評分
+
+  const sharedRatings = [];
+
+  completed.forEach(item => {
+
+    const mine = cinemaGetMyReview(item.key);
+
+    const partner = cinemaGetPartnerReview(item.key);
+
+    if (mine?.rating && partner?.rating) {
+
+      sharedRatings.push(
+        (mine.rating + partner.rating) / 2
+      );
+
+    }
+
+  });
+
+  const average = sharedRatings.length
+
+    ? (
+        sharedRatings.reduce(
+          (sum, rating) => sum + rating, 0
+        ) / sharedRatings.length
+      ).toFixed(1)
+
+    : '—';
+
+  // 已看完作品的類型統計
+
+  const genreCounts = new Map();
+
+  completed.forEach(item => {
+
+    const genres = new Set(item.genres || []);
+
+    genres.forEach(genre => {
+
+      if (!genre) return;
+
+      genreCounts.set(
+        genre,
+        (genreCounts.get(genre) || 0) + 1
+      );
+
+    });
+
+  });
+
+  const genres = Array.from(genreCounts.entries())
+
+    .sort((a, b) => b[1] - a[1])
+
+    .slice(0, 8);
+
+  return {
+
+    total: completed.length,
+
+    movies,
+
+    anime,
+
+    animatedMovies,
+
+    mutual,
+
+    average,
+
+    ratedCount: sharedRatings.length,
+
+    genres
+
+  };
 
 }
 </script>
