@@ -6120,7 +6120,17 @@ function createCinemaTicket(item) {
   );
 
   addText('h3', '', item.title);
+if (item.is_custom) {
 
+  card.appendChild(createCinemaHearts(item, card));
+
+  card.appendChild(createCinemaWatchActions(item));
+
+  card.appendChild(createCinemaProgress(item));
+
+  return card;
+
+}
   addText(
     'div',
     'cinema-ticket-original',
@@ -6562,8 +6572,9 @@ function createCinemaCompactCard(item) {
     ? `每集 ${item.duration_minutes} 分鐘`
     : `${item.duration_minutes} 分鐘`;
 
-  meta.textContent =
-    `${item.release_year} · ${typeNames[item.media_type]} · ${duration}`;
+meta.textContent = item.is_custom
+  ? typeNames[item.media_type]
+  : `${item.release_year} · ${typeNames[item.media_type]} · ${duration}`;
 
   info.append(title, meta);
 
