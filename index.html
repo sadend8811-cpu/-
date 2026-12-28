@@ -1743,6 +1743,494 @@ footer {
   }
 
 }
+/* ===================================
+   咪汪電影院：專屬視覺設計
+=================================== */
+
+#cinema {
+  --cinema-accent: #9990C5;
+  --cinema-soft: #EEECF8;
+  --cinema-glow: rgba(153, 144, 197, .22);
+}
+
+/* 主要抽卡面板 */
+
+#cinema .cinema-hero {
+  position: relative;
+  text-align: center;
+  padding: 32px 26px;
+  margin: 24px 0;
+  border-radius: 22px;
+  background: linear-gradient(
+    160deg,
+    var(--paper),
+    var(--cinema-soft)
+  );
+}
+
+#cinema .cinema-ticket-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--cinema-accent);
+}
+
+#cinema .cinema-hero-icon {
+  font-size: 40px;
+  margin: 18px 0 10px;
+}
+
+#cinema .cinema-hero h2 {
+  font-size: 24px;
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+#cinema .cinema-description {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.9;
+  margin: 8px 0 20px;
+}
+
+/* 篩選條件 */
+
+#cinema .cinema-filter-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--brown);
+  margin: 24px 0 12px;
+}
+
+#cinema .cinema-time-options,
+#cinema .cinema-type-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+#cinema .cinema-time-options button,
+#cinema .cinema-type-options button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--brown);
+  border-radius: 20px;
+  padding: 9px 15px;
+  font-size: 12px;
+  transition: .2s;
+}
+
+#cinema .cinema-time-options button.active,
+#cinema .cinema-type-options button.active {
+  background: var(--pink);
+  border-color: var(--cinema-accent);
+  color: var(--dark);
+  box-shadow: 0 3px 10px var(--cinema-glow);
+}
+
+/* 進階篩選 */
+
+#cinema .cinema-advanced {
+  margin: 22px 0;
+  padding: 16px;
+  text-align: left;
+  border: 1px dashed var(--cinema-accent);
+  border-radius: 14px;
+  background: rgba(255,255,255,.45);
+}
+
+#cinema .cinema-advanced summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--brown);
+}
+
+#cinema .cinema-advanced label {
+  display: block;
+  margin: 14px 0 8px;
+  font-size: 12px;
+  color: var(--brown);
+}
+
+#cinema select,
+#cinema input:not([type="checkbox"]),
+#cinema textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--dark);
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 16px;
+}
+
+#cinema .cinema-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#cinema input[type="checkbox"] {
+  accent-color: var(--cinema-accent);
+}
+
+/* 抽卡按鈕 */
+
+#cinema .cinema-draw-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+#cinema .cinema-draw-actions button {
+  border: none;
+  border-radius: 14px;
+  padding: 15px 10px;
+  font-size: 14px;
+  color: var(--dark);
+  background: var(--pink);
+  transition: .2s;
+}
+
+#cinema #cinema-draw-three {
+  background: #C5BFE5;
+}
+
+#cinema .cinema-draw-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px var(--cinema-glow);
+}
+
+#cinema button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+#cinema #cinema-message {
+  font-size: 12px;
+  color: var(--brown);
+  line-height: 1.8;
+}
+
+#cinema #cinema-message:empty {
+  display: none;
+}
+
+/* 電影票券卡片 */
+
+#cinema .cinema-ticket {
+  position: relative;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+
+#cinema .cinema-ticket-type {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--cinema-accent);
+}
+
+#cinema .cinema-ticket h3 {
+  font-size: 19px;
+  color: var(--dark);
+  margin: 10px 0 6px;
+  line-height: 1.5;
+}
+
+#cinema .cinema-ticket-original {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+#cinema .cinema-ticket-meta {
+  font-size: 12px;
+  color: var(--brown);
+  margin: 12px 0;
+}
+
+#cinema .cinema-ticket-description {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--brown);
+}
+
+#cinema .cinema-ticket-divider {
+  border-top: 1px dashed var(--cinema-accent);
+  margin: 18px 0;
+}
+
+#cinema .cinema-ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#cinema .cinema-ticket-actions button {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 8px 13px;
+  font-size: 12px;
+  background: var(--cinema-soft);
+  color: var(--dark);
+}
+
+/* 雙人心動標記 */
+
+#cinema .cinema-hearts {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0;
+}
+
+#cinema .cinema-heart-button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  padding: 4px;
+  color: var(--muted);
+  font-size: 20px;
+}
+
+#cinema .cinema-heart-button.liked {
+  color: var(--cinema-accent);
+}
+
+#cinema .cinema-mini-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+  background: var(--pink);
+}
+
+#cinema .cinema-ticket.mutual {
+  border-color: #C5BFE5;
+  box-shadow: 0 0 18px var(--cinema-glow);
+}
+
+/* 收藏及觀影紀錄區塊 */
+
+#cinema .cinema-panel {
+  padding: 24px;
+  margin: 20px 0;
+  border-radius: 18px;
+}
+
+#cinema .cinema-panel h2 {
+  font-size: 19px;
+  font-weight: 500;
+  margin: 10px 0;
+}
+
+#cinema .cinema-empty {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+  background: var(--cream);
+}
+
+/* 追番進度條 */
+
+#cinema .cinema-progress {
+  height: 7px;
+  background: var(--cinema-soft);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+#cinema .cinema-progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    #DCD8F0,
+    #9990C5
+  );
+  transition: width .4s ease;
+}
+
+/* 星星評分 */
+
+#cinema .cinema-stars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0;
+}
+
+#cinema .cinema-stars button {
+  border: none;
+  background: transparent;
+  color: #C5BFE5;
+  font-size: 24px;
+  padding: 2px;
+}
+
+#cinema .cinema-stars button.active {
+  color: #9990C5;
+}
+
+/* 新增作品收合區 */
+
+#cinema .cinema-add-panel {
+  margin: 20px 0;
+  padding: 22px;
+  border-radius: 16px;
+}
+
+#cinema .cinema-add-panel summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#cinema .cinema-add-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+#cinema .cinema-add-panel summary::after {
+  content: '+';
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--brown);
+  font-size: 20px;
+}
+
+#cinema .cinema-add-panel[open] summary {
+  margin-bottom: 20px;
+}
+
+#cinema .cinema-add-panel[open] summary::after {
+  content: '−';
+}
+
+/* 電影翻卡動畫 */
+
+@keyframes cinemaReveal {
+  0% {
+    opacity: 0;
+    transform: perspective(900px)
+      rotateY(90deg) scale(.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: perspective(900px)
+      rotateY(0deg) scale(1);
+  }
+}
+
+#cinema #cinema-results .cinema-ticket {
+  animation: cinemaReveal .65s ease both;
+}
+
+#cinema #cinema-results .cinema-ticket:nth-child(2) {
+  animation-delay: .15s;
+}
+
+#cinema #cinema-results .cinema-ticket:nth-child(3) {
+  animation-delay: .3s;
+}
+
+/* 手機版適應 */
+
+@media (max-width: 600px) {
+
+  #cinema .cinema-hero {
+    padding: 24px 16px;
+    margin: 16px 0;
+    border-radius: 16px;
+  }
+
+  #cinema .cinema-hero-icon {
+    font-size: 32px;
+  }
+
+  #cinema .cinema-hero h2 {
+    font-size: 22px;
+  }
+
+  #cinema .cinema-time-options,
+  #cinema .cinema-type-options {
+    gap: 6px;
+  }
+
+  #cinema .cinema-time-options button,
+  #cinema .cinema-type-options button {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  #cinema .cinema-panel {
+    padding: 18px;
+    margin: 16px 0;
+    border-radius: 16px;
+  }
+
+  #cinema .cinema-panel h2 {
+    font-size: 18px;
+  }
+
+  #cinema .cinema-ticket {
+    padding: 16px;
+  }
+
+  #cinema .cinema-ticket h3 {
+    font-size: 17px;
+  }
+
+  #cinema .cinema-draw-actions {
+    gap: 8px;
+  }
+
+  #cinema .cinema-add-panel {
+    padding: 18px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #cinema #cinema-results .cinema-ticket {
+    animation: none;
+  }
+
+  #cinema *,
+  #cinema *::before,
+  #cinema *::after {
+    transition: none;
+  }
+
+}
 </style>
 </head>
 <body>
@@ -1833,8 +2321,8 @@ footer {
   <button class="active" data-page="home">♡ HOME</button>
   <button data-page="diary">📖 柴米油鹽醬醋茶</button>
   <button data-page="games">🎬 咪的天</button>
-  <button data-page="future">✨ 未來可期</button>
-</nav>
+<button data-page="cinema">🍿 咪汪電影院</button>
+<button data-page="future">✨ 未來可期</button>
 
 <main>
  
@@ -2090,6 +2578,240 @@ footer {
   <!-- 未來可期：紀念日、共同故事與願望 -->
 
 <!-- 未來可期：紀念日、共同故事與願望 -->
+<!-- ===================================
+     咪汪電影院
+=================================== -->
+
+<section class="page" id="cinema">
+
+  <div class="eyebrow">OUR LITTLE CINEMA</div>
+
+  <h1>🍿 咪汪電影院</h1>
+
+  <p class="intro">
+    今晚的故事，交給命運決定。
+  </p>
+
+  <!-- 電影抽選區 -->
+
+  <div class="card cinema-hero">
+
+    <div class="cinema-ticket-label">
+      ♡ MOVIE NIGHT ♡
+    </div>
+
+    <div class="cinema-hero-icon">🎞️</div>
+
+    <h2>今晚看什麼？</h2>
+
+    <p class="cinema-description">
+      選一段屬於我們的時間，<br>
+      讓命運挑選今晚的故事。
+    </p>
+
+    <!-- 時間篩選 -->
+
+    <div class="cinema-filter-label">
+      TIME TOGETHER
+    </div>
+
+    <div class="cinema-time-options">
+
+      <button type="button" data-time="30">
+        30 MIN
+      </button>
+
+      <button type="button" data-time="60">
+        60 MIN
+      </button>
+
+      <button type="button" data-time="120">
+        120 MIN
+      </button>
+
+      <button type="button" data-time="180">
+        180 MIN
+      </button>
+
+      <button type="button" data-time="all"
+        class="active">
+        ♡ 不限
+      </button>
+
+    </div>
+
+    <!-- 作品篩選 -->
+
+    <div class="cinema-filter-label">
+      WHAT TO WATCH
+    </div>
+
+    <div class="cinema-type-options">
+
+      <button type="button" data-type="all"
+        class="active">
+        全部
+      </button>
+
+      <button type="button" data-type="movie">
+        電影
+      </button>
+
+      <button type="button" data-type="anime">
+        動漫
+      </button>
+
+      <button type="button"
+        data-type="animated_movie">
+        動畫電影
+      </button>
+
+    </div>
+
+    <!-- 進階篩選 -->
+
+    <details class="cinema-advanced">
+
+      <summary>♡ 更多篩選條件</summary>
+
+      <label for="cinema-genre">作品類型</label>
+
+      <select id="cinema-genre">
+        <option value="all">不限類型</option>
+      </select>
+
+      <label for="cinema-region">作品地區</label>
+
+      <select id="cinema-region">
+        <option value="all">不限地區</option>
+      </select>
+
+      <label class="cinema-check">
+        <input type="checkbox"
+          id="cinema-priority" checked>
+        優先抽選雙向心動作品
+      </label>
+
+      <label class="cinema-check">
+        <input type="checkbox"
+          id="cinema-continue" checked>
+        包含正在追的動漫
+      </label>
+
+    </details>
+
+    <!-- 抽卡按鈕 -->
+
+    <div class="cinema-draw-actions">
+
+      <button type="button" id="cinema-draw-one">
+        ♡ 單抽
+      </button>
+
+      <button type="button" id="cinema-draw-three">
+        ♡ 三連抽
+      </button>
+
+    </div>
+
+    <p id="cinema-message"></p>
+
+    <div id="cinema-results"></div>
+
+  </div>
+
+  <!-- 雙向心動 -->
+
+  <div class="card cinema-panel">
+
+    <div class="eyebrow">DOUBLE HEARTS</div>
+
+    <h2>♡ 雙向心動</h2>
+
+    <p class="cinema-description">
+      剛好，我們都想看。
+    </p>
+
+    <div id="cinema-mutual-list"></div>
+
+  </div>
+
+  <!-- 共同待看 -->
+
+  <div class="card cinema-panel">
+
+    <div class="eyebrow">WATCH TOGETHER</div>
+
+    <h2>♡ 想和你一起看</h2>
+
+    <p class="cinema-description">
+      把想看的故事，留給有彼此的夜晚。
+    </p>
+
+    <div id="cinema-planned-list"></div>
+
+  </div>
+
+  <!-- 追番進度 -->
+
+  <div class="card cinema-panel">
+
+    <div class="eyebrow">TO BE CONTINUED</div>
+
+    <h2>▷ 我們正在追</h2>
+
+    <p class="cinema-description">
+      未完待續的故事。
+    </p>
+
+    <div id="cinema-watching-list"></div>
+
+  </div>
+
+  <!-- 共同觀影紀錄 -->
+
+  <div class="card cinema-panel">
+
+    <div class="eyebrow">OUR MOVIE MEMORIES</div>
+
+    <h2>✓ 我們看過的故事</h2>
+
+    <p class="cinema-description">
+      每一部作品，都是一起度過的時間。
+    </p>
+
+    <div id="cinema-completed-list"></div>
+
+  </div>
+
+  <!-- 電影動漫片庫 -->
+
+  <div class="card cinema-panel">
+
+    <div class="eyebrow">OUR COLLECTION</div>
+
+    <h2>🎞️ 私人片庫</h2>
+
+    <input type="search"
+      id="cinema-search"
+      placeholder="搜尋電影或動漫...">
+
+    <div id="cinema-library-list"></div>
+
+  </div>
+
+  <!-- 自訂作品 -->
+
+  <details class="card cinema-add-panel">
+
+    <summary>♡ 收藏新作品</summary>
+
+    <div id="cinema-add-form"></div>
+
+  </details>
+
+</section>
+
 <section class="page" id="future">
   <div class="eyebrow">OUR FUTURE</div>
   <h1>✨ 未來可期</h1>
