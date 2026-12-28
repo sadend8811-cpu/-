@@ -3188,6 +3188,66 @@ footer {
   }
 
 }
+  /* 生活行事曆：分類摺疊 */
+
+.life-calendar-group {
+  background: #F5F4FA;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.life-calendar-group summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--brown);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.life-calendar-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.life-calendar-group-count {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.life-calendar-group summary::after {
+  content: '⌄';
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.life-calendar-group[open] summary::after {
+  content: '⌃';
+}
+
+.life-calendar-group-body {
+  padding: 0 10px 10px;
+}
+
+.life-calendar-group .life-calendar-event {
+  background: var(--paper);
+  margin-bottom: 6px;
+}
+
+.life-calendar-group .life-calendar-event:last-child {
+  margin-bottom: 0;
+}
+
+.life-calendar-group summary:focus-visible {
+  outline: 2px solid #B5A8DB;
+  outline-offset: -2px;
+}
 </style>
 </head>
 <body>
@@ -9084,59 +9144,131 @@ function renderLifeCalendar() {
 
   } else {
 
-    selectedEvents.forEach(event => {
+     const groups = [
 
-      const card = addText(
+      {
+        icon: '🍿',
+        name: '電影',
+        types: ['🎟️', '🎬', '🍿', '⭐']
+      },
+
+      {
+        icon: '📖',
+        name: '紀錄',
+        types: ['📖', '📷', '💜', '✨', '🎁']
+      },
+
+      {
+        icon: '🎮',
+        name: '影片',
+        types: ['🎮']
+      }
+
+    ];
+
+    groups.forEach(group => {
+
+      const items = selectedEvents.filter(
+        event => group.types.includes(event.icon)
+      );
+
+      if (!items.length) return;
+
+      const groupPanel = addText(
         details,
-        'div',
-        'life-calendar-event',
+        'details',
+        'life-calendar-group',
+        ''
+      );
+
+      const summary = addText(
+        groupPanel,
+        'summary',
+        '',
         ''
       );
 
       addText(
-        card,
+        summary,
         'span',
-        'life-calendar-event-icon',
-        event.icon
+        '',
+        group.icon
       );
 
-      const body = addText(
-        card,
+      addText(
+        summary,
+        'span',
+        '',
+        group.name
+      );
+
+      addText(
+        summary,
+        'span',
+        'life-calendar-group-count',
+        items.length + ' 筆'
+      );
+
+      const groupBody = addText(
+        groupPanel,
         'div',
-        'life-calendar-event-body',
+        'life-calendar-group-body',
         ''
       );
 
-      addText(
-        body,
-        'div',
-        'life-calendar-event-type',
-        event.type
-      );
+      items.forEach(event => {
 
-      addText(
-        body,
-        'div',
-        'life-calendar-event-title',
-        event.title
-      );
+        const card = addText(
+          groupBody,
+          'div',
+          'life-calendar-event',
+          ''
+        );
 
-      if (event.note) {
+        addText(
+          card,
+          'span',
+          'life-calendar-event-icon',
+          event.icon
+        );
+
+        const body = addText(
+          card,
+          'div',
+          'life-calendar-event-body',
+          ''
+        );
 
         addText(
           body,
           'div',
-          'life-calendar-event-note',
-          event.note
+          'life-calendar-event-type',
+          event.type
         );
 
-      }
+        addText(
+          body,
+          'div',
+          'life-calendar-event-title',
+          event.title
+        );
+
+        if (event.note) {
+
+          addText(
+            body,
+            'div',
+            'life-calendar-event-note',
+            event.note
+          );
+
+        }
+
+      });
 
     });
 
   }
-
-
   // 圖示說明
 
   const legend = addText(
