@@ -1210,7 +1210,180 @@ footer {
     animation: none;
   }
 }
+/* ===================================
+   全站手機版排版優化
+=================================== */
 
+@media (max-width: 600px) {
+
+  /* 全站文字 */
+
+  body {
+    font-size: 14px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* 頂部網站名稱 */
+
+  .top {
+    padding: 24px 12px 20px;
+  }
+
+  .logo {
+    font-size: 25px;
+    letter-spacing: 1.5px;
+  }
+
+  .subtitle {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-top: 8px;
+  }
+
+  .account-bar {
+    margin-top: 12px;
+    font-size: 11px;
+  }
+
+  .account-bar button {
+    font-size: 11px;
+    padding: 5px 12px;
+  }
+
+  /* 導覽列 */
+
+  nav {
+    gap: 2px;
+    padding: 10px 4px;
+  }
+
+  nav button {
+    font-size: 11px;
+    padding: 8px 6px;
+    white-space: nowrap;
+  }
+
+  /* 頁面基本間距 */
+
+  main {
+    width: 100%;
+    margin: 20px auto;
+    padding: 0 16px 30px;
+  }
+
+  /* 統一標題 */
+
+  h1 {
+    font-size: 22px;
+    line-height: 1.5;
+    margin: 10px 0;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .intro {
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 12px 0 20px;
+  }
+
+  .section-title {
+    font-size: 20px;
+    margin: 24px 0 14px;
+  }
+
+  /* 統一卡片 */
+
+  .welcome,
+  .card,
+  .diary-form,
+  .diary-list,
+  #future .future-panel,
+  #games .game-add-panel {
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  .diary-form,
+  .diary-list {
+    margin: 16px 0;
+  }
+
+  .grid {
+    gap: 12px;
+  }
+
+  /* 統一區塊標題 */
+
+  .diary-form h2,
+  .diary-list h2,
+  #future .future-panel h2 {
+    font-size: 18px;
+    margin: 0 0 16px;
+    line-height: 1.5;
+  }
+
+  .card h3,
+  .diary-entry h3,
+  #games .game-header h3,
+  #future .future-item h3 {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* 統一內文 */
+
+  .diary-entry .diary-body,
+  #games .game-comment-content,
+  #future .future-item-content {
+    font-size: 14px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+  }
+
+  .diary-entry .diary-meta,
+  #future .future-item-date,
+  #future .future-item-author {
+    font-size: 12px;
+  }
+
+  /* 日記間距 */
+
+  .diary-entry {
+    padding: 16px 0;
+  }
+
+  .diary-entry h3 {
+    margin: 0 0 8px;
+  }
+
+  /* 統一小型按鈕 */
+
+  .diary-entry button,
+  #future .future-actions button {
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+  }
+
+  /* 收合式表單標題 */
+
+  #games .game-add-panel summary,
+  #future .future-add-panel summary {
+    font-size: 14px;
+  }
+
+  /* 頁尾 */
+
+  footer {
+    padding: 20px 12px;
+    font-size: 10px;
+  }
+
+}
 </style>
 </head>
 <body>
