@@ -5959,46 +5959,16 @@ function createCinemaHearts(item, card) {
         String(liked)
       );
 
-      // 沿用 HOME 的雙人頭貼
+// 咪汪電影院固定使用貓狗圖示
 
-      const avatarId = nickname === '咪'
-        ? 'mimi-avatar'
-        : 'wang-avatar';
+const placeholder = document.createElement('span');
 
-      const source = document.getElementById(
-        avatarId
-      );
+placeholder.className = 'cinema-mini-placeholder';
 
-      if (
-        source &&
-        source.getAttribute('src') &&
-        !source.hidden
-      ) {
+placeholder.textContent =
+  nickname === '咪' ? '🐱' : '🐶';
 
-        const avatar = document.createElement('img');
-
-        avatar.className = 'cinema-mini-avatar';
-
-        avatar.src = source.src;
-
-        avatar.alt = nickname;
-
-        button.appendChild(avatar);
-
-      } else {
-
-        const placeholder =
-          document.createElement('span');
-
-        placeholder.className =
-          'cinema-mini-placeholder';
-
-        placeholder.textContent =
-          nickname === '咪' ? '🐱' : '🐶';
-
-        button.appendChild(placeholder);
-
-      }
+button.appendChild(placeholder);
 
       const heart = document.createElement('span');
 
