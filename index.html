@@ -4665,12 +4665,17 @@ loadCoupleAvatars();
 // ===================================
 // 7. 顯示登入畫面
 // ===================================
+ function showLogin() {
+
+  // 清除個人中心資料
+
   document.getElementById('profile-avatar')
     ?.replaceChildren();
 
   document.getElementById('profile-nickname')
     ?.replaceChildren();
-    profileReminderVersion++;
+
+  profileReminderVersion++;
 
   const reminderContainer =
     document.getElementById('profile-anniversaries');
@@ -4678,7 +4683,6 @@ loadCoupleAvatars();
   if (reminderContainer) {
     reminderContainer.textContent = '尚無紀念日提醒';
   }
-function showLogin() {
   
   // 清除生活行事曆資料
 
