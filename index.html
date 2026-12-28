@@ -3338,10 +3338,10 @@ showWebsite(data.nickname);
 // ===================================
 // 6. 顯示網站
 // ===================================
-loadCinemaWatchlist();
 function showWebsite(nickname) {
   loadCinemaLikes();
-
+  loadCinemaWatchlist();
+  
   authScreen.classList.add('auth-hidden');
   siteContent.classList.remove('auth-hidden');
 
@@ -5753,6 +5753,10 @@ card.appendChild(
   createCinemaWatchActions(item)
 );
 
+card.appendChild(
+  createCinemaProgress(item)
+);
+
 return card;
 
 }
@@ -6024,7 +6028,7 @@ function renderCinemaWatchlist() {
     titles.forEach(item => {
 
       container.appendChild(
-        createCinemaTicket(item)
+        createCinemaCompactCard(item)
       );
 
     });
