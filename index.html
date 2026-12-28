@@ -3606,6 +3606,86 @@ body {
   }
 
 }
+  /* ===================================
+   個人中心：生活通知
+=================================== */
+
+#profile-notifications {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.profile-notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #FAF9FC;
+  text-align: left;
+}
+
+.notification-unread {
+  background: #F0EDF8;
+  border-color: #DCD8F0;
+}
+
+.notification-icon {
+  font-size: 23px;
+  flex-shrink: 0;
+}
+
+.notification-body {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.notification-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+.notification-description {
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--brown);
+}
+
+.notification-time {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.notification-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: #A69ACB;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+
+  .profile-notification {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .notification-icon {
+    font-size: 20px;
+  }
+
+}
 </style>
 </head>
 <body>
