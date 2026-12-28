@@ -4906,6 +4906,152 @@ avatarInput.addEventListener('change', async () => {
 // 咪汪電影院：基本抽卡系統
 // ===================================
 
+// ===================================
+// 咪汪電影院：雙人心動系統
+// ===================================
+
+let cinemaLikes = [];
+let cinemaLikesReady = false;
+let cinemaLikeBusy = false;
+
+// 讀取雙方的心動標記
+
+async function loadCinemaLikes() {
+
+  cinemaLikesReady = false;
+  cinemaLikes = [];
+
+  if (!currentUserId) return false;
+
+  const userId = currentUserId;
+
+  const { data, error } = await supabase
+    .from('cinema_likes')
+    .select('user_id, title_key');
+
+  if (currentUserId !== userId) {
+    return false;
+  }
+
+  if (error) {
+
+    console.error('心動標記讀取失敗', error);
+
+    return false;
+
+  }
+
+  cinemaLikes = data || [];
+  cinemaLikesReady = true;
+
+  return true;
+
+}
+
+// 判斷自己是否點亮愛心
+
+function cinemaIsMyLike(titleKey) {
+
+  return cinemaLikes.some(item =>
+    item.title_key === titleKey &&
+    item.user_id === currentUserId
+  );
+
+}
+
+// 判斷對方是否點亮愛心
+
+function cinemaIsPartnerLike(titleKey) {
+
+  return cinemaLikes.some(item =>
+    item.title_key === titleKey &&
+    item.user_id !== currentUserId
+  );
+
+}
+
+// 判斷是否雙向心動
+
+function cinemaIsMutual(titleKey) {
+
+  return cinemaIsMyLike(titleKey) &&
+    cinemaIsPartnerLike(titleKey);
+
+}
+
+// 新增或取消自己的愛心
+
+async function toggleCinemaLike(titleKey) {
+
+  if (!currentUserId || cinemaLikeBusy) {
+    return false;
+  }
+
+  cinemaLikeBusy = true;
+
+  const userId = currentUserId;
+
+  try {
+
+    if (!cinemaLikesReady) {
+
+      const loaded = await loadCinemaLikes();
+
+      if (!loaded) {
+        alert('心動標記讀取失敗，請稍後再試 ♡');
+        return false;
+      }
+
+    }
+
+    if (currentUserId !== userId) {
+      return false;
+    }
+
+    let result;
+
+    if (cinemaIsMyLike(titleKey)) {
+
+      result = await supabase
+        .from('cinema_likes')
+        .delete()
+        .eq('user_id', userId)
+        .eq('title_key', titleKey);
+
+    } else {
+
+      result = await supabase
+        .from('cinema_likes')
+        .insert({
+          user_id: userId,
+          title_key: titleKey
+        });
+
+    }
+
+    if (result.error) {
+
+      console.error(result.error);
+
+      alert('心動標記更新失敗，請稍後再試 ♡');
+
+      return false;
+
+    }
+
+    if (currentUserId !== userId) {
+      return false;
+    }
+
+    return await loadCinemaLikes();
+
+  } finally {
+
+    cinemaLikeBusy = false;
+
+  }
+
+}
 let cinemaSelectedTime = 'all';
 let cinemaSelectedType = 'all';
 
