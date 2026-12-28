@@ -10387,11 +10387,13 @@ async function loadProfileAnniversaries() {
 
 let profileNotifications = [];
 let profileNotificationVersion = 0;
+let profileNotificationInteracting = false;
 
-async function loadProfileNotifications() {
+async function loadProfileNotifications(
+  silent = false
+) {
 
   const userId = currentUserId;
-  const version = ++profileNotificationVersion;
 
   const container = document.getElementById(
     'profile-notifications'
@@ -10399,7 +10401,17 @@ async function loadProfileNotifications() {
 
   if (!userId || !container) return;
 
-  container.textContent = '正在讀取生活通知 ♡';
+  if (silent === true &&
+      profileNotificationInteracting) return;
+
+  const version = ++profileNotificationVersion;
+
+  if (silent !== true) {
+
+    container.textContent =
+      '正在讀取生活通知 ♡';
+
+  }
 
   const { data, error } = await supabase
     .from('life_notifications')
@@ -10408,7 +10420,8 @@ async function loadProfileNotifications() {
     .gte('created_at', new Date(
       Date.now() - 30 * 86400000
     ).toISOString())
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: false });
 
   if (
     currentUserId !== userId ||
@@ -10416,12 +10429,32 @@ async function loadProfileNotifications() {
   ) return;
 
   if (error) {
-    container.textContent =
-      '通知讀取失敗：' + error.message;
+
+    if (silent !== true) {
+
+      container.textContent =
+        '通知讀取失敗：' + error.message;
+
+    }
+
     return;
+
   }
 
-  profileNotifications = data || [];
+  const nextNotifications = data || [];
+
+  if (silent === true) {
+
+    if (profileNotificationInteracting) return;
+
+    if (
+      JSON.stringify(profileNotifications) ===
+      JSON.stringify(nextNotifications)
+    ) return;
+
+  }
+
+  profileNotifications = nextNotifications;
 
   renderProfileNotifications();
 
