@@ -9940,7 +9940,10 @@ async function loadProfileAnniversaries() {
 
   const reminders = [
     {
-      title: `在一起 ${anniversaryYears} 週年 ♡`,
+   title: `${anniversaryYears <= 10
+  ? ['零', '一', '二', '三', '四', '五',
+     '六', '七', '八', '九', '十'][anniversaryYears]
+  : anniversaryYears}周年`,
       event_date: anniversary,
       annual: true
     },
