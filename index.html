@@ -6142,6 +6142,148 @@ function createCinemaCompactCard(item) {
 
 }
 
+  // ===================================
+// 咪汪電影院：動漫追番進度
+// ===================================
+
+function createCinemaProgress(item) {
+
+  const panel = document.createElement('div');
+  panel.className = 'cinema-progress';
+
+  const record = cinemaWatchlist.find(
+    row => row.title_key === item.key
+  );
+
+  if (
+    item.media_type !== 'anime' ||
+    !record ||
+    record.status !== 'watching'
+  ) {
+    return panel;
+  }
+
+  let season = Number(record.current_season) || 1;
+  let episodes = Number(record.watched_episodes) || 0;
+
+  const heading = document.createElement('div');
+  heading.className = 'cinema-progress-heading';
+  heading.textContent = '♡ OUR ANIME JOURNEY';
+
+  const seasonText = document.createElement('h3');
+
+  const episodeText = document.createElement('strong');
+
+  function refreshProgress() {
+    seasonText.textContent = `第 ${season} 季`;
+    episodeText.textContent = `已看 ${episodes} 集`;
+  }
+
+  function makeButton(label, action) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.addEventListener('click', action);
+    return button;
+  }
+
+  async function saveProgress(nextSeason, nextEpisodes) {
+
+    if (!currentUserId) return;
+
+    const buttons = panel.querySelectorAll('button');
+
+    buttons.forEach(b => b.disabled = true);
+
+    try {
+
+      const { data, error } = await supabase
+        .from('cinema_watchlist')
+        .update({
+          current_season: nextSeason,
+          watched_episodes: nextEpisodes,
+          updated_at: new Date().toISOString()
+        })
+        .eq('title_key', item.key)
+        .eq('status', 'watching')
+        .eq('current_season', season)
+        .eq('watched_episodes', episodes)
+        .select('current_season, watched_episodes')
+        .single();
+
+      if (error) throw error;
+
+      season = data.current_season;
+      episodes = data.watched_episodes;
+
+      record.current_season = season;
+      record.watched_episodes = episodes;
+
+      refreshProgress();
+
+    } catch (error) {
+
+      alert(
+        '進度更新失敗，請重新整理後再試：' +
+        error.message
+      );
+
+    } finally {
+
+      buttons.forEach(b => b.disabled = false);
+
+    }
+
+  }
+
+  const episodeRow = document.createElement('div');
+  episodeRow.className = 'cinema-progress-row';
+
+  episodeRow.append(
+    makeButton('－', () => {
+      if (episodes > 0) {
+        saveProgress(season, episodes - 1);
+      }
+    }),
+
+    episodeText,
+
+    makeButton('＋', () => {
+      saveProgress(season, episodes + 1);
+    })
+  );
+
+  const seasonRow = document.createElement('div');
+  seasonRow.className = 'cinema-progress-row';
+
+  seasonRow.append(
+    makeButton('‹ 上一季', () => {
+      if (season > 1 &&
+          confirm('切換至上一季，集數將歸零。')) {
+        saveProgress(season - 1, 0);
+      }
+    }),
+
+    makeButton('下一季 ›', () => {
+      if (confirm('切換至下一季，集數將歸零。')) {
+        saveProgress(season + 1, 0);
+      }
+    })
+  );
+
+  refreshProgress();
+
+  panel.append(
+    heading,
+    seasonText,
+    episodeRow,
+    seasonRow
+  );
+
+  return panel;
+
+}
+
 </script>
 </body>
 </html>
