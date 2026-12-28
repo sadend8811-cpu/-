@@ -5035,6 +5035,8 @@ async function loadCinemaWatchlist() {
 
   cinemaWatchlist = data || [];
   cinemaWatchlistReady = true;
+
+renderCinemaWatchlist();
 }
 
 // 取得指定作品的觀影紀錄
@@ -5838,6 +5840,79 @@ document.getElementById(
   drawCinemaTitles(3);
 
 });
+
+// ===================================
+// 咪汪電影院：共同觀影清單顯示
+// ===================================
+
+function renderCinemaWatchlist() {
+
+  const sections = [
+    {
+      status: 'planned',
+      id: 'cinema-planned-list',
+      empty: '還沒有待看的作品 ♡'
+    },
+    {
+      status: 'watching',
+      id: 'cinema-watching-list',
+      empty: '還沒有正在追的作品 ♡'
+    },
+    {
+      status: 'completed',
+      id: 'cinema-completed-list',
+      empty: '我們的觀影回憶，正在慢慢累積 ♡'
+    }
+  ];
+
+  sections.forEach(section => {
+
+    const container =
+      document.getElementById(section.id);
+
+    container.replaceChildren();
+
+    const titles = cinemaLibrary.filter(item =>
+      cinemaWatchlist.some(record =>
+        record.title_key === item.key &&
+        record.status === section.status
+      )
+    );
+
+    if (!titles.length) {
+
+      const empty = document.createElement('div');
+
+      empty.className = 'cinema-empty';
+
+      empty.textContent = section.empty;
+
+      container.appendChild(empty);
+
+      return;
+
+    }
+
+    const count = document.createElement('p');
+
+    count.className = 'cinema-description';
+
+    count.textContent =
+      `♡ 共 ${titles.length} 部作品`;
+
+    container.appendChild(count);
+
+    titles.forEach(item => {
+
+      container.appendChild(
+        createCinemaTicket(item)
+      );
+
+    });
+
+  });
+
+}
 </script>
 </body>
 </html>
