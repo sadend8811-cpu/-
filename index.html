@@ -1511,7 +1511,238 @@ footer {
   }
 
 }
+/* ===================================
+   柴米油鹽醬醋茶：日記收合卡片
+=================================== */
 
+#diary .diary-add-panel {
+  padding: 22px 26px;
+}
+
+#diary .diary-add-panel summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+#diary .diary-add-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+#diary .diary-add-panel summary::after {
+  content: '+';
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--brown);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+#diary .diary-add-panel[open] summary {
+  margin-bottom: 20px;
+}
+
+#diary .diary-add-panel[open] summary::after {
+  content: '−';
+}
+
+@media (max-width: 600px) {
+
+  #diary .diary-add-panel {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  #diary .diary-add-panel summary {
+    font-size: 14px;
+  }
+
+  #diary .diary-add-panel summary::after {
+    width: 28px;
+    height: 28px;
+    font-size: 18px;
+  }
+
+}
+/* ===================================
+   HOME：手機版心動面板精緻化
+=================================== */
+
+@media (max-width: 600px) {
+
+  /* 首頁歡迎區 */
+
+  #home .welcome {
+    padding: 26px 14px 20px;
+  }
+
+  #home .welcome h1 {
+    font-size: 22px;
+    margin: 12px 0;
+  }
+
+  #home .welcome .intro {
+    font-size: 13px;
+    margin: 10px 0 20px;
+  }
+
+  /* 雙人心動面板 */
+
+  #home .couple-counter {
+    width: 100%;
+    margin: 20px auto 0;
+    padding: 18px 10px 16px;
+    border-radius: 16px;
+  }
+
+  #home .couple-row {
+    grid-template-columns: 60px minmax(0, 1fr) 60px;
+    gap: 8px;
+    align-items: start;
+  }
+
+  /* 左右頭貼 */
+
+  #home .couple-avatar {
+    width: 56px;
+    height: 56px;
+    border-width: 3px;
+    box-shadow: 0 3px 12px rgba(90, 90, 140, 0.1);
+  }
+
+  #home .couple-name {
+    font-size: 13px;
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  #home .avatar-change {
+    font-size: 10px;
+    padding: 5px 6px;
+    margin-top: 6px;
+    white-space: nowrap;
+  }
+
+  /* 心電圖 */
+
+  #home .couple-progress {
+    padding-top: 2px;
+  }
+
+  #home .heartbeat-track {
+    margin: 0 auto;
+  }
+
+  #home .heartbeat-base {
+    stroke: #DAD6EA;
+    stroke-width: 3;
+  }
+
+  #home .heartbeat-active {
+    stroke-width: 3.5;
+  }
+
+  #home .heartbeat-light {
+    stroke-width: 4;
+  }
+
+  /* 交往天數 */
+
+  #home .couple-progress #love-days {
+    font-size: clamp(15px, 5vw, 21px);
+    white-space: nowrap;
+    margin: 6px 0 0;
+    letter-spacing: 0.3px;
+  }
+
+  /* 底部紀念文字 */
+
+  #home .couple-bottom {
+    margin-top: 14px;
+    padding-top: 14px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  #home .couple-since {
+    margin-top: 8px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  #home #avatar-message {
+    font-size: 11px;
+    margin: 10px 0 0;
+  }
+
+  #home #avatar-message:empty {
+    display: none;
+  }
+
+  /* 下方功能卡片 */
+
+  #home .section-title {
+    font-size: 19px;
+    margin: 22px 0 12px;
+  }
+
+  #home .card {
+    padding: 16px;
+  }
+
+  #home .card .emoji {
+    font-size: 22px;
+  }
+
+  #home .card h3 {
+    font-size: 15px;
+    margin: 6px 0;
+  }
+
+  #home .card p {
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 6px 0;
+  }
+
+  #home .card .tag {
+    font-size: 9px;
+    padding: 4px 8px;
+  }
+
+}
+
+/* 小尺寸手機額外適應 */
+
+@media (max-width: 360px) {
+
+  #home .couple-row {
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+    gap: 5px;
+  }
+
+  #home .couple-avatar {
+    width: 46px;
+    height: 46px;
+  }
+
+  #home .avatar-change {
+    font-size: 9px;
+    padding: 4px;
+  }
+
+}
 </style>
 </head>
 <body>
@@ -1764,8 +1995,8 @@ footer {
   <h1>🥣 柴米油鹽醬醋茶</h1>
   <p class="intro">把生活裡的小事，通通收藏起來。</p>
 
-  <div class="diary-form">
-    <h2>♡ 記錄生活</h2>
+<details class="diary-form diary-add-panel">
+  <summary>♡ 記錄生活</summary>
 
     <input
       type="text"
@@ -1800,11 +2031,11 @@ footer {
       收藏這篇日記 ♡
     </button>
 
-    <p id="diary-message"></p>
-  </div>
+<p id="diary-message"></p>
+</details>
 
-  <div class="diary-list">
-    <h2>我們的共同回憶</h2>
+<div class="diary-list">
+  <h2>我們的共同回憶</h2>
     <div id="diary-entries">
       <p>日記載入中 ♡</p>
     </div>
