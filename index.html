@@ -3746,7 +3746,43 @@ body {
   opacity: .4;
   cursor: default;
 }
+/* ===================================
+   底部導覽列：未讀通知數字
+=================================== */
 
+nav button[data-page="profile"] {
+  position: relative;
+}
+
+#profile-notification-badge {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #A69ACB;
+  color: white;
+
+  border: 2px solid white;
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+
+  pointer-events: none;
+}
+
+#profile-notification-badge[hidden] {
+  display: none;
+}
 </style>
 </head>
 <body>
@@ -4819,6 +4855,7 @@ loadCoupleAvatars();
  function showLogin() {
      profileNotificationVersion++;
   profileNotifications = [];
+    updateProfileNotificationBadge();
 
   document.getElementById(
     'profile-notifications'
@@ -10277,8 +10314,47 @@ document.getElementById(
   markAllProfileNotificationsRead
 );
 
+// ===================================
+// 生活通知：未讀數字
+// ===================================
+
+function updateProfileNotificationBadge() {
+
+  const button = document.querySelector(
+    'nav button[data-page="profile"]'
+  );
+
+  if (!button) return;
+
+  let badge = document.getElementById(
+    'profile-notification-badge'
+  );
+
+  if (!badge) {
+
+    badge = document.createElement('span');
+
+    badge.id = 'profile-notification-badge';
+
+    button.appendChild(badge);
+
+  }
+
+  const count = currentUserId
+    ? profileNotifications.filter(
+        item => !item.is_read
+      ).length
+    : 0;
+
+  badge.textContent = count > 99
+    ? '99+'
+    : String(count);
+
+  badge.hidden = count === 0;
+
+}
 function renderProfileNotifications() {
-  
+    updateProfileNotificationBadge();
     document.getElementById(
     'profile-read-all'
   ).disabled = !profileNotifications.some(
