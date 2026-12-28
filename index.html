@@ -2733,53 +2733,7 @@ footer {
   letter-spacing: 1px;
 }
   // ===================================
-// 咪汪電影院：讀取自訂收藏作品
-// ===================================
 
-async function loadCinemaCustomTitles() {
-
-  const userId = currentUserId;
-
-  if (!userId) return false;
-
-  const { data, error } = await supabase
-    .from('cinema_titles')
-    .select('*')
-    .order('created_at', { ascending: false });
-
-  if (currentUserId !== userId) return false;
-
-  if (error) {
-    console.error('自訂片庫讀取失敗', error);
-    return false;
-  }
-
-  const customTitles = (data || []).map(item => ({
-
-    ...item,
-
-    key: `custom-${item.id}`,
-
-    original_title: item.original_title || '',
-    release_year: item.release_year || '',
-    region: item.region || '',
-    genres: item.genres || [],
-    description: item.description || '',
-
-    is_custom: true
-
-  }));
-
-  cinemaLibrary.splice(
-    0,
-    cinemaLibrary.length,
-    ...defaultCinemaLibrary,
-    ...customTitles
-  );
-
-  return true;
-
-}
 </style>
 </head>
 <body>
@@ -6876,38 +6830,59 @@ document.getElementById('cinema-search')
 
   });
   // ===================================
-// 咪汪電影院：收藏表單預設片長
-// ===================================
 
-document.querySelectorAll(
-  '#cinema-custom-form input[name="custom-media-type"]'
-).forEach(radio => {
-
-  radio.addEventListener('change', () => {
-
-    const defaults = {
-      movie: 120,
-      anime: 24,
-      animated_movie: 100
-    };
-
-    document.getElementById(
-      'cinema-custom-duration'
-    ).value = defaults[radio.value];
-
-    document.getElementById(
-      'cinema-duration-label'
-    ).textContent = radio.value === 'anime'
-      ? '每集片長'
-      : '電影片長';
-
-  });
-
-});
   document.getElementById('cinema-custom-form')
   .addEventListener('submit', event => {
     event.preventDefault();
   });
+
+  // 咪汪電影院：讀取自訂收藏作品
+// ===================================
+
+async function loadCinemaCustomTitles() {
+
+  const userId = currentUserId;
+
+  if (!userId) return false;
+
+  const { data, error } = await supabase
+    .from('cinema_titles')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (currentUserId !== userId) return false;
+
+  if (error) {
+    console.error('自訂片庫讀取失敗', error);
+    return false;
+  }
+
+  const customTitles = (data || []).map(item => ({
+
+    ...item,
+
+    key: `custom-${item.id}`,
+
+    original_title: item.original_title || '',
+    release_year: item.release_year || '',
+    region: item.region || '',
+    genres: item.genres || [],
+    description: item.description || '',
+
+    is_custom: true
+
+  }));
+
+  cinemaLibrary.splice(
+    0,
+    cinemaLibrary.length,
+    ...defaultCinemaLibrary,
+    ...customTitles
+  );
+
+  return true;
+
+}
 </script>
 </body>
 </html>
