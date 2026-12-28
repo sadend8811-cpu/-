@@ -3711,6 +3711,42 @@ body {
   outline-offset: 3px;
 }
   
+  /* ===================================
+   生活通知：全部已讀按鈕
+=================================== */
+
+.profile-notification-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.profile-notification-heading h3 {
+  margin: 0;
+}
+
+#profile-read-all {
+  padding: 7px 12px;
+  border: 1px solid #DCD8F0;
+  border-radius: 20px;
+  background: #F5F4FA;
+  color: #8983B8;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: .2s;
+}
+
+#profile-read-all:hover:not(:disabled) {
+  background: #E8E3F5;
+}
+
+#profile-read-all:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
 </style>
 </head>
 <body>
@@ -4385,7 +4421,17 @@ body {
   </div>
 
   <div class="profile-panel">
-    <h3>🔔 生活通知</h3>
+    <div class="profile-notification-heading">
+
+  <h3>🔔 生活通知</h3>
+
+  <button type="button"
+    id="profile-read-all"
+    disabled>
+    全部標為已讀
+  </button>
+
+</div>
     <div id="profile-notifications">
       目前沒有新通知
     </div>
@@ -10187,7 +10233,58 @@ async function markProfileNotificationRead(id) {
   await loadProfileNotifications();
 
 }
+// ===================================
+// 生活通知：全部標為已讀
+// ===================================
+
+async function markAllProfileNotificationsRead() {
+
+  const userId = currentUserId;
+
+  if (!userId) return;
+
+  const button = document.getElementById(
+    'profile-read-all'
+  );
+
+  button.disabled = true;
+
+  const { error } = await supabase
+    .from('life_notifications')
+    .update({ is_read: true })
+    .eq('recipient_id', userId)
+    .eq('is_read', false)
+    .gte('created_at', new Date(
+      Date.now() - 30 * 86400000
+    ).toISOString());
+
+  if (currentUserId !== userId) return;
+
+  if (error) {
+    alert('通知更新失敗：' + error.message);
+    button.disabled = false;
+    return;
+  }
+
+  await loadProfileNotifications();
+
+}
+
+document.getElementById(
+  'profile-read-all'
+).addEventListener(
+  'click',
+  markAllProfileNotificationsRead
+);
+
 function renderProfileNotifications() {
+  
+    document.getElementById(
+    'profile-read-all'
+  ).disabled = !profileNotifications.some(
+    item => !item.is_read
+  );
+
 
   const container = document.getElementById(
     'profile-notifications'
