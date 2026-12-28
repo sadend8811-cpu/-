@@ -3981,6 +3981,9 @@ loadCoupleAvatars();
 // ===================================
 
 function showLogin() {
+  document.getElementById(
+  'cinema-statistics'
+)?.remove();
   currentUserId = null;
   currentNickname = '';
 
@@ -6514,6 +6517,7 @@ return card;
 // ===================================
 
 function renderCinemaMutual() {
+  renderCinemaStatistics();
     updateCinemaListCounts();
 renderCinemaLibrary();
   
@@ -6740,6 +6744,7 @@ document.getElementById(
 // ===================================
 
 function renderCinemaWatchlist() {
+  renderCinemaStatistics();
 
   updateCinemaListCounts();
 
@@ -7349,7 +7354,15 @@ async function saveCinemaReview(
     return false;
   }
 
-  return await loadCinemaReviews();
+const loaded = await loadCinemaReviews();
+
+if (loaded && currentUserId === userId) {
+
+  renderCinemaStatistics();
+
+}
+
+return loaded;
 
 }
 
@@ -7800,6 +7813,269 @@ function getCinemaStatistics() {
     genres
 
   };
+
+}
+
+  // ===================================
+// 咪汪電影院：觀影統計面板
+// ===================================
+
+function renderCinemaStatistics() {
+
+  const cinema = document.getElementById('cinema');
+
+  if (!cinema || !currentUserId) return;
+
+  let panel = document.getElementById(
+    'cinema-statistics'
+  );
+
+  if (!panel) {
+
+    panel = document.createElement('details');
+
+    panel.id = 'cinema-statistics';
+
+    panel.className = 'cinema-stats';
+
+    cinema.prepend(panel);
+
+  }
+
+  panel.replaceChildren();
+
+  function addText(parent, tag, className, value) {
+
+    const element = document.createElement(tag);
+
+    element.className = className;
+
+    element.textContent = value;
+
+    parent.appendChild(element);
+
+    return element;
+
+  }
+
+  addText(
+    panel,
+    'summary',
+    '',
+    '♡ 咪汪觀影紀錄'
+  );
+
+  const body = addText(
+    panel,
+    'div',
+    'cinema-stats-body',
+    ''
+  );
+
+  if (
+    !cinemaWatchlistReady ||
+    !cinemaLikesReady ||
+    !cinemaReviewsReady
+  ) {
+
+    addText(
+      body,
+      'div',
+      'cinema-stats-empty',
+      '統計資料尚未完整載入'
+    );
+
+    return;
+
+  }
+
+  const stats = getCinemaStatistics();
+
+  const total = addText(
+    body,
+    'div',
+    'cinema-stats-total',
+    ''
+  );
+
+  addText(
+    total,
+    'div',
+    'cinema-stats-label',
+    'OUR CINEMA STORY'
+  );
+
+  addText(
+    total,
+    'div',
+    'cinema-stats-label',
+    '我們一起看過'
+  );
+
+  addText(
+    total,
+    'div',
+    'cinema-stats-number',
+    stats.total + ' 部作品'
+  );
+
+  const grid = addText(
+    body,
+    'div',
+    'cinema-stats-grid',
+    ''
+  );
+
+  function createStatCard(
+    parent,
+    emoji,
+    number,
+    label,
+    note = ''
+  ) {
+
+    const card = addText(
+      parent,
+      'div',
+      'cinema-stats-card',
+      ''
+    );
+
+    addText(
+      card,
+      'div',
+      'cinema-stats-emoji',
+      emoji
+    );
+
+    addText(
+      card,
+      'div',
+      'cinema-stats-number',
+      number
+    );
+
+    addText(
+      card,
+      'div',
+      'cinema-stats-label',
+      label
+    );
+
+    if (note) {
+
+      addText(
+        card,
+        'div',
+        'cinema-stats-label',
+        note
+      );
+
+    }
+
+  }
+
+  createStatCard(
+    grid, '🎬', stats.movies, '電影'
+  );
+
+  createStatCard(
+    grid, '📺', stats.anime, '動漫'
+  );
+
+  createStatCard(
+    grid, '🎞️', stats.animatedMovies, '動畫電影'
+  );
+
+  const secondGrid = addText(
+    body,
+    'div',
+    'cinema-stats-grid two',
+    ''
+  );
+
+  createStatCard(
+    secondGrid,
+    '🐱 ♥ 🐶',
+    stats.mutual,
+    '雙向心動作品'
+  );
+
+  createStatCard(
+    secondGrid,
+    '★',
+    stats.average,
+    '共同平均評分',
+    '共 ' + stats.ratedCount + ' 部雙人評分'
+  );
+
+  const genreSection = addText(
+    body,
+    'div',
+    'cinema-stats-genres',
+    ''
+  );
+
+  addText(
+    genreSection,
+    'div',
+    'cinema-stats-genre-title',
+    '我們看過的作品類型'
+  );
+
+  if (!stats.genres.length) {
+
+    addText(
+      genreSection,
+      'div',
+      'cinema-stats-empty',
+      '尚無類型統計'
+    );
+
+    return;
+
+  }
+
+  const maxCount = Math.max(
+    ...stats.genres.map(item => item[1])
+  );
+
+  stats.genres.forEach(([genre, count]) => {
+
+    const row = addText(
+      genreSection,
+      'div',
+      'cinema-stats-genre-row',
+      ''
+    );
+
+    addText(row, 'span', '', genre);
+
+    const track = addText(
+      row,
+      'div',
+      'cinema-stats-track',
+      ''
+    );
+
+    const fill = addText(
+      track,
+      'div',
+      'cinema-stats-fill',
+      ''
+    );
+
+    fill.style.width =
+      (count / maxCount * 100) + '%';
+
+    addText(
+      row,
+      'span',
+      '',
+      count + ' 部'
+    );
+
+  });
 
 }
 </script>
