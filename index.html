@@ -3783,6 +3783,71 @@ nav button[data-page="profile"] {
 #profile-notification-badge[hidden] {
   display: none;
 }
+/* ===================================
+   精簡版生活通知
+=================================== */
+
+#profile-notifications {
+  gap: 6px;
+}
+
+.profile-notification {
+  padding: 11px 12px;
+  gap: 9px;
+  align-items: center;
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.profile-notification.notification-unread {
+  background: #F0EDF8;
+}
+
+.notification-icon {
+  font-size: 18px;
+}
+
+.notification-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.notification-description[hidden] {
+  display: none;
+}
+
+.notification-time {
+  margin-top: 3px;
+  font-size: 10px;
+}
+
+.notification-dot {
+  width: 6px;
+  height: 6px;
+  margin-top: 0;
+}
+
+.notification-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #EAE7F1;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.notification-clear:hover {
+  background: #F2DFE5;
+  color: #B77C90;
+}
 </style>
 </head>
 <body>
@@ -10353,6 +10418,33 @@ function updateProfileNotificationBadge() {
   badge.hidden = count === 0;
 
 }
+
+// ===================================
+// 生活通知：清除單筆通知
+// ===================================
+
+async function clearProfileNotification(id) {
+
+  const userId = currentUserId;
+
+  if (!userId) return;
+
+  const { error } = await supabase
+    .from('life_notifications')
+    .delete()
+    .eq('id', id)
+    .eq('recipient_id', userId);
+
+  if (currentUserId !== userId) return;
+
+  if (error) {
+    alert('清除通知失敗：' + error.message);
+    return;
+  }
+
+  await loadProfileNotifications();
+
+}
 function renderProfileNotifications() {
     updateProfileNotificationBadge();
     document.getElementById(
@@ -10445,7 +10537,12 @@ function renderProfileNotifications() {
 
     }
 
-    description.textContent = itemTitle;
+        title.textContent =
+      item.actor_nickname +
+      item.message +
+      (itemTitle ? `「${itemTitle}」` : '');
+
+    description.hidden = true;
 
     const time = document.createElement('div');
     time.className = 'notification-time';
@@ -10468,6 +10565,27 @@ function renderProfileNotifications() {
       dot.className = 'notification-dot';
       card.appendChild(dot);
     }
+
+        const clearButton = document.createElement('button');
+
+    clearButton.type = 'button';
+    clearButton.className = 'notification-clear';
+    clearButton.textContent = '×';
+    clearButton.setAttribute('aria-label', '清除通知');
+
+    clearButton.addEventListener('keydown', event => {
+      event.stopPropagation();
+    });
+
+    clearButton.addEventListener('click', event => {
+
+      event.stopPropagation();
+
+      clearProfileNotification(item.id);
+
+    });
+
+    card.appendChild(clearButton);
 
     container.appendChild(card);
 
