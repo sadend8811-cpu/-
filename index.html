@@ -6963,6 +6963,118 @@ async function loadCinemaCustomTitles() {
   return true;
 
 }
+
+  // ===================================
+// 咪汪電影院：觀影評分資料
+// ===================================
+
+let cinemaReviews = [];
+let cinemaReviewsReady = false;
+let cinemaReviewsVersion = 0;
+
+async function loadCinemaReviews() {
+
+  const version = ++cinemaReviewsVersion;
+  const userId = currentUserId;
+
+  cinemaReviewsReady = false;
+  cinemaReviews = [];
+
+  if (!userId) return false;
+
+  const { data, error } = await supabase
+    .from('cinema_reviews')
+    .select('*');
+
+  if (
+    version !== cinemaReviewsVersion ||
+    userId !== currentUserId
+  ) {
+    return false;
+  }
+
+  if (error) {
+    console.error('觀影評分讀取失敗', error);
+    return false;
+  }
+
+  cinemaReviews = data || [];
+  cinemaReviewsReady = true;
+
+  return true;
+
+}
+
+function cinemaGetMyReview(titleKey) {
+
+  return cinemaReviews.find(review =>
+    review.title_key === titleKey &&
+    review.user_id === currentUserId
+  );
+
+}
+
+function cinemaGetPartnerReview(titleKey) {
+
+  return cinemaReviews.find(review =>
+    review.title_key === titleKey &&
+    review.user_id !== currentUserId
+  );
+
+}
+  // ===================================
+// 咪汪電影院：儲存觀影評分
+// ===================================
+
+async function saveCinemaReview(
+  titleKey,
+  rating,
+  review
+) {
+
+  const userId = currentUserId;
+
+  if (!userId) {
+    throw new Error('請先登入');
+  }
+
+  if (
+    !Number.isInteger(rating) ||
+    rating < 1 ||
+    rating > 5
+  ) {
+    throw new Error('請選擇 1～5 顆星');
+  }
+
+  const { error } = await supabase
+    .from('cinema_reviews')
+    .upsert({
+
+      user_id: userId,
+
+      title_key: titleKey,
+
+      rating: rating,
+
+      review: (review || '').trim(),
+
+      updated_at: new Date().toISOString()
+
+    }, {
+
+      onConflict: 'user_id,title_key'
+
+    });
+
+  if (error) throw error;
+
+  if (currentUserId !== userId) {
+    return false;
+  }
+
+  return await loadCinemaReviews();
+
+}
 </script>
 </body>
 </html>
