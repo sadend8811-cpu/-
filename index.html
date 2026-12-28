@@ -3686,6 +3686,31 @@ body {
   }
 
 }
+
+  /* 未讀通知互動效果 */
+
+.profile-notification {
+  transition: background .2s, border-color .2s;
+}
+
+.profile-notification.notification-unread {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+
+  .profile-notification.notification-unread:hover {
+    background: #E8E3F5;
+    border-color: #CFC6E8;
+  }
+
+}
+
+.profile-notification:focus-visible {
+  outline: 2px solid #A69ACB;
+  outline-offset: 3px;
+}
+  
 </style>
 </head>
 <body>
@@ -10136,7 +10161,32 @@ async function loadProfileNotifications() {
   renderProfileNotifications();
 
 }
+// ===================================
+// 生活通知：標為已讀
+// ===================================
 
+async function markProfileNotificationRead(id) {
+
+  const userId = currentUserId;
+
+  if (!userId) return;
+
+  const { error } = await supabase
+    .from('life_notifications')
+    .update({ is_read: true })
+    .eq('id', id)
+    .eq('recipient_id', userId);
+
+  if (currentUserId !== userId) return;
+
+  if (error) {
+    alert('通知更新失敗：' + error.message);
+    return;
+  }
+
+  await loadProfileNotifications();
+
+}
 function renderProfileNotifications() {
 
   const container = document.getElementById(
@@ -10166,6 +10216,29 @@ function renderProfileNotifications() {
 
     const card = document.createElement('div');
     card.className = 'profile-notification';
+
+        if (!item.is_read) {
+
+      card.setAttribute('role', 'button');
+      card.tabIndex = 0;
+
+      card.addEventListener('click', () => {
+        markProfileNotificationRead(item.id);
+      });
+
+      card.addEventListener('keydown', event => {
+
+        if (
+          event.key === 'Enter' ||
+          event.key === ' '
+        ) {
+          event.preventDefault();
+          markProfileNotificationRead(item.id);
+        }
+
+      });
+
+    }
 
     if (!item.is_read) {
       card.classList.add('notification-unread');
