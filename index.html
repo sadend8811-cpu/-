@@ -2319,6 +2319,135 @@ footer {
 #cinema .cinema-watch-actions button:disabled {
   opacity: 0.5;
 }
+
+/* ===================================
+   咪汪電影院：共同觀影清單分頁
+=================================== */
+
+#cinema .cinema-watchlist-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  padding: 5px;
+  margin: 20px 0;
+  background: #F0EFF7;
+  border-radius: 16px;
+}
+
+#cinema .cinema-watchlist-tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 2px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  transition: all .2s ease;
+}
+
+#cinema .cinema-watchlist-tabs button span {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#cinema .cinema-watchlist-tabs button strong {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+#cinema .cinema-watchlist-tabs button.active {
+  background: #DCD8F0;
+  color: #74799B;
+  box-shadow: 0 3px 8px rgba(116, 121, 155, .12);
+}
+
+#cinema .cinema-watchlist-content {
+  min-width: 0;
+  margin-top: 16px;
+}
+
+#cinema .cinema-watchlist-content > [hidden] {
+  display: none !important;
+}
+
+#cinema .cinema-watchlist-content .cinema-empty {
+  padding: 22px 12px;
+  text-align: center;
+  border-radius: 12px;
+}
+/* ===================================
+   咪汪電影院：精簡作品卡片
+=================================== */
+
+#cinema .cinema-compact-card {
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+#cinema .cinema-compact-card > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+#cinema .cinema-compact-card > summary::-webkit-details-marker {
+  display: none;
+}
+
+#cinema .cinema-compact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+#cinema .cinema-compact-info strong {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--dark);
+  overflow-wrap: anywhere;
+}
+
+#cinema .cinema-compact-info small {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+#cinema .cinema-compact-arrow {
+  flex-shrink: 0;
+  font-size: 24px;
+  color: var(--brown);
+  transition: transform .2s ease;
+}
+
+#cinema .cinema-compact-card[open]
+> summary .cinema-compact-arrow {
+  transform: rotate(90deg);
+}
+
+#cinema .cinema-compact-card[open]
+> summary {
+  background: #F5F3FC;
+}
+
+#cinema .cinema-compact-card .cinema-ticket {
+  margin: 8px;
+  box-shadow: none;
+}
 </style>
 </head>
 <body>
@@ -2810,67 +2939,55 @@ footer {
 
   <!-- 雙向心動 -->
 
-  <div class="card cinema-panel">
+<!-- 咪汪共同觀影清單 -->
 
-    <div class="eyebrow">DOUBLE HEARTS</div>
+<div class="card cinema-panel cinema-watchlist-panel">
 
-    <h2>♡ 雙向心動</h2>
+  <div class="eyebrow">OUR WATCHLIST</div>
 
-    <p class="cinema-description">
-      剛好，我們都想看。
-    </p>
+  <h2>♡ 咪汪觀影清單</h2>
 
-    <div id="cinema-mutual-list"></div>
+  <p class="cinema-description">
+    收藏每一段與彼此共享的故事。
+  </p>
+
+  <div class="cinema-watchlist-tabs">
+
+    <button type="button" data-list="mutual">
+      <span>♡ 心動</span>
+      <strong id="cinema-count-mutual">0</strong>
+    </button>
+
+    <button type="button" data-list="planned" class="active">
+      <span>＋ 待看</span>
+      <strong id="cinema-count-planned">0</strong>
+    </button>
+
+    <button type="button" data-list="watching">
+      <span>▷ 正在追</span>
+      <strong id="cinema-count-watching">0</strong>
+    </button>
+
+    <button type="button" data-list="completed">
+      <span>✓ 已看完</span>
+      <strong id="cinema-count-completed">0</strong>
+    </button>
 
   </div>
 
-  <!-- 共同待看 -->
+  <div class="cinema-watchlist-content">
 
-  <div class="card cinema-panel">
-
-    <div class="eyebrow">WATCH TOGETHER</div>
-
-    <h2>♡ 想和你一起看</h2>
-
-    <p class="cinema-description">
-      把想看的故事，留給有彼此的夜晚。
-    </p>
+    <div id="cinema-mutual-list" hidden></div>
 
     <div id="cinema-planned-list"></div>
 
-  </div>
+    <div id="cinema-watching-list" hidden></div>
 
-  <!-- 追番進度 -->
-
-  <div class="card cinema-panel">
-
-    <div class="eyebrow">TO BE CONTINUED</div>
-
-    <h2>▷ 我們正在追</h2>
-
-    <p class="cinema-description">
-      未完待續的故事。
-    </p>
-
-    <div id="cinema-watching-list"></div>
+    <div id="cinema-completed-list" hidden></div>
 
   </div>
 
-  <!-- 共同觀影紀錄 -->
-
-  <div class="card cinema-panel">
-
-    <div class="eyebrow">OUR MOVIE MEMORIES</div>
-
-    <h2>✓ 我們看過的故事</h2>
-
-    <p class="cinema-description">
-      每一部作品，都是一起度過的時間。
-    </p>
-
-    <div id="cinema-completed-list"></div>
-
-  </div>
+</div>
 
   <!-- 電影動漫片庫 -->
 
@@ -5545,7 +5662,7 @@ function createCinemaWatchActions(item) {
 
   return container;
 }
-function createCinemaTicket(item) {
+function createCinemaCompactCard(item) {
 
   const card = document.createElement('article');
 
@@ -5645,6 +5762,7 @@ return card;
 // ===================================
 
 function renderCinemaMutual() {
+    updateCinemaListCounts();
 
   const container = document.getElementById(
     'cinema-mutual-list'
@@ -5691,9 +5809,9 @@ function renderCinemaMutual() {
 
   mutualTitles.forEach(item => {
 
-    container.appendChild(
-      createCinemaTicket(item)
-    );
+container.appendChild(
+  createCinemaCompactCard(item)
+);
 
   });
 
@@ -5846,7 +5964,8 @@ document.getElementById(
 // ===================================
 
 function renderCinemaWatchlist() {
-
+  updateCinemaListCounts();
+  
   const sections = [
     {
       status: 'planned',
@@ -5913,6 +6032,116 @@ function renderCinemaWatchlist() {
   });
 
 }
+// ===================================
+// 咪汪電影院：觀影清單分頁切換
+// ===================================
+
+document.querySelectorAll(
+  '#cinema .cinema-watchlist-tabs button'
+).forEach(button => {
+
+  button.addEventListener('click', () => {
+
+    document.querySelectorAll(
+      '#cinema .cinema-watchlist-tabs button'
+    ).forEach(b => {
+      b.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    const selected = button.dataset.list;
+
+    ['mutual', 'planned', 'watching', 'completed']
+      .forEach(status => {
+
+        document.getElementById(
+          `cinema-${status}-list`
+        ).hidden = status !== selected;
+
+      });
+
+  });
+
+});
+
+
+// 更新各分頁作品數量
+
+function updateCinemaListCounts() {
+
+  const mutualCount = cinemaLibrary.filter(item =>
+    cinemaIsMutual(item.key)
+  ).length;
+
+  document.getElementById(
+    'cinema-count-mutual'
+  ).textContent = mutualCount;
+
+  ['planned', 'watching', 'completed']
+    .forEach(status => {
+
+      const count = cinemaWatchlist.filter(record =>
+        record.status === status
+      ).length;
+
+      document.getElementById(
+        `cinema-count-${status}`
+      ).textContent = count;
+
+    });
+
+}
+
+// ===================================
+// 咪汪電影院：精簡作品卡片
+// ===================================
+
+function createCinemaCompactCard(item) {
+
+  const details = document.createElement('details');
+  details.className = 'cinema-compact-card';
+
+  const summary = document.createElement('summary');
+
+  const info = document.createElement('div');
+  info.className = 'cinema-compact-info';
+
+  const title = document.createElement('strong');
+  title.textContent = item.title;
+
+  const meta = document.createElement('small');
+
+  const typeNames = {
+    movie: 'MOVIE',
+    anime: 'ANIME',
+    animated_movie: 'ANIMATION'
+  };
+
+  const duration = item.media_type === 'anime'
+    ? `每集 ${item.duration_minutes} 分鐘`
+    : `${item.duration_minutes} 分鐘`;
+
+  meta.textContent =
+    `${item.release_year} · ${typeNames[item.media_type]} · ${duration}`;
+
+  info.append(title, meta);
+
+  const arrow = document.createElement('span');
+  arrow.className = 'cinema-compact-arrow';
+  arrow.textContent = '›';
+
+  summary.append(info, arrow);
+
+  details.append(
+    summary,
+    createCinemaTicket(item)
+  );
+
+  return details;
+
+}
+
 </script>
 </body>
 </html>
