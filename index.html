@@ -6267,8 +6267,13 @@ container.appendChild(
 // 抽卡主程式
 
 async function drawCinemaTitles(count) {
-
-  await loadCinemaLikes();
+await loadCinemaLikes();
+await loadCinemaWatchlist();
+  if (!cinemaWatchlistReady) {
+  document.getElementById('cinema-message').textContent =
+    '觀影紀錄讀取失敗，請稍後再試 ♡';
+  return;
+}
 
   const results = document.getElementById(
     'cinema-results'
@@ -6283,7 +6288,25 @@ async function drawCinemaTitles(count) {
   // 篩選符合條件的作品
 
   const candidates = cinemaLibrary.filter(item => {
+  const watchRecord = cinemaWatchlist.find(
+    record => record.title_key === item.key
+  );
 
+  if (watchRecord?.status === 'completed') {
+    return false;
+  }
+      const includeWatching = document.getElementById(
+    'cinema-continue'
+  ).checked;
+
+  if (
+    !includeWatching &&
+    item.media_type === 'anime' &&
+    watchRecord?.status === 'watching'
+  ) {
+    return false;
+  }
+    
     const matchType =
       cinemaSelectedType === 'all' ||
       item.media_type === cinemaSelectedType;
