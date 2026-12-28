@@ -10011,7 +10011,149 @@ async function loadProfileAnniversaries() {
   });
 
 }
+// ===================================
+// 個人中心：生活通知
+// ===================================
 
+let profileNotifications = [];
+let profileNotificationVersion = 0;
+
+async function loadProfileNotifications() {
+
+  const userId = currentUserId;
+  const version = ++profileNotificationVersion;
+
+  const container = document.getElementById(
+    'profile-notifications'
+  );
+
+  if (!userId || !container) return;
+
+  container.textContent = '正在讀取生活通知 ♡';
+
+  const { data, error } = await supabase
+    .from('life_notifications')
+    .select('*')
+    .eq('recipient_id', userId)
+    .gte('created_at', new Date(
+      Date.now() - 30 * 86400000
+    ).toISOString())
+    .order('created_at', { ascending: false });
+
+  if (
+    currentUserId !== userId ||
+    version !== profileNotificationVersion
+  ) return;
+
+  if (error) {
+    container.textContent =
+      '通知讀取失敗：' + error.message;
+    return;
+  }
+
+  profileNotifications = data || [];
+
+  renderProfileNotifications();
+
+}
+
+function renderProfileNotifications() {
+
+  const container = document.getElementById(
+    'profile-notifications'
+  );
+
+  if (!container) return;
+
+  container.replaceChildren();
+
+  if (!profileNotifications.length) {
+    container.textContent = '目前沒有新通知 ♡';
+    return;
+  }
+
+  const icons = {
+    diary: '📖',
+    video: '🎮',
+    comment: '💬',
+    like: '💜',
+    cinema: '🍿',
+    review: '⭐',
+    future: '✨'
+  };
+
+  profileNotifications.forEach(item => {
+
+    const card = document.createElement('div');
+    card.className = 'profile-notification';
+
+    if (!item.is_read) {
+      card.classList.add('notification-unread');
+    }
+
+    const icon = document.createElement('div');
+    icon.className = 'notification-icon';
+    icon.textContent = icons[item.category] || '♡';
+
+    const body = document.createElement('div');
+    body.className = 'notification-body';
+
+    const title = document.createElement('div');
+    title.className = 'notification-title';
+    title.textContent =
+      item.actor_nickname + item.message;
+
+    const description = document.createElement('div');
+    description.className = 'notification-description';
+
+    let itemTitle = item.item_title || '';
+
+    if (['like', 'cinema', 'review']
+      .includes(item.category)) {
+
+      const movie = cinemaLibrary.find(
+        movie => movie.key === itemTitle
+      );
+
+      itemTitle = movie?.title || '一部作品';
+
+    }
+
+    description.textContent = itemTitle;
+
+    const time = document.createElement('div');
+    time.className = 'notification-time';
+
+    time.textContent = new Date(
+      item.created_at
+    ).toLocaleString('zh-TW', {
+      timeZone: 'Asia/Taipei',
+      month: 'numeric',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+
+    body.append(title, description, time);
+    card.append(icon, body);
+
+    if (!item.is_read) {
+      const dot = document.createElement('span');
+      dot.className = 'notification-dot';
+      card.appendChild(dot);
+    }
+
+    container.appendChild(card);
+
+  });
+
+}
+
+document.querySelector(
+  'nav button[data-page="profile"]'
+).addEventListener('click', () => {
+  loadProfileNotifications();
+});
 // 進入個人中心時更新紀念日
 
 document.querySelector(
