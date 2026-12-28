@@ -3510,9 +3510,31 @@ body {
    電影院頁面寬度統一
 =================================== */
 
-#cinema {
+/* ===================================
+   全站頁面寬度統一
+=================================== */
+
+#home,
+#diary,
+#games,
+#cinema,
+#future,
+#profile {
   width: 100%;
   max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* 主要內容卡片左右對齊 */
+
+#diary .diary-list,
+#games .diary-list,
+#future .diary-list,
+#future .future-panel,
+#profile .profile-header,
+#profile .profile-panel {
+  width: 100%;
+  max-width: 100%;
   margin-left: auto;
   margin-right: auto;
 }
