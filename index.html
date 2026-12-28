@@ -2625,7 +2625,161 @@ footer {
 #cinema .cinema-library-more:hover {
   background: #E8E4F5;
 }
-  
+
+  /* ===================================
+   咪汪電影院：極簡收藏表單
+=================================== */
+
+#cinema #cinema-custom-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+#cinema #cinema-custom-form input[type="text"],
+#cinema #cinema-custom-form input[type="number"] {
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--dark);
+  font: inherit;
+  box-sizing: border-box;
+}
+
+#cinema .cinema-custom-types {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#cinema .cinema-custom-types label {
+  position: relative;
+  cursor: pointer;
+}
+
+#cinema .cinema-custom-types input {
+  position: absolute;
+  opacity: 0;
+}
+
+#cinema .cinema-custom-types span {
+  display: block;
+  padding: 12px 4px;
+  text-align: center;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #F5F6FC;
+  color: var(--brown);
+}
+
+#cinema .cinema-custom-types input:checked + span {
+  background: #DCD8F0;
+  border-color: #B9B0DF;
+  color: var(--dark);
+}
+
+#cinema .cinema-custom-types input:focus-visible + span {
+  outline: 2px solid #9990C5;
+}
+
+#cinema .cinema-custom-duration {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--brown);
+}
+
+#cinema #cinema-custom-duration {
+  width: 85px;
+  margin-left: auto;
+  text-align: center;
+}
+
+#cinema .cinema-custom-save {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  background: #DCD8F0;
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+#cinema .cinema-custom-save:disabled {
+  opacity: .5;
+}
+
+#cinema #cinema-custom-message {
+  margin: 0;
+  font-size: 12px;
+  text-align: center;
+  color: var(--brown);
+}
+
+#cinema #cinema-custom-message:empty {
+  display: none;
+}
+
+#cinema .cinema-custom-footer {
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+  // ===================================
+// 咪汪電影院：讀取自訂收藏作品
+// ===================================
+
+async function loadCinemaCustomTitles() {
+
+  const userId = currentUserId;
+
+  if (!userId) return false;
+
+  const { data, error } = await supabase
+    .from('cinema_titles')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (currentUserId !== userId) return false;
+
+  if (error) {
+    console.error('自訂片庫讀取失敗', error);
+    return false;
+  }
+
+  const customTitles = (data || []).map(item => ({
+
+    ...item,
+
+    key: `custom-${item.id}`,
+
+    original_title: item.original_title || '',
+    release_year: item.release_year || '',
+    region: item.region || '',
+    genres: item.genres || [],
+    description: item.description || '',
+
+    is_custom: true
+
+  }));
+
+  cinemaLibrary.splice(
+    0,
+    cinemaLibrary.length,
+    ...defaultCinemaLibrary,
+    ...customTitles
+  );
+
+  return true;
+
+}
 </style>
 </head>
 <body>
@@ -3189,7 +3343,62 @@ footer {
 
     <summary>♡ 收藏新作品</summary>
 
-    <div id="cinema-add-form"></div>
+ <div id="cinema-add-form">
+
+  <form id="cinema-custom-form">
+
+    <input
+      id="cinema-custom-title"
+      type="text"
+      placeholder="輸入作品名稱..."
+      maxlength="200"
+      required
+    >
+
+    <div class="cinema-custom-types">
+
+      <label>
+        <input type="radio"
+          name="custom-media-type"
+          value="movie">
+        <span>電影</span>
+      </label>
+
+      <label>
+        <input type="radio"
+          name="custom-media-type"
+          value="anime"
+          checked>
+        <span>動漫</span>
+      </label>
+
+      <label>
+        <input type="radio"
+          name="custom-media-type"
+          value="animated_movie">
+        <span>動畫電影</span>
+      </label>
+
+    </div>
+
+
+
+    <button
+      type="submit"
+      class="cinema-custom-save">
+      ♡ 收藏並加入待看
+    </button>
+
+    <p id="cinema-custom-message"
+       role="status"></p>
+
+    <p class="cinema-custom-footer">
+      與你一起，收藏更多故事。
+    </p>
+
+  </form>
+
+</div>
 
   </details>
 
@@ -3328,7 +3537,11 @@ footer {
 
 <script type="module">
 
-import { cinemaLibrary } from './cinema-library.js';
+import {
+  cinemaLibrary as defaultCinemaLibrary
+} from './cinema-library.js';
+
+const cinemaLibrary = [...defaultCinemaLibrary];
 console.log('咪汪電影院片庫載入：', cinemaLibrary.length);
 import { createClient } from
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -3516,9 +3729,11 @@ showWebsite(data.nickname);
 // ===================================
 // 6. 顯示網站
 // ===================================
-function showWebsite(nickname) {
-  loadCinemaLikes();
-  loadCinemaWatchlist();
+async function showWebsite(nickname) {
+
+  await loadCinemaCustomTitles();
+  await loadCinemaLikes();
+  await loadCinemaWatchlist();
   
   authScreen.classList.add('auth-hidden');
   siteContent.classList.remove('auth-hidden');
@@ -3661,32 +3876,95 @@ initializeAuth();
 // 11. 原本網站的導覽列切換
 // ===================================
 
-const buttons = document.querySelectorAll('nav button');
-const pages = document.querySelectorAll('.page');
+document.getElementById('cinema-custom-form')
+  .addEventListener('submit', async event => {
 
-buttons.forEach(button => {
-  button.addEventListener('click', () => {
+    event.preventDefault();
 
-    buttons.forEach(item =>
-      item.classList.remove('active')
+    if (!currentUserId) return;
+
+    const form = event.currentTarget;
+
+    const titleInput = document.getElementById(
+      'cinema-custom-title'
     );
 
-    pages.forEach(page =>
-      page.classList.remove('active')
+    const message = document.getElementById(
+      'cinema-custom-message'
     );
 
-    button.classList.add('active');
+    const button = form.querySelector(
+      'button[type="submit"]'
+    );
 
-    document.getElementById(
-      button.dataset.page
-    ).classList.add('active');
+    const title = titleInput.value.trim();
 
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    const mediaType = form.querySelector(
+      'input[name="custom-media-type"]:checked'
+    ).value;
+
+    if (!title) {
+      message.textContent = '請輸入作品名稱 ♡';
+      return;
+    }
+
+    const exists = cinemaLibrary.some(item =>
+      item.title.trim().toLowerCase() ===
+      title.toLowerCase()
+    );
+
+    if (exists) {
+      message.textContent = '這部作品已經在片庫裡了 ♡';
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = '正在收藏故事 ♡';
+
+    let saved = false;
+
+    try {
+
+      const { error } = await supabase.rpc(
+        'add_cinema_title',
+        {
+          p_title: title,
+          p_media_type: mediaType
+        }
+      );
+
+      if (error) throw error;
+
+      saved = true;
+      form.reset();
+
+      const loaded = await loadCinemaCustomTitles();
+
+      if (!loaded) {
+        throw new Error('片庫讀取失敗');
+      }
+
+      await loadCinemaLikes();
+      await loadCinemaWatchlist();
+
+      renderCinemaLibrary();
+
+      message.textContent =
+        '♡ 收藏成功，已加入共同待看清單！';
+
+    } catch (error) {
+
+      message.textContent = saved
+        ? '已收藏成功，請重新整理網站。'
+        : '收藏失敗：' + error.message;
+
+    } finally {
+
+      button.disabled = false;
+
+    }
+
   });
-});
 
 // ===================================
 // 12. 原本的紀念日計算
@@ -6597,7 +6875,39 @@ document.getElementById('cinema-search')
     renderCinemaLibrary();
 
   });
-  
+  // ===================================
+// 咪汪電影院：收藏表單預設片長
+// ===================================
+
+document.querySelectorAll(
+  '#cinema-custom-form input[name="custom-media-type"]'
+).forEach(radio => {
+
+  radio.addEventListener('change', () => {
+
+    const defaults = {
+      movie: 120,
+      anime: 24,
+      animated_movie: 100
+    };
+
+    document.getElementById(
+      'cinema-custom-duration'
+    ).value = defaults[radio.value];
+
+    document.getElementById(
+      'cinema-duration-label'
+    ).textContent = radio.value === 'anime'
+      ? '每集片長'
+      : '電影片長';
+
+  });
+
+});
+  document.getElementById('cinema-custom-form')
+  .addEventListener('submit', event => {
+    event.preventDefault();
+  });
 </script>
 </body>
 </html>
