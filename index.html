@@ -6044,7 +6044,65 @@ function createCinemaWatchActions(item) {
 
         try {
 
-          await setCinemaWatchStatus(item.key, value);
+const openedCards = Array.from(
+  document.querySelectorAll(
+    '#cinema details.cinema-compact-card[open]'
+  )
+).map(details => ({
+  listId: details.parentElement.id,
+  titleKey: details.querySelector(
+    '.cinema-ticket'
+  )?.dataset.titleKey
+}));
+
+await setCinemaWatchStatus(item.key, value);
+
+document.querySelectorAll(
+  '#cinema details.cinema-compact-card'
+).forEach(details => {
+
+  const ticket = details.querySelector(
+    '.cinema-ticket'
+  );
+
+  const wasOpen = openedCards.some(saved =>
+    saved.listId === details.parentElement.id &&
+    saved.titleKey === ticket?.dataset.titleKey
+  );
+
+  if (wasOpen) {
+    details.open = true;
+  }
+
+});
+
+document.querySelectorAll(
+  '#cinema .cinema-ticket'
+).forEach(ticket => {
+
+  if (ticket.dataset.titleKey !== item.key) return;
+
+  const progress = ticket.querySelector(
+    '.anime-journey'
+  );
+
+  if (progress) {
+    progress.replaceWith(
+      createCinemaProgress(item)
+    );
+  }
+
+  const actions = ticket.querySelector(
+    '.cinema-watch-actions'
+  );
+
+  if (actions) {
+    actions.replaceWith(
+      createCinemaWatchActions(item)
+    );
+  }
+
+});
 
         } finally {
 
@@ -6068,7 +6126,8 @@ function createCinemaTicket(item) {
 
   const card = document.createElement('article');
 
-  card.className = 'cinema-ticket';
+ card.className = 'cinema-ticket';
+card.dataset.titleKey = item.key;
 
   function addText(tag, className, text) {
 
