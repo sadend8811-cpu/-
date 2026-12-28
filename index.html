@@ -3848,6 +3848,94 @@ nav button[data-page="profile"] {
   background: #F2DFE5;
   color: #B77C90;
 }
+/* ===================================
+   生活通知：手機滑動清除
+=================================== */
+
+.notification-swipe {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #E9B7C6;
+  isolation: isolate;
+}
+
+.notification-swipe .profile-notification {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  touch-action: pan-y;
+  transition: transform .22s ease;
+}
+
+.notification-swipe-delete {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 76px;
+  border: none;
+  background: #E9B7C6;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 手機隱藏原本的 × 按鈕 */
+
+@media (hover: none) and (pointer: coarse) {
+
+  .notification-clear {
+    display: none;
+  }
+
+}
+/* ===================================
+   生活通知：清除與展開按鈕
+=================================== */
+
+.notification-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#profile-read-all,
+#profile-clear-all {
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+#profile-clear-all {
+  border: 1px solid #ECDCE3;
+  background: #F8EFF3;
+  color: #B58A9B;
+}
+
+#profile-clear-all:hover:not(:disabled) {
+  background: #F0DFE7;
+}
+
+#profile-clear-all:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.notification-expand {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.notification-expand:hover {
+  color: var(--dark);
+}
 </style>
 </head>
 <body>
@@ -4522,7 +4610,25 @@ nav button[data-page="profile"] {
   </div>
 
   <div class="profile-panel">
-    <div class="profile-notification-heading">
+   <div class="profile-notification-heading">
+
+  <h3>🔔 生活通知</h3>
+
+  <div class="notification-heading-actions">
+
+    <button type="button"
+      id="profile-read-all" disabled>
+      全部已讀
+    </button>
+
+    <button type="button"
+      id="profile-clear-all" disabled>
+      全部清除
+    </button>
+
+  </div>
+
+</div>
 
   <h3>🔔 生活通知</h3>
 
@@ -4906,6 +5012,7 @@ await loadCinemaWatchlist();
   logoutButton.addEventListener('click', logout);
 
 accountBar.append(name, logoutButton);
+  startProfileNotificationUpdates();
 loadDiaryEntries();
 loadGameVideos();
 loadFutureEntries();
@@ -4918,8 +5025,18 @@ loadCoupleAvatars();
 // 7. 顯示登入畫面
 // ===================================
  function showLogin() {
+    stopProfileNotificationUpdates();
      profileNotificationVersion++;
   profileNotifications = [];
+    profileNotificationsExpanded = false;
+
+  document.getElementById(
+    'profile-clear-all'
+  ).disabled = true;
+
+  document.getElementById(
+    'profile-read-all'
+  ).disabled = true;
     updateProfileNotificationBadge();
 
   document.getElementById(
@@ -10383,7 +10500,7 @@ document.getElementById(
 // 生活通知：未讀數字
 // ===================================
 
-function updateProfileNotificationBadge() {
+function updateProfileNotificationBadge(unreadCount) {
 
   const button = document.querySelector(
     'nav button[data-page="profile"]'
@@ -10406,9 +10523,9 @@ function updateProfileNotificationBadge() {
   }
 
   const count = currentUserId
-    ? profileNotifications.filter(
+    ? (unreadCount ?? profileNotifications.filter(
         item => !item.is_read
-      ).length
+      ).length)
     : 0;
 
   badge.textContent = count > 99
@@ -10445,7 +10562,271 @@ async function clearProfileNotification(id) {
   await loadProfileNotifications();
 
 }
+// ===================================
+// 生活通知：手機左滑清除
+// ===================================
+
+function createNotificationSwipe(card, item) {
+
+  const wrapper = document.createElement('div');
+  wrapper.className = 'notification-swipe';
+
+  const action = document.createElement('button');
+  action.type = 'button';
+  action.className = 'notification-swipe-delete';
+  action.textContent = '清除';
+  action.tabIndex = -1;
+
+  wrapper.append(action, card);
+
+  let startX = 0;
+  let startY = 0;
+  let offset = 0;
+  let initialOffset = 0;
+  let dragging = false;
+  let direction = null;
+  let suppressClickUntil = 0;
+
+  function moveCard(value) {
+
+    offset = Math.min(0, value);
+
+    card.style.transform =
+      `translateX(${offset}px)`;
+
+  }
+
+  action.addEventListener('click', () => {
+    clearProfileNotification(item.id);
+  });
+
+  card.addEventListener('touchstart', event => {
+
+    if (event.touches.length !== 1) return;
+
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+
+    initialOffset = offset;
+    dragging = true;
+    direction = null;
+
+    card.style.transition = 'none';
+
+  }, { passive: true });
+
+  card.addEventListener('touchmove', event => {
+
+    if (!dragging) return;
+
+    const dx = event.touches[0].clientX - startX;
+    const dy = event.touches[0].clientY - startY;
+
+    if (!direction) {
+
+      if (Math.max(
+        Math.abs(dx), Math.abs(dy)
+      ) < 8) return;
+
+      direction = Math.abs(dx) > Math.abs(dy)
+        ? 'horizontal'
+        : 'vertical';
+
+    }
+
+    if (direction !== 'horizontal') return;
+
+    if (event.cancelable) {
+      event.preventDefault();
+    }
+
+    moveCard(Math.max(
+      -wrapper.clientWidth,
+      initialOffset + dx
+    ));
+
+  }, { passive: false });
+
+  card.addEventListener('touchend', () => {
+
+    if (!dragging) return;
+
+    dragging = false;
+    card.style.transition = 'transform .22s ease';
+
+    if (direction !== 'horizontal') return;
+
+    suppressClickUntil = Date.now() + 400;
+
+    if (offset < -wrapper.clientWidth * 0.65) {
+
+      moveCard(-wrapper.clientWidth);
+
+      clearProfileNotification(item.id)
+        .finally(() => moveCard(0));
+
+    } else if (offset < -45) {
+
+      moveCard(-76);
+      action.tabIndex = 0;
+
+    } else {
+
+      moveCard(0);
+      action.tabIndex = -1;
+
+    }
+
+  });
+
+  card.addEventListener('touchcancel', () => {
+
+    dragging = false;
+    card.style.transition = 'transform .22s ease';
+    moveCard(0);
+    action.tabIndex = -1;
+
+  });
+
+  card.addEventListener('click', event => {
+
+    if (Date.now() < suppressClickUntil) {
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+    }
+
+  }, true);
+
+  return wrapper;
+
+}
+// ===================================
+// 生活通知：全部清除與展開
+// ===================================
+
+let profileNotificationsExpanded = false;
+
+async function clearAllProfileNotifications() {
+
+  const userId = currentUserId;
+
+  if (!userId || !profileNotifications.length) return;
+
+  if (!confirm('確定清除所有生活通知嗎？')) return;
+
+  const button = document.getElementById(
+    'profile-clear-all'
+  );
+
+  button.disabled = true;
+
+  const { error } = await supabase
+    .from('life_notifications')
+    .delete()
+    .eq('recipient_id', userId);
+
+  if (currentUserId !== userId) return;
+
+  if (error) {
+    alert('清除通知失敗：' + error.message);
+    button.disabled = false;
+    return;
+  }
+
+  profileNotificationsExpanded = false;
+
+  await loadProfileNotifications();
+
+}
+
+document.getElementById(
+  'profile-clear-all'
+).addEventListener(
+  'click',
+  clearAllProfileNotifications
+);
+// ===================================
+// 生活通知：自動更新
+// ===================================
+
+let profileNotificationTimer = null;
+let profileNotificationRefreshing = false;
+
+async function refreshProfileNotificationBadge() {
+
+  const userId = currentUserId;
+
+  if (!userId || document.hidden ||
+      profileNotificationRefreshing) return;
+
+  profileNotificationRefreshing = true;
+
+  try {
+
+    const { count, error } = await supabase
+      .from('life_notifications')
+      .select('id', {
+        count: 'exact',
+        head: true
+      })
+      .eq('recipient_id', userId)
+      .eq('is_read', false)
+      .gte('created_at', new Date(
+        Date.now() - 30 * 86400000
+      ).toISOString());
+
+    if (currentUserId !== userId || error) return;
+
+    updateProfileNotificationBadge(count || 0);
+
+  } finally {
+
+    profileNotificationRefreshing = false;
+
+  }
+
+}
+
+function startProfileNotificationUpdates() {
+
+  stopProfileNotificationUpdates();
+
+  refreshProfileNotificationBadge();
+
+  profileNotificationTimer = setInterval(
+    refreshProfileNotificationBadge,
+    30000
+  );
+
+}
+
+function stopProfileNotificationUpdates() {
+
+  if (profileNotificationTimer !== null) {
+
+    clearInterval(profileNotificationTimer);
+
+    profileNotificationTimer = null;
+
+  }
+
+}
+
+document.addEventListener('visibilitychange', () => {
+
+  if (!document.hidden && currentUserId) {
+
+    refreshProfileNotificationBadge();
+
+  }
+
+});
 function renderProfileNotifications() {
+    document.getElementById(
+    'profile-clear-all'
+  ).disabled = profileNotifications.length === 0;
     updateProfileNotificationBadge();
     document.getElementById(
     'profile-read-all'
@@ -10477,7 +10858,12 @@ function renderProfileNotifications() {
     future: '✨'
   };
 
-  profileNotifications.forEach(item => {
+    const visibleNotifications =
+    profileNotificationsExpanded
+      ? profileNotifications
+      : profileNotifications.slice(0, 5);
+
+  visibleNotifications.forEach(item => {
 
     const card = document.createElement('div');
     card.className = 'profile-notification';
@@ -10587,9 +10973,37 @@ function renderProfileNotifications() {
 
     card.appendChild(clearButton);
 
-    container.appendChild(card);
+    container.appendChild(
+  createNotificationSwipe(card, item)
+    container.appendChild(
+      createNotificationSwipe(card, item)
+    );
 
   });
+
+  if (profileNotifications.length > 5) {
+
+    const toggle = document.createElement('button');
+
+    toggle.type = 'button';
+    toggle.className = 'notification-expand';
+
+    toggle.textContent = profileNotificationsExpanded
+      ? '收合通知 ﹀'
+      : `查看全部通知（${profileNotifications.length}）⌄`;
+
+    toggle.addEventListener('click', () => {
+
+      profileNotificationsExpanded =
+        !profileNotificationsExpanded;
+
+      renderProfileNotifications();
+
+    });
+
+    container.appendChild(toggle);
+
+  }
 
 }
 
