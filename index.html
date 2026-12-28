@@ -10445,7 +10445,12 @@ async function loadProfileNotifications(
 
   if (silent === true) {
 
-    if (profileNotificationInteracting) return;
+        if (
+      profileNotificationInteracting ||
+      document.querySelector(
+        '.notification-swipe[data-swipe-open="true"]'
+      )
+    ) return;
 
     if (
       JSON.stringify(profileNotifications) ===
@@ -10626,6 +10631,8 @@ function createNotificationSwipe(card, item) {
 
     card.style.transform =
       `translateX(${offset}px)`;
+          wrapper.dataset.swipeOpen =
+      offset < 0 ? 'true' : 'false';
 
   }
 
@@ -10641,8 +10648,10 @@ function createNotificationSwipe(card, item) {
     startY = event.touches[0].clientY;
 
     initialOffset = offset;
-    dragging = true;
-    direction = null;
+dragging = true;
+direction = null;
+
+profileNotificationInteracting = true;
 
     card.style.transition = 'none';
 
@@ -10687,6 +10696,8 @@ function createNotificationSwipe(card, item) {
     dragging = false;
     card.style.transition = 'transform .22s ease';
 
+        profileNotificationInteracting = false;
+
     if (direction !== 'horizontal') return;
 
     suppressClickUntil = Date.now() + 400;
@@ -10713,7 +10724,8 @@ function createNotificationSwipe(card, item) {
   });
 
   card.addEventListener('touchcancel', () => {
-
+    profileNotificationInteracting = false;
+    
     dragging = false;
     card.style.transition = 'transform .22s ease';
     moveCard(0);
