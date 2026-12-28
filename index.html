@@ -2448,6 +2448,33 @@ footer {
   margin: 8px;
   box-shadow: none;
 }
+  /* 修正追番進度顯示 */
+
+#cinema .cinema-ticket .cinema-progress:not(:empty) {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 180px;
+  max-height: none;
+  overflow: visible;
+  padding: 20px 12px;
+  margin-top: 16px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: #F5F3FC;
+}
+  /* 美化精簡卡片焦點外框 */
+
+#cinema .cinema-compact-card > summary:focus {
+  outline: none;
+}
+
+#cinema .cinema-compact-card > summary:focus-visible {
+  outline: 2px solid #B9B0DF;
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+  
 </style>
 </head>
 <body>
