@@ -2231,6 +2231,59 @@ footer {
   }
 
 }
+
+/* ===================================
+   咪汪電影院：雙人愛心細節
+=================================== */
+
+#cinema .cinema-hearts {
+  border-top: 1px dashed var(--line);
+  padding-top: 14px;
+  margin-top: 18px;
+  margin-bottom: 0;
+  justify-content: center;
+  gap: 24px;
+}
+
+#cinema .cinema-heart-button {
+  gap: 7px;
+  padding: 6px;
+  font-size: 24px;
+}
+
+#cinema .cinema-heart-button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+#cinema .cinema-mini-avatar,
+#cinema .cinema-mini-placeholder {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+#cinema .cinema-mini-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--cinema-soft);
+  font-size: 18px;
+}
+
+#cinema .cinema-heart-button.liked {
+  color: #9990C5;
+  text-shadow: 0 0 8px rgba(153,144,197,.3);
+}
+
+#cinema .cinema-ticket.mutual {
+  border-color: #B9B0DF;
+  background: linear-gradient(
+    145deg,
+    var(--paper),
+    #F5F2FF
+  );
+  box-shadow: 0 0 20px rgba(153,144,197,.25);
+}
 </style>
 </head>
 <body>
@@ -3135,6 +3188,7 @@ showWebsite(data.nickname);
 // ===================================
 
 function showWebsite(nickname) {
+  loadCinemaLikes();
 
   authScreen.classList.add('auth-hidden');
   siteContent.classList.remove('auth-hidden');
@@ -4906,66 +4960,73 @@ avatarInput.addEventListener('change', async () => {
 // 咪汪電影院：基本抽卡系統
 // ===================================
 
+let cinemaSelectedTime = 'all';
+let cinemaSelectedType = 'all';
 // ===================================
-// 咪汪電影院：雙人心動系統
+// 咪汪電影院：雙人愛心雲端同步
 // ===================================
 
 let cinemaLikes = [];
 let cinemaLikesReady = false;
-let cinemaLikeBusy = false;
+let cinemaLikesVersion = 0;
 
-// 讀取雙方的心動標記
+// 讀取雙人的愛心紀錄
 
 async function loadCinemaLikes() {
+
+  const version = ++cinemaLikesVersion;
+  const userId = currentUserId;
 
   cinemaLikesReady = false;
   cinemaLikes = [];
 
-  if (!currentUserId) return false;
-
-  const userId = currentUserId;
+  if (!userId) return;
 
   const { data, error } = await supabase
     .from('cinema_likes')
     .select('user_id, title_key');
 
-  if (currentUserId !== userId) {
-    return false;
-  }
+  if (
+    version !== cinemaLikesVersion ||
+    userId !== currentUserId
+  ) return;
 
   if (error) {
 
-    console.error('心動標記讀取失敗', error);
+    document.getElementById(
+      'cinema-message'
+    ).textContent =
+      '愛心讀取失敗：' + error.message;
 
-    return false;
+    return;
 
   }
 
   cinemaLikes = data || [];
   cinemaLikesReady = true;
 
-  return true;
+renderCinemaMutual();
 
 }
 
-// 判斷自己是否點亮愛心
+// 判斷自己是否按過愛心
 
 function cinemaIsMyLike(titleKey) {
 
-  return cinemaLikes.some(item =>
-    item.title_key === titleKey &&
-    item.user_id === currentUserId
+  return cinemaLikes.some(like =>
+    like.title_key === titleKey &&
+    like.user_id === currentUserId
   );
 
 }
 
-// 判斷對方是否點亮愛心
+// 判斷另一半是否按過愛心
 
 function cinemaIsPartnerLike(titleKey) {
 
-  return cinemaLikes.some(item =>
-    item.title_key === titleKey &&
-    item.user_id !== currentUserId
+  return cinemaLikes.some(like =>
+    like.title_key === titleKey &&
+    like.user_id !== currentUserId
   );
 
 }
@@ -4983,78 +5044,48 @@ function cinemaIsMutual(titleKey) {
 
 async function toggleCinemaLike(titleKey) {
 
-  if (!currentUserId || cinemaLikeBusy) {
-    return false;
+  if (!currentUserId || !cinemaLikesReady) {
+    return;
   }
-
-  cinemaLikeBusy = true;
 
   const userId = currentUserId;
 
   try {
 
-    if (!cinemaLikesReady) {
-
-      const loaded = await loadCinemaLikes();
-
-      if (!loaded) {
-        alert('心動標記讀取失敗，請稍後再試 ♡');
-        return false;
-      }
-
-    }
-
-    if (currentUserId !== userId) {
-      return false;
-    }
-
-    let result;
-
     if (cinemaIsMyLike(titleKey)) {
 
-      result = await supabase
+      const { error } = await supabase
         .from('cinema_likes')
         .delete()
         .eq('user_id', userId)
         .eq('title_key', titleKey);
 
+      if (error) throw error;
+
     } else {
 
-      result = await supabase
+      const { error } = await supabase
         .from('cinema_likes')
         .insert({
           user_id: userId,
           title_key: titleKey
         });
 
-    }
-
-    if (result.error) {
-
-      console.error(result.error);
-
-      alert('心動標記更新失敗，請稍後再試 ♡');
-
-      return false;
+      if (error) throw error;
 
     }
 
-    if (currentUserId !== userId) {
-      return false;
-    }
+    if (currentUserId !== userId) return;
 
-    return await loadCinemaLikes();
+    await loadCinemaLikes();
 
-  } finally {
+  } catch (error) {
 
-    cinemaLikeBusy = false;
+    alert('愛心更新失敗：' + error.message);
 
   }
 
 }
-let cinemaSelectedTime = 'all';
-let cinemaSelectedType = 'all';
-
 // 時間篩選按鈕
 
 document.querySelectorAll(
@@ -5095,6 +5126,66 @@ document.querySelectorAll(
 
 });
 
+// ===================================
+// 咪汪電影院：自動生成進階篩選
+// ===================================
+
+function initializeCinemaFilters() {
+
+  const genreSelect =
+    document.getElementById('cinema-genre');
+
+  const regionSelect =
+    document.getElementById('cinema-region');
+
+  // 取得所有不重複的作品類型
+
+  const genres = [...new Set(
+    cinemaLibrary.flatMap(
+      item => item.genres || []
+    )
+  )].sort((a, b) =>
+    a.localeCompare(b, 'zh-Hant')
+  );
+
+  // 取得所有不重複的作品地區
+
+  const regions = [...new Set(
+    cinemaLibrary.map(
+      item => item.region
+    ).filter(Boolean)
+  )].sort((a, b) =>
+    a.localeCompare(b, 'zh-Hant')
+  );
+
+  genreSelect.replaceChildren(
+    new Option('不限類型', 'all')
+  );
+
+  regionSelect.replaceChildren(
+    new Option('不限地區', 'all')
+  );
+
+  genres.forEach(genre => {
+
+    genreSelect.add(
+      new Option(genre, genre)
+    );
+
+  });
+
+  regions.forEach(region => {
+
+    regionSelect.add(
+      new Option(region, region)
+    );
+
+  });
+
+}
+
+initializeCinemaFilters();
+
 // 作品類型名稱
 
 function cinemaTypeName(type) {
@@ -5110,7 +5201,131 @@ function cinemaTypeName(type) {
 }
 
 // 建立電影票券卡片
+// ===================================
+// 咪汪電影院：雙人愛心介面
+// ===================================
 
+function createCinemaHearts(item, card) {
+
+  const container = document.createElement('div');
+
+  container.className = 'cinema-hearts';
+
+  function refreshHearts() {
+
+    container.replaceChildren();
+
+    card.classList.toggle(
+      'mutual',
+      cinemaIsMutual(item.key)
+    );
+
+    ['咪', '汪'].forEach(nickname => {
+
+      const isMe = currentNickname === nickname;
+
+      const liked = isMe
+        ? cinemaIsMyLike(item.key)
+        : cinemaIsPartnerLike(item.key);
+
+      const button = document.createElement('button');
+
+      button.type = 'button';
+
+      button.className = 'cinema-heart-button';
+
+      button.classList.toggle('liked', liked);
+
+      button.disabled = !isMe || !cinemaLikesReady;
+
+      button.setAttribute(
+        'aria-label',
+        nickname + '的心動標記'
+      );
+
+      button.setAttribute(
+        'aria-pressed',
+        String(liked)
+      );
+
+      // 沿用 HOME 的雙人頭貼
+
+      const avatarId = nickname === '咪'
+        ? 'mimi-avatar'
+        : 'wang-avatar';
+
+      const source = document.getElementById(
+        avatarId
+      );
+
+      if (
+        source &&
+        source.getAttribute('src') &&
+        !source.hidden
+      ) {
+
+        const avatar = document.createElement('img');
+
+        avatar.className = 'cinema-mini-avatar';
+
+        avatar.src = source.src;
+
+        avatar.alt = nickname;
+
+        button.appendChild(avatar);
+
+      } else {
+
+        const placeholder =
+          document.createElement('span');
+
+        placeholder.className =
+          'cinema-mini-placeholder';
+
+        placeholder.textContent =
+          nickname === '咪' ? '🐱' : '🐶';
+
+        button.appendChild(placeholder);
+
+      }
+
+      const heart = document.createElement('span');
+
+      heart.textContent = liked ? '♥' : '♡';
+
+      button.appendChild(heart);
+
+      if (isMe) {
+
+        button.addEventListener('click', async () => {
+
+          button.disabled = true;
+
+          try {
+
+            await toggleCinemaLike(item.key);
+
+          } finally {
+
+            refreshHearts();
+
+          }
+
+        });
+
+      }
+
+      container.appendChild(button);
+
+    });
+
+  }
+
+  refreshHearts();
+
+  return container;
+
+}
 function createCinemaTicket(item) {
 
   const card = document.createElement('article');
@@ -5192,13 +5407,80 @@ function createCinemaTicket(item) {
 
   }
 
+  // 加入雙人愛心標記
+
+  card.appendChild(
+    createCinemaHearts(item, card)
+  );
+
   return card;
+
+}
+
+// ===================================
+// 咪汪電影院：雙向心動收藏區
+// ===================================
+
+function renderCinemaMutual() {
+
+  const container = document.getElementById(
+    'cinema-mutual-list'
+  );
+
+  container.replaceChildren();
+
+  if (!cinemaLikesReady) {
+
+    container.textContent =
+      '正在讀取彼此的心動紀錄 ♡';
+
+    return;
+
+  }
+
+  const mutualTitles = cinemaLibrary.filter(
+    item => cinemaIsMutual(item.key)
+  );
+
+  if (!mutualTitles.length) {
+
+    const empty = document.createElement('div');
+
+    empty.className = 'cinema-empty';
+
+    empty.textContent =
+      '♡ 還沒有雙向心動的作品，等一個剛剛好的默契。';
+
+    container.appendChild(empty);
+
+    return;
+
+  }
+
+  const count = document.createElement('p');
+
+  count.className = 'cinema-description';
+
+  count.textContent =
+    `♡ 我們有 ${mutualTitles.length} 部共同心動的作品`;
+
+  container.appendChild(count);
+
+  mutualTitles.forEach(item => {
+
+    container.appendChild(
+      createCinemaTicket(item)
+    );
+
+  });
 
 }
 
 // 抽卡主程式
 
-function drawCinemaTitles(count) {
+async function drawCinemaTitles(count) {
+
+  await loadCinemaLikes();
 
   const results = document.getElementById(
     'cinema-results'
@@ -5223,7 +5505,30 @@ function drawCinemaTitles(count) {
       item.duration_minutes <=
         Number(cinemaSelectedTime);
 
-    return matchType && matchTime;
+    const selectedGenre =
+  document.getElementById('cinema-genre').value;
+
+const selectedRegion =
+  document.getElementById('cinema-region').value;
+
+// 判斷作品類型
+
+const matchGenre =
+  selectedGenre === 'all' ||
+  (item.genres || []).includes(selectedGenre);
+
+// 判斷作品地區
+
+const matchRegion =
+  selectedRegion === 'all' ||
+  item.region === selectedRegion;
+
+// 必須符合所有篩選條件
+
+return matchType &&
+  matchTime &&
+  matchGenre &&
+  matchRegion;
 
   });
 
@@ -5249,7 +5554,38 @@ function drawCinemaTitles(count) {
 
   }
 
-  const selected = shuffled.slice(0, count);
+  // 優先抽選雙向心動作品
+
+const prioritizeMutual =
+  document.getElementById('cinema-priority').checked;
+
+let selected;
+
+if (prioritizeMutual && cinemaLikesReady) {
+
+  // 雙方都喜歡的作品
+
+  const mutual = shuffled.filter(
+    item => cinemaIsMutual(item.key)
+  );
+
+  // 其他符合條件的作品
+
+  const others = shuffled.filter(
+    item => !cinemaIsMutual(item.key)
+  );
+
+  // 優先選擇雙向心動，不足時補入其他作品
+
+  selected = [...mutual, ...others].slice(0, count);
+
+} else {
+
+  // 一般隨機抽選
+
+  selected = shuffled.slice(0, count);
+
+}
 
   message.textContent =
     `♡ 命運為我們挑選了 ${selected.length} 部作品`;
