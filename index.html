@@ -3856,6 +3856,9 @@ footer {
     </div>
   </div>
 
+  <!-- 咪汪生活行事曆 -->
+  <div id="life-calendar" class="life-calendar"></div>
+
   <!-- 我們的故事 -->
   <div class="diary-list future-panel">
     <h2>♡ 我們的故事</h2>
@@ -4186,6 +4189,32 @@ loadCoupleAvatars();
 // ===================================
 
 function showLogin() {
+  
+  // 清除生活行事曆資料
+
+lifeCalendarVersion++;
+
+lifeCalendarEvents = [];
+
+lifeCalendarReady = false;
+
+lifeCalendarError = '';
+
+lifeCalendarSelectedDate =
+  getLifeCalendarDate();
+
+lifeCalendarYear = Number(
+  lifeCalendarSelectedDate.slice(0, 4)
+);
+
+lifeCalendarMonth = Number(
+  lifeCalendarSelectedDate.slice(5, 7)
+) - 1;
+
+document.getElementById(
+  'life-calendar'
+)?.replaceChildren();
+  
   document.getElementById(
   'cinema-statistics'
 )?.remove();
@@ -8805,6 +8834,415 @@ function buildLifeCalendarEvents(
   );
 
 }
+
+  // ===================================
+// 未來可期：生活行事曆畫面
+// ===================================
+
+function renderLifeCalendar() {
+
+  const panel = document.getElementById(
+    'life-calendar'
+  );
+
+  if (!panel || !currentUserId) return;
+
+  panel.replaceChildren();
+
+  function addText(parent, tag, className, value) {
+
+    const element = document.createElement(tag);
+
+    element.className = className;
+    element.textContent = value;
+
+    parent.appendChild(element);
+
+    return element;
+
+  }
+
+  // 行事曆標題
+
+  const heading = addText(
+    panel, 'div', 'life-calendar-heading', ''
+  );
+
+  addText(
+    heading,
+    'div',
+    'life-calendar-subtitle',
+    'OUR LITTLE DAYS'
+  );
+
+  addText(
+    heading,
+    'div',
+    'life-calendar-title',
+    '咪汪生活行事曆 ♡'
+  );
+
+
+  // 月份切換
+
+  const navigation = addText(
+    panel, 'div', 'life-calendar-navigation', ''
+  );
+
+  const previous = addText(
+    navigation, 'button', '', '‹'
+  );
+
+  previous.type = 'button';
+
+  previous.setAttribute('aria-label', '上個月');
+
+  previous.addEventListener('click', () => {
+    changeLifeCalendarMonth(-1);
+  });
+
+  addText(
+    navigation,
+    'div',
+    'life-calendar-month',
+    lifeCalendarYear + ' 年 ' +
+    (lifeCalendarMonth + 1) + ' 月'
+  );
+
+  const next = addText(
+    navigation, 'button', '', '›'
+  );
+
+  next.type = 'button';
+
+  next.setAttribute('aria-label', '下個月');
+
+  next.addEventListener('click', () => {
+    changeLifeCalendarMonth(1);
+  });
+
+
+  // 月曆格子
+
+  const grid = addText(
+    panel, 'div', 'life-calendar-grid', ''
+  );
+
+  ['日', '一', '二', '三', '四', '五', '六']
+    .forEach(weekday => {
+
+      addText(
+        grid,
+        'div',
+        'life-calendar-weekday',
+        weekday
+      );
+
+    });
+
+  const firstDay = new Date(
+    lifeCalendarYear,
+    lifeCalendarMonth,
+    1
+  ).getDay();
+
+  const totalDays = new Date(
+    lifeCalendarYear,
+    lifeCalendarMonth + 1,
+    0
+  ).getDate();
+
+  const today = getLifeCalendarDate();
+
+  for (let i = 0; i < firstDay; i++) {
+
+    addText(grid, 'div', '', '');
+
+  }
+
+  for (let day = 1; day <= totalDays; day++) {
+
+    const dateKey =
+      lifeCalendarYear + '-' +
+      String(lifeCalendarMonth + 1)
+        .padStart(2, '0') + '-' +
+      String(day).padStart(2, '0');
+
+    const button = addText(
+      grid,
+      'button',
+      'life-calendar-day',
+      ''
+    );
+
+    button.type = 'button';
+
+    button.classList.toggle(
+      'today',
+      dateKey === today
+    );
+
+    button.classList.toggle(
+      'selected',
+      dateKey === lifeCalendarSelectedDate
+    );
+
+    button.setAttribute(
+      'aria-pressed',
+      String(dateKey === lifeCalendarSelectedDate)
+    );
+
+    button.setAttribute('aria-label', dateKey);
+
+    addText(button, 'span', '', day);
+
+    const dayEvents = lifeCalendarReady
+      ? lifeCalendarEvents.filter(
+          event => event.date === dateKey
+        )
+      : [];
+
+    const icons = [...new Set(
+      dayEvents.map(event => event.icon)
+    )];
+
+    addText(
+      button,
+      'span',
+      'life-calendar-icons',
+      icons.join(' ')
+    );
+
+    button.addEventListener('click', () => {
+
+      lifeCalendarSelectedDate = dateKey;
+
+      renderLifeCalendar();
+
+    });
+
+  }
+
+
+  // 當日生活紀錄
+
+  const details = addText(
+    panel, 'div', 'life-calendar-details', ''
+  );
+
+  const selectedDate = new Date(
+    lifeCalendarSelectedDate + 'T00:00:00+08:00'
+  );
+
+  const dateLabel = new Intl.DateTimeFormat(
+    'zh-TW',
+    {
+      timeZone: 'Asia/Taipei',
+      month: 'long',
+      day: 'numeric',
+      weekday: 'long'
+    }
+  ).format(selectedDate);
+
+  addText(
+    details,
+    'div',
+    'life-calendar-date-title',
+    dateLabel
+  );
+
+  const selectedEvents = lifeCalendarEvents.filter(
+    event => event.date === lifeCalendarSelectedDate
+  );
+
+  if (lifeCalendarError) {
+
+    addText(
+      details,
+      'div',
+      'life-calendar-empty',
+      '生活紀錄讀取失敗，請重新載入。'
+    );
+
+  } else if (!lifeCalendarReady) {
+
+    addText(
+      details,
+      'div',
+      'life-calendar-empty',
+      '正在讀取生活紀錄……'
+    );
+
+  } else if (!selectedEvents.length) {
+
+    addText(
+      details,
+      'div',
+      'life-calendar-empty',
+      '這一天尚無紀錄'
+    );
+
+  } else {
+
+    selectedEvents.forEach(event => {
+
+      const card = addText(
+        details,
+        'div',
+        'life-calendar-event',
+        ''
+      );
+
+      addText(
+        card,
+        'span',
+        'life-calendar-event-icon',
+        event.icon
+      );
+
+      const body = addText(
+        card,
+        'div',
+        'life-calendar-event-body',
+        ''
+      );
+
+      addText(
+        body,
+        'div',
+        'life-calendar-event-type',
+        event.type
+      );
+
+      addText(
+        body,
+        'div',
+        'life-calendar-event-title',
+        event.title
+      );
+
+      if (event.note) {
+
+        addText(
+          body,
+          'div',
+          'life-calendar-event-note',
+          event.note
+        );
+
+      }
+
+    });
+
+  }
+
+
+  // 圖示說明
+
+  const legend = addText(
+    panel, 'div', 'life-calendar-legend', ''
+  );
+
+  [
+    '📖 日記',
+    '📷 照片',
+    '🎮 影片',
+    '🎟️ 待看',
+    '🎬 開始觀看',
+    '🍿 看完',
+    '⭐ 評分',
+    '💜 重要回憶',
+    '✨ 未來計畫',
+    '🎁 願望完成'
+  ].forEach(label => {
+
+    addText(legend, 'div', '', label);
+
+  });
+
+}
+  // ===================================
+// 未來可期：月份切換
+// ===================================
+
+function changeLifeCalendarMonth(amount) {
+
+  const date = new Date(
+    lifeCalendarYear,
+    lifeCalendarMonth + amount,
+    1
+  );
+
+  lifeCalendarYear = date.getFullYear();
+
+  lifeCalendarMonth = date.getMonth();
+
+  const today = getLifeCalendarDate();
+
+  const monthKey =
+    lifeCalendarYear + '-' +
+    String(lifeCalendarMonth + 1)
+      .padStart(2, '0');
+
+  lifeCalendarSelectedDate =
+    today.startsWith(monthKey)
+
+      ? today
+
+      : monthKey + '-01';
+
+  renderLifeCalendar();
+
+}
+
+
+// ===================================
+// 未來可期：重新載入生活紀錄
+// ===================================
+
+async function refreshLifeCalendar() {
+
+  const userId = currentUserId;
+
+  if (!userId) return;
+
+  const loading = loadLifeCalendar();
+
+  renderLifeCalendar();
+
+  await loading;
+
+  if (currentUserId !== userId) return;
+
+  renderLifeCalendar();
+
+}
+
+
+  // ===================================
+// 未來可期：進入頁面時更新行事曆
+// ===================================
+
+document.querySelectorAll(
+  'nav button[data-page]'
+).forEach(button => {
+
+  if (button.dataset.page === 'future') {
+
+    button.addEventListener('click', () => {
+
+      if (currentUserId) {
+
+        refreshLifeCalendar();
+
+      }
+
+    });
+
+  }
+
+});
+  
 </script>
 </body>
 </html>
