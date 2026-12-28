@@ -2992,6 +2992,202 @@ footer {
   outline-offset: -2px;
   border-radius: 18px;
 }
+
+  /* ===================================
+   未來可期：咪汪生活行事曆
+=================================== */
+
+.life-calendar {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 22px 16px;
+  margin: 20px 0;
+}
+
+.life-calendar-heading {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.life-calendar-subtitle {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.life-calendar-title {
+  font-size: 20px;
+  color: var(--brown);
+  font-weight: 600;
+}
+
+.life-calendar-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.life-calendar-navigation button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--brown);
+  font-size: 18px;
+}
+
+.life-calendar-month {
+  font-size: 16px;
+  color: var(--brown);
+  font-weight: 600;
+}
+
+.life-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.life-calendar-weekday {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 8px 0;
+}
+
+.life-calendar-day {
+  min-width: 0;
+  min-height: 66px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #F7F6FB;
+  color: var(--dark);
+  padding: 7px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.life-calendar-day.today {
+  border-color: #A294C9;
+}
+
+.life-calendar-day.selected {
+  background: #DCD8F0;
+  border-color: #B5A8DB;
+}
+
+.life-calendar-day:focus-visible {
+  outline: 2px solid #A294C9;
+  outline-offset: -2px;
+}
+
+.life-calendar-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.life-calendar-details {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+}
+
+.life-calendar-date-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--brown);
+  margin-bottom: 14px;
+}
+
+.life-calendar-event {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #F5F4FA;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 8px;
+}
+
+.life-calendar-event-icon {
+  font-size: 23px;
+  flex-shrink: 0;
+}
+
+.life-calendar-event-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.life-calendar-event-type {
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.life-calendar-event-title {
+  font-size: 14px;
+  color: var(--dark);
+  overflow-wrap: anywhere;
+}
+
+.life-calendar-event-note {
+  font-size: 12px;
+  color: var(--brown);
+  margin-top: 5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.life-calendar-empty {
+  text-align: center;
+  padding: 22px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.life-calendar-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 4px;
+  border-top: 1px dashed var(--line);
+  margin-top: 18px;
+  padding-top: 18px;
+  font-size: 11px;
+  color: var(--brown);
+}
+
+@media (max-width: 480px) {
+
+  .life-calendar {
+    padding: 18px 10px;
+  }
+
+  .life-calendar-grid {
+    gap: 3px;
+  }
+
+  .life-calendar-day {
+    min-height: 58px;
+    font-size: 11px;
+  }
+
+  .life-calendar-icons {
+    font-size: 10px;
+  }
+
+}
 </style>
 </head>
 <body>
@@ -8085,6 +8281,528 @@ function renderCinemaStatistics() {
     );
 
   });
+
+}
+
+  // ===================================
+// 未來可期：生活行事曆資料
+// ===================================
+
+let lifeCalendarEvents = [];
+
+let lifeCalendarReady = false;
+
+let lifeCalendarVersion = 0;
+
+let lifeCalendarError = '';
+
+
+// 統一轉換成台灣日期
+
+function getLifeCalendarDate(value = new Date()) {
+
+  if (!value) return '';
+
+  if (
+    typeof value === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(value)
+  ) {
+
+    return value;
+
+  }
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return '';
+  }
+
+  const parts = new Intl.DateTimeFormat(
+    'en-CA',
+    {
+      timeZone: 'Asia/Taipei',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }
+  ).formatToParts(date);
+
+  const year = parts.find(
+    part => part.type === 'year'
+  ).value;
+
+  const month = parts.find(
+    part => part.type === 'month'
+  ).value;
+
+  const day = parts.find(
+    part => part.type === 'day'
+  ).value;
+
+  return `${year}-${month}-${day}`;
+
+}
+
+
+// 行事曆初始日期
+
+let lifeCalendarSelectedDate =
+  getLifeCalendarDate();
+
+let lifeCalendarYear = Number(
+  lifeCalendarSelectedDate.slice(0, 4)
+);
+
+let lifeCalendarMonth = Number(
+  lifeCalendarSelectedDate.slice(5, 7)
+) - 1;
+
+
+// 分頁讀取資料，避免只取得前 1000 筆
+
+async function fetchLifeCalendarRows(
+  table,
+  columns,
+  orderColumn,
+  userId,
+  version
+) {
+
+  const rows = [];
+
+  const pageSize = 500;
+
+  let offset = 0;
+
+  while (true) {
+
+    if (
+      currentUserId !== userId ||
+      lifeCalendarVersion !== version
+    ) {
+
+      throw new Error('讀取已取消');
+
+    }
+
+    let query = supabase
+      .from(table)
+      .select(columns)
+      .order(orderColumn, { ascending: true });
+
+    if (table === 'cinema_reviews') {
+
+      query = query.order(
+        'title_key',
+        { ascending: true }
+      );
+
+    }
+
+    const { data, error } = await query.range(
+      offset,
+      offset + pageSize - 1
+    );
+
+    if (error) throw error;
+
+    rows.push(...(data || []));
+
+    if (!data || data.length < pageSize) {
+      break;
+    }
+
+    offset += pageSize;
+
+  }
+
+  return rows;
+
+}
+
+
+// 讀取五個資料表
+
+async function loadLifeCalendar() {
+
+  const userId = currentUserId;
+
+  const version = ++lifeCalendarVersion;
+
+  lifeCalendarReady = false;
+
+  lifeCalendarError = '';
+
+  if (!userId) {
+
+    lifeCalendarEvents = [];
+
+    return false;
+
+  }
+
+  try {
+
+    const [
+      diaries,
+      videos,
+      watchlist,
+      reviews,
+      future
+    ] = await Promise.all([
+
+      fetchLifeCalendarRows(
+        'diary_entries',
+        'id,title,entry_date,author_nickname,photo_paths',
+        'id',
+        userId,
+        version
+      ),
+
+      fetchLifeCalendarRows(
+        'game_videos',
+        'id,title,author_nickname,created_at',
+        'id',
+        userId,
+        version
+      ),
+
+      fetchLifeCalendarRows(
+        'cinema_watchlist',
+        'title_key,status,started_on,completed_on,created_at',
+        'title_key',
+        userId,
+        version
+      ),
+
+      fetchLifeCalendarRows(
+        'cinema_reviews',
+        'user_id,title_key,rating,created_at',
+        'user_id',
+        userId,
+        version
+      ),
+
+      fetchLifeCalendarRows(
+        'future_entries',
+        'id,category,title,event_date,is_completed,completed_at',
+        'id',
+        userId,
+        version
+      )
+
+    ]);
+
+    if (
+      currentUserId !== userId ||
+      lifeCalendarVersion !== version
+    ) {
+
+      return false;
+
+    }
+
+    lifeCalendarEvents =
+      buildLifeCalendarEvents(
+        diaries,
+        videos,
+        watchlist,
+        reviews,
+        future
+      );
+
+    lifeCalendarReady = true;
+
+    return true;
+
+  } catch (error) {
+
+    if (
+      currentUserId !== userId ||
+      lifeCalendarVersion !== version
+    ) {
+
+      return false;
+
+    }
+
+    lifeCalendarEvents = [];
+
+    lifeCalendarError = error.message;
+
+    console.error(
+      '生活行事曆讀取失敗',
+      error
+    );
+
+    return false;
+
+  }
+
+}
+  // ===================================
+// 未來可期：整合生活紀錄
+// ===================================
+
+function buildLifeCalendarEvents(
+  diaries,
+  videos,
+  watchlist,
+  reviews,
+  future
+) {
+
+  const events = [];
+
+  function addEvent(
+    date,
+    icon,
+    type,
+    title,
+    note = ''
+  ) {
+
+    const dateKey = getLifeCalendarDate(date);
+
+    if (!dateKey) return;
+
+    events.push({
+
+      date: dateKey,
+
+      icon,
+
+      type,
+
+      title,
+
+      note
+
+    });
+
+  }
+
+
+  // 取得咪或汪的暱稱
+
+  function getNicknameLabel(nickname) {
+
+    if (nickname === '咪') return '🐱 咪';
+
+    if (nickname === '汪') return '🐶 汪';
+
+    return nickname || '';
+
+  }
+
+
+  // 取得電影院作品名稱
+
+  function getCinemaTitle(titleKey) {
+
+    const item = cinemaLibrary.find(
+      work => work.key === titleKey
+    );
+
+    return item?.title || '未收錄作品';
+
+  }
+
+
+  // 生活日記與照片
+
+  diaries.forEach(entry => {
+
+    addEvent(
+      entry.entry_date,
+      '📖',
+      '生活日記',
+      entry.title,
+      getNicknameLabel(entry.author_nickname)
+    );
+
+    const photoCount =
+      entry.photo_paths?.length || 0;
+
+    if (photoCount > 0) {
+
+      addEvent(
+        entry.entry_date,
+        '📷',
+        '生活照片',
+        entry.title,
+        '共 ' + photoCount + ' 張照片'
+      );
+
+    }
+
+  });
+
+
+  // 咪的天：新增影片
+
+  videos.forEach(video => {
+
+    addEvent(
+      video.created_at,
+      '🎮',
+      '新增遊戲影片',
+      video.title,
+      getNicknameLabel(video.author_nickname)
+    );
+
+  });
+
+
+  // 咪汪電影院：觀看紀錄
+
+  watchlist.forEach(record => {
+
+    const title = getCinemaTitle(
+      record.title_key
+    );
+
+    addEvent(
+      record.created_at,
+      '🎟️',
+      '加入觀影清單',
+      title
+    );
+
+    if (record.started_on) {
+
+      addEvent(
+        record.started_on,
+        '🎬',
+        '開始觀看',
+        title
+      );
+
+    }
+
+    if (
+      record.status === 'completed' &&
+      record.completed_on
+    ) {
+
+      addEvent(
+        record.completed_on,
+        '🍿',
+        '完成觀看',
+        title
+      );
+
+    }
+
+  });
+
+
+  // 咪汪電影院：首次評分
+
+  reviews.forEach(review => {
+
+    if (
+      !Number.isInteger(review.rating) ||
+      review.rating < 1 ||
+      review.rating > 5
+    ) {
+
+      return;
+
+    }
+
+    const nickname =
+      review.user_id === currentUserId
+
+        ? currentNickname
+
+        : currentNickname === '咪'
+          ? '汪'
+          : '咪';
+
+    const stars =
+      '★'.repeat(review.rating) +
+      '☆'.repeat(5 - review.rating);
+
+    addEvent(
+      review.created_at,
+      '⭐',
+      '觀影評分',
+      getCinemaTitle(review.title_key),
+      getNicknameLabel(nickname) + '　' + stars
+    );
+
+  });
+
+
+  // 未來可期：重要日期與計畫
+
+  future.forEach(entry => {
+
+    if (
+      entry.category === 'timeline' &&
+      entry.event_date
+    ) {
+
+      addEvent(
+        entry.event_date,
+        '💜',
+        '重要回憶',
+        entry.title
+      );
+
+    }
+
+    if (
+      entry.category === 'calendar' &&
+      entry.event_date
+    ) {
+
+      addEvent(
+        entry.event_date,
+        '✨',
+        '重要日期與計畫',
+        entry.title
+      );
+
+    }
+
+    if (entry.category === 'wishlist') {
+
+      if (entry.event_date) {
+
+        addEvent(
+          entry.event_date,
+          '✨',
+          '願望計畫',
+          entry.title
+        );
+
+      }
+
+      if (
+        entry.is_completed &&
+        entry.completed_at
+      ) {
+
+        addEvent(
+          entry.completed_at,
+          '🎁',
+          '完成願望',
+          entry.title
+        );
+
+      }
+
+    }
+
+  });
+
+
+  return events.sort(
+    (a, b) => a.date.localeCompare(b.date)
+  );
 
 }
 </script>
