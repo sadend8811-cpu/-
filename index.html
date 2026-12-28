@@ -2733,6 +2733,147 @@ footer {
   letter-spacing: 1px;
 }
 
+  /* ===================================
+   咪汪電影院：雙人觀影評分
+=================================== */
+
+#cinema .cinema-review-panel {
+  margin-top: 16px;
+  padding: 20px 14px;
+  background: #F2F0F8;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+#cinema .cinema-review-panel:empty {
+  display: none;
+}
+
+#cinema .cinema-review-heading {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+#cinema .cinema-review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#cinema .cinema-review-person {
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 16px 6px;
+  text-align: center;
+  min-width: 0;
+}
+
+#cinema .cinema-review-avatar {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+#cinema .cinema-review-name {
+  font-size: 12px;
+  color: var(--brown);
+}
+
+#cinema .cinema-review-stars {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin: 10px 0;
+}
+
+#cinema .cinema-review-star {
+  border: 0;
+  background: transparent;
+  color: #C8C3DA;
+  font-size: clamp(16px, 4vw, 25px);
+  padding: 1px;
+  cursor: pointer;
+}
+
+#cinema .cinema-review-star.filled {
+  color: #A294C9;
+}
+
+#cinema .cinema-review-star:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+#cinema .cinema-review-score {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+#cinema .cinema-review-comment {
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+  color: var(--dark);
+  margin-top: 12px;
+}
+
+#cinema .cinema-review-average {
+  text-align: center;
+  padding: 18px 0;
+  margin-top: 14px;
+  border-top: 1px dashed #D8D4E6;
+}
+
+#cinema .cinema-review-average strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: #8983B8;
+  margin-top: 6px;
+}
+
+#cinema .cinema-review-input {
+  width: 100%;
+  min-height: 85px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--dark);
+  padding: 12px;
+  font: inherit;
+  font-size: 13px;
+}
+
+#cinema .cinema-review-save {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--pink);
+  color: var(--dark);
+}
+
+#cinema .cinema-review-save:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+#cinema .cinema-review-message {
+  text-align: center;
+  font-size: 12px;
+  color: var(--brown);
+  margin-top: 10px;
+}
+
+#cinema .cinema-review-message:empty {
+  display: none;
+}
 </style>
 </head>
 <body>
@@ -3684,9 +3825,10 @@ showWebsite(data.nickname);
 // ===================================
 async function showWebsite(nickname) {
 
-  await loadCinemaCustomTitles();
-  await loadCinemaLikes();
-  await loadCinemaWatchlist();
+await loadCinemaCustomTitles();
+await loadCinemaReviews();
+await loadCinemaLikes();
+await loadCinemaWatchlist();
   
   authScreen.classList.add('auth-hidden');
   siteContent.classList.remove('auth-hidden');
@@ -6155,7 +6297,8 @@ if (item.is_custom) {
 
   card.appendChild(createCinemaWatchActions(item));
 
-  card.appendChild(createCinemaProgress(item));
+ card.appendChild(createCinemaProgress(item));
+card.appendChild(createCinemaReviewPanel(item));
 
   return card;
 
@@ -7073,6 +7216,344 @@ async function saveCinemaReview(
   }
 
   return await loadCinemaReviews();
+
+}
+
+  // ===================================
+// 咪汪電影院：雙人評分介面
+// ===================================
+
+function createCinemaReviewPanel(item) {
+
+  const panel = document.createElement('div');
+
+  panel.className = 'cinema-review-panel';
+
+  const record = cinemaWatchlist.find(
+    row => row.title_key === item.key
+  );
+
+  if (record?.status !== 'completed') {
+    return panel;
+  }
+
+  function addText(parent, tag, className, value) {
+
+    const element = document.createElement(tag);
+
+    element.className = className;
+    element.textContent = value;
+
+    parent.appendChild(element);
+
+    return element;
+
+  }
+
+  addText(
+    panel,
+    'div',
+    'cinema-review-heading',
+    '♡ OUR MOVIE MEMORIES'
+  );
+
+  if (!cinemaReviewsReady) {
+
+    addText(
+      panel,
+      'div',
+      'cinema-review-message',
+      '評分資料尚未載入'
+    );
+
+    return panel;
+
+  }
+
+  const myReview = cinemaGetMyReview(item.key);
+
+  const partnerReview =
+    cinemaGetPartnerReview(item.key);
+
+  let selectedRating = myReview?.rating || 0;
+
+  const grid = document.createElement('div');
+
+  grid.className = 'cinema-review-grid';
+
+  panel.appendChild(grid);
+
+  const myStars = [];
+
+  let myScore;
+
+  ['咪', '汪'].forEach(nickname => {
+
+    const isMine = nickname === currentNickname;
+
+    const review = isMine
+      ? myReview
+      : partnerReview;
+
+    const person = document.createElement('div');
+
+    person.className = 'cinema-review-person';
+
+    grid.appendChild(person);
+
+    addText(
+      person,
+      'div',
+      'cinema-review-avatar',
+      nickname === '咪' ? '🐱' : '🐶'
+    );
+
+    addText(
+      person,
+      'div',
+      'cinema-review-name',
+      nickname + '的評分'
+    );
+
+    const stars = document.createElement('div');
+
+    stars.className = 'cinema-review-stars';
+
+    person.appendChild(stars);
+
+    for (let i = 1; i <= 5; i++) {
+
+      const star = document.createElement('button');
+
+      star.type = 'button';
+
+      star.className = 'cinema-review-star';
+
+      star.disabled = !isMine;
+
+      star.setAttribute(
+        'aria-label',
+        nickname + '的評分：' + i + '顆星'
+      );
+
+      const filled = i <= (review?.rating || 0);
+
+      star.textContent = filled ? '★' : '☆';
+
+      star.classList.toggle('filled', filled);
+
+      if (isMine) {
+
+        myStars.push(star);
+
+        star.addEventListener('click', () => {
+
+          selectedRating = i;
+
+          refreshStars();
+
+        });
+
+      }
+
+      stars.appendChild(star);
+
+    }
+
+    const score = addText(
+      person,
+      'div',
+      'cinema-review-score',
+      review?.rating
+        ? review.rating + ' / 5 分'
+        : '尚未評分'
+    );
+
+    if (isMine) {
+      myScore = score;
+    }
+
+    if (review?.review) {
+
+      addText(
+        person,
+        'div',
+        'cinema-review-comment',
+        review.review
+      );
+
+    }
+
+  });
+
+  const average = document.createElement('div');
+
+  average.className = 'cinema-review-average';
+
+  panel.appendChild(average);
+
+  addText(
+    average,
+    'div',
+    'cinema-review-score',
+    'OUR AVERAGE RATING'
+  );
+
+  addText(
+    average,
+    'strong',
+    '',
+    myReview?.rating && partnerReview?.rating
+      ? (
+          (myReview.rating + partnerReview.rating) / 2
+        ).toFixed(1)
+      : '♡'
+  );
+
+  const input = document.createElement('textarea');
+
+  input.className = 'cinema-review-input';
+
+  input.placeholder = '觀影心得……（選填）';
+
+  input.maxLength = 10000;
+
+  input.value = myReview?.review || '';
+
+  panel.appendChild(input);
+
+  const save = document.createElement('button');
+
+  save.type = 'button';
+
+  save.className = 'cinema-review-save';
+
+  save.textContent = '♡ 儲存我的評分與心得';
+
+  panel.appendChild(save);
+
+  const message = addText(
+    panel,
+    'div',
+    'cinema-review-message',
+    ''
+  );
+
+  function refreshStars() {
+
+    myStars.forEach((star, index) => {
+
+      const filled = index < selectedRating;
+
+      star.textContent = filled ? '★' : '☆';
+
+      star.classList.toggle('filled', filled);
+
+      star.setAttribute(
+        'aria-pressed',
+        String(filled)
+      );
+
+    });
+
+    if (myScore) {
+
+      myScore.textContent = selectedRating
+        ? selectedRating + ' / 5 分'
+        : '尚未評分';
+
+    }
+
+    save.disabled =
+      selectedRating === 0 || myStars.length === 0;
+
+  }
+
+  refreshStars();
+
+  save.addEventListener('click', async () => {
+
+    save.disabled = true;
+
+    input.disabled = true;
+
+    myStars.forEach(star => {
+      star.disabled = true;
+    });
+
+    message.textContent = '正在儲存 ♡';
+
+    try {
+
+      const loaded = await saveCinemaReview(
+        item.key,
+        selectedRating,
+        input.value
+      );
+
+      if (!loaded) {
+
+        message.textContent =
+          '已送出評分，請重新整理確認。';
+
+        return;
+
+      }
+
+      document.querySelectorAll(
+        '#cinema .cinema-ticket'
+      ).forEach(ticket => {
+
+        if (ticket.dataset.titleKey !== item.key) {
+          return;
+        }
+
+        const oldPanel = ticket.querySelector(
+          '.cinema-review-panel'
+        );
+
+        if (oldPanel) {
+
+          const newPanel =
+            createCinemaReviewPanel(item);
+
+          oldPanel.replaceWith(newPanel);
+
+          const newMessage = newPanel.querySelector(
+            '.cinema-review-message'
+          );
+
+          if (newMessage) {
+
+            newMessage.textContent =
+              '♡ 已儲存評分與心得';
+
+          }
+
+        }
+
+      });
+
+    } catch (error) {
+
+      message.textContent =
+        '儲存失敗：' + error.message;
+
+    } finally {
+
+      input.disabled = false;
+
+      myStars.forEach(star => {
+        star.disabled = false;
+      });
+
+      refreshStars();
+
+    }
+
+  });
+
+  return panel;
 
 }
 </script>
