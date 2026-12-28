@@ -2945,6 +2945,8 @@ footer {
 
 <script type="module">
 
+import { cinemaLibrary } from './cinema-library.js';
+console.log('咪汪電影院片庫載入：', cinemaLibrary.length);
 import { createClient } from
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
@@ -4900,7 +4902,239 @@ avatarInput.addEventListener('change', async () => {
   }
 
 });
+// ===================================
+// 咪汪電影院：基本抽卡系統
+// ===================================
 
+let cinemaSelectedTime = 'all';
+let cinemaSelectedType = 'all';
+
+// 時間篩選按鈕
+
+document.querySelectorAll(
+  '#cinema .cinema-time-options button'
+).forEach(button => {
+
+  button.addEventListener('click', () => {
+
+    document.querySelectorAll(
+      '#cinema .cinema-time-options button'
+    ).forEach(b => b.classList.remove('active'));
+
+    button.classList.add('active');
+
+    cinemaSelectedTime = button.dataset.time;
+
+  });
+
+});
+
+// 作品類型篩選按鈕
+
+document.querySelectorAll(
+  '#cinema .cinema-type-options button'
+).forEach(button => {
+
+  button.addEventListener('click', () => {
+
+    document.querySelectorAll(
+      '#cinema .cinema-type-options button'
+    ).forEach(b => b.classList.remove('active'));
+
+    button.classList.add('active');
+
+    cinemaSelectedType = button.dataset.type;
+
+  });
+
+});
+
+// 作品類型名稱
+
+function cinemaTypeName(type) {
+
+  const names = {
+    movie: 'MOVIE · 電影',
+    anime: 'ANIME · 動漫',
+    animated_movie: 'ANIMATION · 動畫電影'
+  };
+
+  return names[type] || type;
+
+}
+
+// 建立電影票券卡片
+
+function createCinemaTicket(item) {
+
+  const card = document.createElement('article');
+
+  card.className = 'cinema-ticket';
+
+  function addText(tag, className, text) {
+
+    const element = document.createElement(tag);
+
+    element.className = className;
+    element.textContent = text;
+
+    card.appendChild(element);
+
+    return element;
+
+  }
+
+  addText(
+    'div',
+    'cinema-ticket-type',
+    cinemaTypeName(item.media_type)
+  );
+
+  addText('h3', '', item.title);
+
+  addText(
+    'div',
+    'cinema-ticket-original',
+    item.original_title || ''
+  );
+
+  const duration = item.media_type === 'anime'
+    ? `每集約 ${item.duration_minutes} 分鐘`
+    : `${item.duration_minutes} 分鐘`;
+
+  addText(
+    'div',
+    'cinema-ticket-meta',
+    `${item.release_year} · ${item.region} · ${duration}`
+  );
+
+  addText(
+    'div',
+    'cinema-ticket-meta',
+    item.genres.join(' / ')
+  );
+
+  const divider = document.createElement('div');
+
+  divider.className = 'cinema-ticket-divider';
+
+  card.appendChild(divider);
+
+  addText(
+    'p',
+    'cinema-ticket-description',
+    item.description || ''
+  );
+
+  // 根據時間推薦動漫觀看集數
+
+  if (
+    item.media_type === 'anime' &&
+    cinemaSelectedTime !== 'all'
+  ) {
+
+    const episodes = Math.floor(
+      Number(cinemaSelectedTime) /
+      item.duration_minutes
+    );
+
+    addText(
+      'p',
+      'cinema-ticket-meta',
+      `♡ 這段時間最多可看約 ${episodes} 集`
+    );
+
+  }
+
+  return card;
+
+}
+
+// 抽卡主程式
+
+function drawCinemaTitles(count) {
+
+  const results = document.getElementById(
+    'cinema-results'
+  );
+
+  const message = document.getElementById(
+    'cinema-message'
+  );
+
+  results.replaceChildren();
+
+  // 篩選符合條件的作品
+
+  const candidates = cinemaLibrary.filter(item => {
+
+    const matchType =
+      cinemaSelectedType === 'all' ||
+      item.media_type === cinemaSelectedType;
+
+    const matchTime =
+      cinemaSelectedTime === 'all' ||
+      item.duration_minutes <=
+        Number(cinemaSelectedTime);
+
+    return matchType && matchTime;
+
+  });
+
+  if (!candidates.length) {
+
+    message.textContent =
+      '沒有符合條件的作品，試試其他時間吧 ♡';
+
+    return;
+
+  }
+
+  // 隨機洗牌
+
+  const shuffled = [...candidates];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [shuffled[i], shuffled[j]] =
+      [shuffled[j], shuffled[i]];
+
+  }
+
+  const selected = shuffled.slice(0, count);
+
+  message.textContent =
+    `♡ 命運為我們挑選了 ${selected.length} 部作品`;
+
+  selected.forEach(item => {
+
+    results.appendChild(
+      createCinemaTicket(item)
+    );
+
+  });
+
+}
+
+// 綁定單抽與三連抽
+
+document.getElementById(
+  'cinema-draw-one'
+).addEventListener('click', () => {
+
+  drawCinemaTitles(1);
+
+});
+
+document.getElementById(
+  'cinema-draw-three'
+).addEventListener('click', () => {
+
+  drawCinemaTitles(3);
+
+});
 </script>
 </body>
 </html>
