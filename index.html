@@ -2579,6 +2579,52 @@ footer {
   letter-spacing: 1px;
   color: var(--muted);
 }
+
+  /* ===================================
+   咪汪電影院：私人片庫
+=================================== */
+
+#cinema #cinema-library-list {
+  margin-top: 16px;
+}
+
+#cinema #cinema-search {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--dark);
+  font: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+
+#cinema #cinema-search:focus {
+  border-color: #B9B0DF;
+  box-shadow: 0 0 0 3px rgba(185,176,223,.15);
+}
+
+#cinema #cinema-search::placeholder {
+  color: var(--muted);
+}
+
+#cinema .cinema-library-more {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px dashed #B9B0DF;
+  border-radius: 12px;
+  background: #F5F3FC;
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#cinema .cinema-library-more:hover {
+  background: #E8E4F5;
+}
   
 </style>
 </head>
@@ -5899,7 +5945,8 @@ return card;
 
 function renderCinemaMutual() {
     updateCinemaListCounts();
-
+renderCinemaLibrary();
+  
   const container = document.getElementById(
     'cinema-mutual-list'
   );
@@ -6100,8 +6147,11 @@ document.getElementById(
 // ===================================
 
 function renderCinemaWatchlist() {
+
   updateCinemaListCounts();
-  
+
+  renderCinemaLibrary();
+
   const sections = [
     {
       status: 'planned',
@@ -6440,7 +6490,114 @@ panel.append(
   return panel;
 
 }
+// ===================================
+// 咪汪電影院：私人片庫搜尋
+// ===================================
 
+let cinemaLibraryLimit = 10;
+
+function renderCinemaLibrary() {
+
+  const container = document.getElementById(
+    'cinema-library-list'
+  );
+
+  const search = document.getElementById(
+    'cinema-search'
+  );
+
+  const keyword = search.value.trim().toLowerCase();
+
+  container.replaceChildren();
+
+  const matches = cinemaLibrary.filter(item => {
+
+    const searchable = [
+      item.title,
+      item.original_title,
+      item.region,
+      item.release_year,
+      ...(item.genres || [])
+    ].join(' ').toLowerCase();
+
+    return searchable.includes(keyword);
+
+  });
+
+  const count = document.createElement('p');
+
+  count.className = 'cinema-description';
+
+  count.textContent = keyword
+    ? `♡ 找到 ${matches.length} 部作品`
+    : `♡ 片庫共有 ${matches.length} 部作品`;
+
+  container.appendChild(count);
+
+  if (!matches.length) {
+
+    const empty = document.createElement('div');
+
+    empty.className = 'cinema-empty';
+
+    empty.textContent =
+      '找不到這部作品，試試其他關鍵字吧 ♡';
+
+    container.appendChild(empty);
+
+    return;
+
+  }
+
+  matches.slice(0, cinemaLibraryLimit)
+    .forEach(item => {
+
+      container.appendChild(
+        createCinemaCompactCard(item)
+      );
+
+    });
+
+  if (matches.length > cinemaLibraryLimit) {
+
+    const more = document.createElement('button');
+
+    more.type = 'button';
+
+    more.className = 'cinema-library-more';
+
+    more.textContent =
+      `♡ 載入更多作品（${Math.min(
+        cinemaLibraryLimit,
+        matches.length
+      )}/${matches.length}）`;
+
+    more.addEventListener('click', () => {
+
+      cinemaLibraryLimit += 10;
+
+      renderCinemaLibrary();
+
+    });
+
+    container.appendChild(more);
+
+  }
+
+}
+
+
+// 即時搜尋
+
+document.getElementById('cinema-search')
+  .addEventListener('input', () => {
+
+    cinemaLibraryLimit = 10;
+
+    renderCinemaLibrary();
+
+  });
+  
 </script>
 </body>
 </html>
