@@ -3874,6 +3874,17 @@ loadCoupleAvatars();
 function showLogin() {
   currentUserId = null;
   currentNickname = '';
+
+  cinemaReviewsVersion++;
+  cinemaReviews = [];
+  cinemaReviewsReady = false;
+
+  document.querySelectorAll(
+    '#cinema .cinema-review-panel'
+  ).forEach(panel => {
+    panel.replaceChildren();
+  });
+
   resetCoupleAvatars();
   siteContent.classList.add('auth-hidden');
   authScreen.classList.remove('auth-hidden');
@@ -6233,7 +6244,17 @@ document.querySelectorAll(
       createCinemaProgress(item)
     );
   }
+const reviewPanel = ticket.querySelector(
+  '.cinema-review-panel'
+);
 
+if (reviewPanel) {
+
+  reviewPanel.replaceWith(
+    createCinemaReviewPanel(item)
+  );
+
+}
   const actions = ticket.querySelector(
     '.cinema-watch-actions'
   );
@@ -6369,6 +6390,10 @@ card.appendChild(
 
 card.appendChild(
   createCinemaProgress(item)
+);
+
+card.appendChild(
+  createCinemaReviewPanel(item)
 );
 
 return card;
