@@ -3538,6 +3538,74 @@ body {
   margin-left: auto;
   margin-right: auto;
 }
+  /* ===================================
+   個人中心：紀念日提醒
+=================================== */
+
+#profile-anniversaries {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.profile-reminder {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 18px;
+  background: #F5F4FA;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  text-align: left;
+}
+
+.profile-reminder-info {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-reminder-title {
+  color: var(--dark);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.profile-reminder-date {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.profile-reminder-days {
+  color: #8983B8;
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.profile-reminder-soon {
+  background: #EDE9F8;
+  border-color: #DCD8F0;
+}
+
+@media (max-width: 600px) {
+
+  .profile-reminder {
+    padding: 15px;
+  }
+
+  .profile-reminder-days {
+    font-size: 15px;
+  }
+
+}
 </style>
 </head>
 <body>
@@ -4602,6 +4670,14 @@ loadCoupleAvatars();
 
   document.getElementById('profile-nickname')
     ?.replaceChildren();
+    profileReminderVersion++;
+
+  const reminderContainer =
+    document.getElementById('profile-anniversaries');
+
+  if (reminderContainer) {
+    reminderContainer.textContent = '尚無紀念日提醒';
+  }
 function showLogin() {
   
   // 清除生活行事曆資料
@@ -9804,6 +9880,132 @@ document.querySelectorAll(
     });
 
   }
+
+});
+  // ===================================
+// 個人中心：紀念日提醒
+// ===================================
+
+let profileReminderVersion = 0;
+
+async function loadProfileAnniversaries() {
+
+  const container =
+    document.getElementById('profile-anniversaries');
+
+  const userId = currentUserId;
+  const version = ++profileReminderVersion;
+
+  if (!container || !userId) return;
+
+  container.textContent = '正在讀取重要日子 ♡';
+
+  const today = getLifeCalendarDate();
+
+  const year = Number(today.slice(0, 4));
+
+  let anniversary = `${year}-08-19`;
+
+  if (anniversary < today) {
+    anniversary = `${year + 1}-08-19`;
+  }
+
+  const anniversaryYears =
+    Number(anniversary.slice(0, 4)) - 2026;
+
+  const { data, error } = await supabase
+    .from('future_entries')
+    .select('title, event_date')
+    .eq('category', 'calendar')
+    .gte('event_date', today)
+    .order('event_date', { ascending: true });
+
+  if (
+    currentUserId !== userId ||
+    version !== profileReminderVersion
+  ) return;
+
+  if (error) {
+
+    container.textContent =
+      '紀念日讀取失敗：' + error.message;
+
+    return;
+
+  }
+
+  const reminders = [
+    {
+      title: `在一起 ${anniversaryYears} 週年 ♡`,
+      event_date: anniversary,
+      annual: true
+    },
+    ...(data || [])
+  ];
+
+  const upcoming = reminders.map(item => {
+
+    const days = Math.round(
+      (
+        Date.parse(item.event_date + 'T00:00:00Z') -
+        Date.parse(today + 'T00:00:00Z')
+      ) / 86400000
+    );
+
+    return { ...item, days };
+
+  }).filter(item =>
+    item.days >= 0 &&
+    (item.days <= 30 || item.annual)
+  ).sort((a, b) => a.days - b.days);
+
+  container.replaceChildren();
+
+  upcoming.forEach(item => {
+
+    const row = document.createElement('div');
+
+    row.className = 'profile-reminder';
+
+    if (item.days <= 7) {
+      row.classList.add('profile-reminder-soon');
+    }
+
+    const info = document.createElement('div');
+    info.className = 'profile-reminder-info';
+
+    const title = document.createElement('div');
+    title.className = 'profile-reminder-title';
+    title.textContent = item.title;
+
+    const date = document.createElement('div');
+    date.className = 'profile-reminder-date';
+    date.textContent =
+      item.event_date.replaceAll('-', '.');
+
+    const countdown = document.createElement('div');
+    countdown.className = 'profile-reminder-days';
+
+    countdown.textContent =
+      item.days === 0 ? '就是今天 ♡' :
+      item.days === 1 ? '就是明天 ♡' :
+      `${item.days} 天後`;
+
+    info.append(title, date);
+    row.append(info, countdown);
+    container.appendChild(row);
+
+  });
+
+}
+
+// 進入個人中心時更新紀念日
+
+document.querySelector(
+  'nav button[data-page="profile"]'
+).addEventListener('click', () => {
+
+  loadProfileAnniversaries();
 
 });
   
