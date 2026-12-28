@@ -2284,6 +2284,41 @@ footer {
   );
   box-shadow: 0 0 20px rgba(153,144,197,.25);
 }
+
+/* 咪汪電影院：觀影狀態按鈕 */
+
+#cinema .cinema-watch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+
+#cinema .cinema-watch-actions button {
+  flex: 1;
+  min-width: 85px;
+  padding: 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--brown);
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+#cinema .cinema-watch-actions button.active {
+  background: #DCD8F0;
+  border-color: #B9B0DF;
+  color: #625982;
+  font-weight: 600;
+}
+
+#cinema .cinema-watch-actions button:disabled {
+  opacity: 0.5;
+}
 </style>
 </head>
 <body>
@@ -3186,7 +3221,7 @@ showWebsite(data.nickname);
 // ===================================
 // 6. 顯示網站
 // ===================================
-
+loadCinemaWatchlist();
 function showWebsite(nickname) {
   loadCinemaLikes();
 
@@ -4965,7 +5000,132 @@ let cinemaSelectedType = 'all';
 // ===================================
 // 咪汪電影院：雙人愛心雲端同步
 // ===================================
+// ===================================
+// 咪汪電影院：共同觀影清單
+// ===================================
 
+let cinemaWatchlist = [];
+let cinemaWatchlistReady = false;
+let cinemaWatchlistVersion = 0;
+
+// 讀取共同觀影紀錄
+async function loadCinemaWatchlist() {
+
+  const version = ++cinemaWatchlistVersion;
+  const userId = currentUserId;
+
+  cinemaWatchlistReady = false;
+  cinemaWatchlist = [];
+
+  if (!userId) return;
+
+  const { data, error } = await supabase
+    .from('cinema_watchlist')
+    .select('*');
+
+  if (
+    version !== cinemaWatchlistVersion ||
+    userId !== currentUserId
+  ) return;
+
+  if (error) {
+    console.error('觀影清單讀取失敗：', error);
+    return;
+  }
+
+  cinemaWatchlist = data || [];
+  cinemaWatchlistReady = true;
+}
+
+// 取得指定作品的觀影紀錄
+function getCinemaWatchRecord(titleKey) {
+
+  return cinemaWatchlist.find(
+    item => item.title_key === titleKey
+  ) || null;
+}
+
+// 取得作品目前的觀影狀態
+// 更新共同觀影狀態
+async function setCinemaWatchStatus(titleKey, status) {
+
+  if (!currentUserId) return false;
+
+  const userId = currentUserId;
+
+  try {
+
+    await loadCinemaWatchlist();
+
+    if (
+      !cinemaWatchlistReady ||
+      currentUserId !== userId
+    ) return false;
+
+    const record = getCinemaWatchRecord(titleKey);
+
+    const today = new Date().toLocaleDateString(
+      'sv-SE',
+      { timeZone: 'Asia/Taipei' }
+    );
+
+    const values = {
+      status: status,
+      updated_at: new Date().toISOString()
+    };
+
+    if (status === 'watching') {
+      values.started_on = record?.started_on || today;
+    }
+
+    if (status === 'completed') {
+      values.started_on = record?.started_on || today;
+      values.completed_on = today;
+    } else {
+      values.completed_on = null;
+    }
+
+    let error;
+
+    if (record) {
+
+      ({ error } = await supabase
+        .from('cinema_watchlist')
+        .update(values)
+        .eq('title_key', titleKey));
+
+    } else {
+
+      ({ error } = await supabase
+        .from('cinema_watchlist')
+        .insert({
+          ...values,
+          title_key: titleKey,
+          added_by: userId
+        }));
+
+    }
+
+    if (error) throw error;
+
+    await loadCinemaWatchlist();
+
+    return cinemaWatchlistReady &&
+      currentUserId === userId;
+
+  } catch (error) {
+
+    alert('觀影狀態更新失敗：' + error.message);
+    return false;
+
+  }
+}
+function getCinemaWatchStatus(titleKey) {
+
+  const record = getCinemaWatchRecord(titleKey);
+
+  return record ? record.status : null;
+}
 let cinemaLikes = [];
 let cinemaLikesReady = false;
 let cinemaLikesVersion = 0;
@@ -5326,6 +5486,63 @@ function createCinemaHearts(item, card) {
   return container;
 
 }
+// 建立觀影狀態按鈕
+function createCinemaWatchActions(item) {
+
+  const container = document.createElement('div');
+
+  container.className = 'cinema-watch-actions';
+
+  const options = [
+    ['planned', '＋ 加入待看'],
+    ['watching', '▶ 開始觀看'],
+    ['completed', '✓ 已經看完']
+  ];
+
+  function refreshActions() {
+
+    container.replaceChildren();
+
+    const status = getCinemaWatchStatus(item.key);
+
+    options.forEach(([value, label]) => {
+
+      const button = document.createElement('button');
+
+      button.type = 'button';
+      button.textContent = label;
+
+      if (status === value) {
+        button.classList.add('active');
+      }
+
+      button.addEventListener('click', async () => {
+
+        container.querySelectorAll('button')
+          .forEach(b => b.disabled = true);
+
+        try {
+
+          await setCinemaWatchStatus(item.key, value);
+
+        } finally {
+
+          refreshActions();
+
+        }
+
+      });
+
+      container.appendChild(button);
+
+    });
+
+  }
+
+  refreshActions();
+
+  return container;
+}
 function createCinemaTicket(item) {
 
   const card = document.createElement('article');
@@ -5409,11 +5626,15 @@ function createCinemaTicket(item) {
 
   // 加入雙人愛心標記
 
-  card.appendChild(
-    createCinemaHearts(item, card)
-  );
+card.appendChild(
+  createCinemaHearts(item, card)
+);
 
-  return card;
+card.appendChild(
+  createCinemaWatchActions(item)
+);
+
+return card;
 
 }
 
