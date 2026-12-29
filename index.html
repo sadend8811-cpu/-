@@ -4948,7 +4948,11 @@ nav button[data-page="profile"] {
 <details class="diary-form diary-add-panel">
   <summary>♡ 記錄生活</summary>
 
-<input type="hidden" id="diary-title">
+<input
+  type="text"
+  id="diary-title"
+  placeholder="標題（選填）"
+>
 <input type="hidden" id="diary-date">
 
     <textarea
@@ -6864,7 +6868,7 @@ async function uploadDiaryPhotos() {
 // 新增日記
 
 diarySubmit.addEventListener('click', async () => {
-  const title = '';
+  const title = diaryTitle.value.trim();
   const content = diaryContent.value.trim();
 
   const date = new Intl.DateTimeFormat('sv-SE', {
@@ -6874,10 +6878,13 @@ diarySubmit.addEventListener('click', async () => {
     day: '2-digit'
   }).format(new Date());
 
-  if (!content) {
-    diaryMessage.textContent = '請寫下一點生活紀錄 ♡';
-    return;
-  }
+if (!content) {
+  diaryMessage.textContent = '請寫下一點生活紀錄 ♡';
+  return;
+}.diary-note h3:empty,
+.diary-entry h3:empty {
+  display: none;
+}
 
 
   diarySubmit.disabled = true;
