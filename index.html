@@ -4664,7 +4664,11 @@ nav button[data-page="profile"] {
   }
 
 }
-
+/* 隱藏沒有標題的日記標題 */
+.diary-note h3:empty,
+.diary-entry h3:empty {
+  display: none;
+}
 </style>
 </head>
 <body>
@@ -4944,16 +4948,8 @@ nav button[data-page="profile"] {
 <details class="diary-form diary-add-panel">
   <summary>♡ 記錄生活</summary>
 
-    <input
-      type="text"
-      id="diary-title"
-      placeholder="今天想記錄什麼呢？"
-    >
-
-    <input
-      type="date"
-      id="diary-date"
-    >
+<input type="hidden" id="diary-title">
+<input type="hidden" id="diary-date">
 
     <textarea
       id="diary-content"
@@ -6866,15 +6862,23 @@ async function uploadDiaryPhotos() {
 
 
 // 新增日記
-diarySubmit.addEventListener('click', async () => {
-  const title = diaryTitle.value.trim();
-  const content = diaryContent.value.trim();
-  const date = diaryDate.value;
 
-  if (!title || !content || !date) {
-    diaryMessage.textContent = '請填寫標題、日期和日記內容 ♡';
+diarySubmit.addEventListener('click', async () => {
+  const title = '';
+  const content = diaryContent.value.trim();
+
+  const date = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Taipei',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date());
+
+  if (!content) {
+    diaryMessage.textContent = '請寫下一點生活紀錄 ♡';
     return;
   }
+
 
   diarySubmit.disabled = true;
   diaryMessage.textContent = '正在收藏日記與照片 ♡';
