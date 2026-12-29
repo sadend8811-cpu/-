@@ -2869,7 +2869,7 @@ footer {
    咪汪電影院：觀影統計
 =================================== */
 
-#cinema .cinema-stats {
+#profile .cinema-stats {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -2885,66 +2885,66 @@ footer {
   cursor: pointer;
 }
 
-#cinema .cinema-stats-body {
+#profile .cinema-stats-body {
   padding: 8px 18px 22px;
 }
 
-#cinema .cinema-stats-total {
+#profile .cinema-stats-total {
   text-align: center;
   padding: 18px 0 24px;
 }
 
-#cinema .cinema-stats-label {
+#profile .cinema-stats-label {
   font-size: 12px;
   color: var(--muted);
 }
 
-#cinema .cinema-stats-number {
+#profile .cinema-stats-number {
   font-family: 'Playfair Display', serif;
   font-size: 32px;
   color: #8983B8;
   margin: 6px 0;
 }
 
-#cinema .cinema-stats-grid {
+#profile .cinema-stats-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 10px;
 }
 
-#cinema .cinema-stats-grid.two {
+#profile .cinema-stats-grid.two {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-#cinema .cinema-stats-card {
+#profile .cinema-stats-card {
   background: #F5F4FA;
   border-radius: 14px;
   padding: 16px 6px;
   text-align: center;
 }
 
-#cinema .cinema-stats-emoji {
+#profile .cinema-stats-emoji {
   font-size: 24px;
 }
 
-#cinema .cinema-stats-card .cinema-stats-number {
+#profile .cinema-stats-card .cinema-stats-number {
   font-size: 25px;
 }
 
-#cinema .cinema-stats-genres {
+#profile .cinema-stats-genres {
   border-top: 1px dashed var(--line);
   margin-top: 20px;
   padding-top: 18px;
 }
 
-#cinema .cinema-stats-genre-title {
+#profile .cinema-stats-genre-title {
   font-size: 13px;
   color: var(--brown);
   margin-bottom: 16px;
 }
 
-#cinema .cinema-stats-genre-row {
+#profile .cinema-stats-genre-row {
   display: grid;
   grid-template-columns: 65px 1fr 40px;
   align-items: center;
@@ -2954,31 +2954,31 @@ footer {
   color: var(--brown);
 }
 
-#cinema .cinema-stats-track {
+#profile .cinema-stats-track {
   height: 8px;
   background: #E8E7F1;
   border-radius: 20px;
   overflow: hidden;
 }
 
-#cinema .cinema-stats-fill {
+#profile .cinema-stats-fill {
   height: 100%;
   background: #B5A8DB;
   border-radius: 20px;
   transition: width .3s ease;
 }
 
-#cinema .cinema-stats-empty {
+#profile .cinema-stats-empty {
   font-size: 12px;
   text-align: center;
   color: var(--muted);
   padding: 12px 0;
 }
-  #cinema .cinema-stats summary:focus {
+  #profile .cinema-stats summary:focus {
   outline: none;
 }
 
-#cinema .cinema-stats summary:focus-visible {
+#profile .cinema-stats summary:focus-visible {
   outline: 2px solid #B5A8DB;
   outline-offset: -2px;
   border-radius: 18px;
@@ -3361,17 +3361,17 @@ body {
 .profile-header,
 .profile-panel {
   width: 100%;
-  margin: 0 auto 24px;
-  padding: 28px;
+  margin: 0 auto 12px;
+  padding: 14px;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 20px;
-  box-shadow: 0 4px 20px rgba(116, 121, 155, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(116, 121, 155, 0.035);
 }
 
 .profile-header {
   text-align: center;
-  padding: 36px 28px;
+  padding: 22px 16px;
   background: linear-gradient(
     145deg,
     #FFFEFF,
@@ -3380,21 +3380,21 @@ body {
 }
 
 .profile-eyebrow {
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 3px;
   color: var(--muted);
   margin-bottom: 12px;
 }
 
 .profile-header h2 {
-  font-size: 24px;
+  font-size: 20px;
   color: var(--brown);
-  margin: 0 0 24px;
+  margin: 0 0 16px;
 }
 
 #profile-avatar {
-  width: 96px;
-  height: 96px;
+  width: 76px;
+  height: 76px;
   margin: 0 auto 14px;
   border-radius: 50%;
   background: #E8E3F5;
@@ -3419,14 +3419,14 @@ body {
 }
 
 #profile-nickname {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--brown);
 }
 
 .profile-panel h3 {
-  margin: 0 0 20px;
-  font-size: 18px;
+  margin: 0 0 10px;
+  font-size: 15px;
   color: var(--dark);
 }
 
@@ -3445,12 +3445,12 @@ body {
 
   .profile-header,
   .profile-panel {
-    padding: 20px;
-    margin-bottom: 20px;
+    padding: 14px;
+    margin-bottom: 12px;
   }
 
   .profile-header {
-    padding: 30px 20px;
+    padding: 22px 16px;
   }
 
 }
@@ -3545,10 +3545,13 @@ body {
 #profile-anniversaries {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 0;
+  gap: 6px;
+  padding: 2px 0;
   background: transparent;
   border: none;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
 }
 
 .profile-reminder {
