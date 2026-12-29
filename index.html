@@ -4708,6 +4708,60 @@ nav button[data-page="profile"] {
   border-radius: 8px;
   margin: 0 auto;
 }
+/* ===================================
+   生活便條・極簡線條風格
+=================================== */
+
+/* 移除編輯區前後分隔線 */
+.diary-note .diary-actions,
+.diary-note .diary-interactions {
+  border-top: none !important;
+  border-bottom: none !important;
+  padding-top: 0 !important;
+  margin-top: 10px;
+}
+
+/* 編輯與刪除按鈕 */
+.diary-note .diary-actions button {
+  background: transparent !important;
+  color: #8583A6;
+  box-shadow: none;
+}
+
+/* 表情與留言按鈕 */
+.diary-note .diary-reaction-button,
+.diary-note .diary-comment-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: #8583A6;
+  border-radius: 12px;
+  transition: background .2s, color .2s;
+}
+
+/* 選取表情後的樣式 */
+.diary-note .diary-reaction-button.selected {
+  background: #D5CBEA !important;
+  color: #71649B;
+}
+
+/* 線條圖示 */
+.diary-outline-icon {
+  display: inline-block;
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
 </style>
 </head>
 <body>
@@ -6215,7 +6269,64 @@ const diaryEntries = document.getElementById('diary-entries');
 // ===================================
 // 生活便條：愛心與留言
 // ===================================
+/* 生活便條・線條圖示 */
 
+function diaryOutlineIcon(emoji) {
+
+  const icons = {
+
+    '💜': `
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7
+      10.9 4.6a5.5 5.5 0 0 0-7.8 7.8L12 21
+      l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+    `,
+
+    '🥰': `
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M6 10q2-3 4 0M14 10q2-3 4 0"/>
+      <path d="M8 14q4 5 8 0"/>
+      <path d="M4 14h1M19 14h1"/>
+    `,
+
+    '🤣': `
+      <circle cx="12" cy="12" r="9"/>
+      <path d="m6 8 4 2-4 2M18 8l-4 2 4 2"/>
+      <path d="M7 14h10q-1 6-5 6t-5-6Z"/>
+    `,
+
+    '🫂': `
+      <circle cx="8" cy="7" r="3"/>
+      <circle cx="16" cy="7" r="3"/>
+      <path d="M3 20v-4a5 5 0 0 1 9-3
+      5 5 0 0 1 9 3v4"/>
+      <path d="m5 13 7 5 7-5"/>
+    `,
+
+    '😘': `
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M6 10q2-3 4 0M15 9h3"/>
+      <path d="M10 13q5-2 3 1
+      3 2-2 4"/>
+    `,
+
+    '💬': `
+      <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5
+      H5l-3 2 1.5-6A8.5 8.5 0 1 1 21 11.5Z"/>
+    `
+
+  };
+
+  return `
+    <svg
+      class="diary-outline-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      ${icons[emoji] || ''}
+    </svg>
+  `;
+
+}
 function createDiaryInteractions(entry) {
 
   const userId = currentUserId;
