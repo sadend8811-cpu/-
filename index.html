@@ -6407,8 +6407,12 @@ function createDiaryInteractions(entry) {
       button.className = 'diary-reaction-button';
       button.classList.toggle('selected', mine);
 
-      button.textContent =
-        emoji + (matches.length ? ` ${matches.length}` : '');
+button.innerHTML =
+  diaryOutlineIcon(emoji) +
+  (matches.length ? `<span>${matches.length}</span>` : '');
+
+button.title = emoji;
+button.setAttribute('aria-label', emoji);
 
       button.setAttribute('aria-pressed', String(mine));
 
