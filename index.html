@@ -4134,6 +4134,216 @@ nav button[data-page="profile"] {
   }
 
 }
+/* 修正生活便條雙欄排列 */
+
+.diary-note-wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  column-count: auto;
+  gap: 24px 16px;
+  padding: 20px 0;
+}
+
+.diary-note-wall .diary-note {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .diary-note-wall {
+    gap: 20px 10px;
+  }
+}
+
+@media (max-width: 320px) {
+  .diary-note-wall {
+    grid-template-columns: 1fr;
+  }
+}
+
+  
+/* ===================================
+   生活便條：互動留言區
+=================================== */
+
+.diary-interactions {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(116, 121, 155, .15);
+}
+
+.diary-interaction-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.diary-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.diary-interactions button {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.diary-reaction-button,
+.diary-comment-toggle {
+  padding: 5px 7px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .5);
+  color: #74799B;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.diary-reaction-button.selected {
+  background: #D5C9ED;
+  border-color: #B9ABD9;
+  color: #655A91;
+}
+
+.diary-reaction-button:hover,
+.diary-comment-toggle:hover {
+  background: rgba(255, 255, 255, .9);
+}
+
+/* 留言展開區 */
+
+.diary-comment-area {
+  margin-top: 12px;
+}
+
+.diary-comment-area[hidden] {
+  display: none !important;
+}
+
+.diary-comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.diary-comment-item {
+  padding: 9px 10px;
+  background: rgba(255, 255, 255, .55);
+  border-radius: 9px;
+}
+
+.diary-comment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #8585A3;
+  font-size: 11px;
+}
+
+.diary-comment-content {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #55536F;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.diary-comment-time {
+  margin-top: 5px;
+  color: #9698B0;
+  font-size: 10px;
+  text-align: right;
+}
+
+.diary-comment-remove {
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: #9698B0;
+  font-size: 16px;
+}
+
+.diary-comment-empty {
+  padding: 8px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #9698B0;
+}
+
+/* 留言輸入框 */
+
+.diary-comment-area textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  margin: 10px 0 6px;
+  padding: 8px;
+  resize: vertical;
+  border: 1px solid #DCD8F0;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .7);
+  color: #55536F;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.diary-interactions .diary-comment-send {
+  display: block;
+  width: 100%;
+  padding: 7px;
+  border: none;
+  border-radius: 9px;
+  background: #DCD8F0;
+  color: #7470A4;
+  font-size: 12px;
+}
+
+.diary-comment-send:disabled {
+  opacity: .5;
+}
+
+.diary-interaction-message {
+  color: #A06F89;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.diary-interaction-message:empty {
+  display: none;
+}
+
+@media (max-width: 600px) {
+
+  .diary-reactions {
+    gap: 3px;
+  }
+
+  .diary-reaction-button,
+  .diary-comment-toggle {
+    padding: 4px 5px;
+    font-size: 11px;
+  }
+
+  .diary-comment-item {
+    padding: 7px;
+  }
+
+}
 
 </style>
 </head>
@@ -5643,6 +5853,378 @@ const diaryEntries = document.getElementById('diary-entries');
 
 // 讀取兩個人的共同日記
 
+// ===================================
+// 生活便條：愛心與留言
+// ===================================
+
+function createDiaryInteractions(entry) {
+
+  const userId = currentUserId;
+
+  const panel = document.createElement('div');
+  panel.className = 'diary-interactions';
+
+  const toolbar = document.createElement('div');
+  toolbar.className = 'diary-interaction-toolbar';
+
+  const reactions = document.createElement('div');
+  reactions.className = 'diary-reactions';
+
+  const commentButton = document.createElement('button');
+  commentButton.type = 'button';
+  commentButton.className = 'diary-comment-toggle';
+  commentButton.textContent = '💬 …';
+
+  const commentArea = document.createElement('div');
+  commentArea.className = 'diary-comment-area';
+  commentArea.hidden = true;
+
+  const commentList = document.createElement('div');
+  commentList.className = 'diary-comment-list';
+
+  const input = document.createElement('textarea');
+  input.placeholder = '留下一句話 ♡';
+  input.rows = 2;
+  input.maxLength = 1000;
+
+  const sendButton = document.createElement('button');
+  sendButton.type = 'button';
+  sendButton.className = 'diary-comment-send';
+  sendButton.textContent = '送出 ♡';
+
+  const message = document.createElement('div');
+  message.className = 'diary-interaction-message';
+
+  toolbar.append(reactions, commentButton);
+
+  commentArea.append(
+    commentList,
+    input,
+    sendButton
+  );
+
+  panel.append(toolbar, commentArea, message);
+
+  const emojis = ['💜', '🥰', '🤣', '🫂', '😘'];
+
+  let reactionRows = [];
+  let commentRows = [];
+  let reactionBusy = false;
+
+  const valid = () =>
+    currentUserId === userId &&
+    panel.isConnected;
+
+  // 顯示表情
+
+  function renderReactions() {
+
+    reactions.replaceChildren();
+
+    emojis.forEach(emoji => {
+
+      const matches = reactionRows.filter(
+        row => row.reaction === emoji
+      );
+
+      const mine = matches.some(
+        row => row.user_id === userId
+      );
+
+      const button = document.createElement('button');
+
+      button.type = 'button';
+      button.className = 'diary-reaction-button';
+      button.classList.toggle('selected', mine);
+
+      button.textContent =
+        emoji + (matches.length ? ` ${matches.length}` : '');
+
+      button.setAttribute('aria-pressed', String(mine));
+
+      button.addEventListener('click', async () => {
+
+        if (!valid() || reactionBusy) return;
+
+        reactionBusy = true;
+        message.textContent = '';
+
+        try {
+
+          let result;
+
+          if (mine) {
+
+            result = await supabase
+              .from('diary_reactions')
+              .delete()
+              .eq('entry_id', entry.id)
+              .eq('user_id', userId)
+              .eq('reaction', emoji);
+
+          } else {
+
+            result = await supabase
+              .from('diary_reactions')
+              .insert({
+                entry_id: entry.id,
+                user_id: userId,
+                reaction: emoji
+              });
+
+          }
+
+          if (result.error) throw result.error;
+
+          await loadReactions();
+
+        } catch (error) {
+
+          if (valid()) {
+            message.textContent =
+              '表情更新失敗：' + error.message;
+          }
+
+        } finally {
+
+          reactionBusy = false;
+
+        }
+
+      });
+
+      reactions.appendChild(button);
+
+    });
+
+  }
+
+  async function loadReactions() {
+
+    const { data, error } = await supabase
+      .from('diary_reactions')
+      .select('user_id, reaction')
+      .eq('entry_id', entry.id);
+
+    if (!valid()) return;
+
+    if (error) {
+      message.textContent =
+        '表情讀取失敗：' + error.message;
+      return;
+    }
+
+    reactionRows = data || [];
+
+    renderReactions();
+
+  }
+
+  // 顯示留言
+
+  function renderComments() {
+
+    commentButton.textContent =
+      `💬 ${commentRows.length}`;
+
+    commentList.replaceChildren();
+
+    if (commentRows.length === 0) {
+
+      const empty = document.createElement('div');
+      empty.className = 'diary-comment-empty';
+      empty.textContent = '還沒有留言 ♡';
+
+      commentList.appendChild(empty);
+
+      return;
+
+    }
+
+    commentRows.forEach(comment => {
+
+      const item = document.createElement('div');
+      item.className = 'diary-comment-item';
+
+      const header = document.createElement('div');
+      header.className = 'diary-comment-header';
+
+      const nickname = comment.user_id === userId
+        ? currentNickname
+        : currentNickname === '咪' ? '汪' : '咪';
+
+      const author = document.createElement('span');
+
+      author.textContent =
+        (nickname === '咪' ? '🐱 ' : '🐶 ') +
+        nickname;
+
+      header.appendChild(author);
+
+      if (comment.user_id === userId) {
+
+        const remove = document.createElement('button');
+
+        remove.type = 'button';
+        remove.className = 'diary-comment-remove';
+        remove.textContent = '×';
+        remove.title = '刪除留言';
+
+        remove.addEventListener('click', async () => {
+
+          if (!valid()) return;
+          if (!confirm('確定刪除這則留言嗎？')) return;
+
+          remove.disabled = true;
+
+          const { error } = await supabase
+            .from('diary_comments')
+            .delete()
+            .eq('id', comment.id)
+            .eq('user_id', userId);
+
+          if (!valid()) return;
+
+          if (error) {
+            message.textContent =
+              '刪除失敗：' + error.message;
+            remove.disabled = false;
+            return;
+          }
+
+          await loadComments();
+
+        });
+
+        header.appendChild(remove);
+
+      }
+
+      const content = document.createElement('div');
+      content.className = 'diary-comment-content';
+      content.textContent = comment.content;
+
+      const time = document.createElement('div');
+      time.className = 'diary-comment-time';
+
+      time.textContent = new Date(
+        comment.created_at
+      ).toLocaleString('zh-TW', {
+        timeZone: 'Asia/Taipei',
+        month: 'numeric',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      });
+
+      item.append(header, content, time);
+
+      commentList.appendChild(item);
+
+    });
+
+  }
+
+  async function loadComments() {
+
+    const { data, error } = await supabase
+      .from('diary_comments')
+      .select('id, user_id, content, created_at')
+      .eq('entry_id', entry.id)
+      .order('created_at', { ascending: true })
+      .order('id', { ascending: true });
+
+    if (!valid()) return;
+
+    if (error) {
+      message.textContent =
+        '留言讀取失敗：' + error.message;
+      return;
+    }
+
+    commentRows = data || [];
+
+    renderComments();
+
+  }
+
+  // 展開與收合留言
+
+  commentButton.addEventListener('click', async () => {
+
+    if (!valid()) return;
+
+    commentArea.hidden = !commentArea.hidden;
+
+    if (!commentArea.hidden) {
+      await loadComments();
+    }
+
+  });
+
+  // 新增留言
+
+  sendButton.addEventListener('click', async () => {
+
+    if (!valid()) return;
+
+    const content = input.value.trim();
+
+    if (!content) return;
+
+    sendButton.disabled = true;
+    message.textContent = '';
+
+    try {
+
+      const { error } = await supabase
+        .from('diary_comments')
+        .insert({
+          entry_id: entry.id,
+          user_id: userId,
+          content: content
+        });
+
+      if (error) throw error;
+
+      if (!valid()) return;
+
+      input.value = '';
+
+      await loadComments();
+
+    } catch (error) {
+
+      if (valid()) {
+        message.textContent =
+          '留言失敗：' + error.message;
+      }
+
+    } finally {
+
+      sendButton.disabled = false;
+
+    }
+
+  });
+
+  // 等待便條加入畫面後再讀取
+
+  setTimeout(() => {
+
+    if (!valid()) return;
+
+    loadReactions();
+    loadComments();
+
+  }, 0);
+
+  return panel;
+
+}
+
+
 async function loadDiaryEntries() {
 
   const userId = currentUserId;
@@ -5915,7 +6497,11 @@ async function loadDiaryEntries() {
 
     }
 
-    diaryEntries.appendChild(article);
+    article.appendChild(
+  createDiaryInteractions(entry)
+);
+
+diaryEntries.appendChild(article);
 
   });
 
