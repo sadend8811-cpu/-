@@ -4160,10 +4160,12 @@ nav button[data-page="profile"] {
   background: rgba(255, 255, 255, .9);
 }
 
-/* 留言展開區 */
+/* 留言展開區：奶霧手帳風 */
 
 .diary-comment-area {
-  margin-top: 12px;
+  margin-top: 14px;
+  width: 100%;
+  min-width: 0;
 }
 
 .diary-comment-area[hidden] {
@@ -4173,54 +4175,86 @@ nav button[data-page="profile"] {
 .diary-comment-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  max-height: 240px;
-  overflow-y: auto;
+  gap: 8px;
+  max-height: none;
+  overflow: visible;
 }
+
+/* 單則留言 */
 
 .diary-comment-item {
-  padding: 9px 10px;
-  background: rgba(255, 255, 255, .55);
-  border-radius: 9px;
+  position: relative;
+  min-width: 0;
+  padding: 11px 12px;
+  background: #F7F4FA;
+  border: 1px solid #F0EAF4;
+  border-radius: 12px;
 }
+
+/* 留言操作 */
 
 .diary-comment-header {
+  position: absolute;
+  top: 6px;
+  right: 6px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  color: #8585A3;
-  font-size: 11px;
 }
 
+.diary-comment-header:empty {
+  display: none;
+}
+
+/* 留言內文 */
+
 .diary-comment-content {
-  margin-top: 5px;
-  font-size: 12px;
-  line-height: 1.7;
-  color: #55536F;
+  margin: 0;
+  color: #666982;
+  font-size: 13px;
+  line-height: 1.8;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
+.diary-comment-item:has(.diary-comment-remove)
+.diary-comment-content {
+  padding-right: 25px;
+}
+
+/* 留言作者與時間 */
+
 .diary-comment-time {
-  margin-top: 5px;
-  color: #9698B0;
-  font-size: 10px;
+  margin-top: 7px;
+  color: #A39BAD;
+  font-size: 11px;
+  line-height: 1.5;
   text-align: right;
 }
 
-.diary-comment-remove {
-  padding: 0 4px;
+/* 刪除留言 */
+
+.diary-interactions .diary-comment-remove {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
   border: none;
+  border-radius: 6px;
   background: transparent;
-  color: #9698B0;
-  font-size: 16px;
+  color: #A39BAD;
+  box-shadow: none;
+}
+
+.diary-comment-remove:hover {
+  background: #EDE6F3;
 }
 
 .diary-comment-empty {
-  padding: 8px 0;
+  padding: 12px 0;
   text-align: center;
   font-size: 11px;
-  color: #9698B0;
+  color: #A39BAD;
 }
 
 /* 留言輸入框 */
@@ -4230,27 +4264,41 @@ nav button[data-page="profile"] {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  min-height: 52px;
-  margin: 10px 0 6px;
-  padding: 8px;
+  min-height: 65px;
+  margin: 12px 0 8px;
+  padding: 11px 12px;
   resize: vertical;
-  border: 1px solid #DCD8F0;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, .7);
+  border: 1px solid #E9E1EF;
+  border-radius: 12px;
+  background: #FFFFFF;
   color: #55536F;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 14px;
+  line-height: 1.7;
 }
+
+.diary-comment-area textarea::placeholder {
+  color: #B1A9BD;
+}
+
+.diary-comment-area textarea:focus {
+  outline: none;
+  border-color: #C9BDD9;
+}
+
+/* 送出留言 */
 
 .diary-interactions .diary-comment-send {
   display: block;
-  width: 100%;
-  padding: 7px;
+  width: auto;
+  margin-left: auto;
+  padding: 9px 15px;
   border: none;
-  border-radius: 9px;
-  background: #DCD8F0;
-  color: #7470A4;
-  font-size: 12px;
+  border-radius: 10px;
+  background: #EAE3F2;
+  color: #827096;
+  font-size: 13px;
+  box-shadow: none;
 }
 
 .diary-comment-send:disabled {
@@ -4446,17 +4494,6 @@ nav button[data-page="profile"] {
     font-size: 11px;
   }
 
-  /* 4. 編輯與刪除按鈕 */
-
-  .diary-note .diary-actions button {
-    width: 32px !important;
-    height: 32px !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    font-size: 17px !important;
-  }
 
   /* 5. 表情反應 */
 
@@ -4487,65 +4524,19 @@ nav button[data-page="profile"] {
     white-space: nowrap;
   }
 
-  /* 6. 留言區 */
+/* 6. 留言區 */
 
-  .diary-comment-area {
-    width: 100%;
-    min-width: 0;
-  }
+.diary-comment-content {
+  font-size: 13px;
+}
 
-  .diary-comment-list {
-    max-height: none;
-    overflow: visible;
-    gap: 8px;
-  }
+.diary-comment-area textarea {
+  font-size: 16px;
+}
 
-  .diary-comment-item {
-    padding: 10px 12px;
-    border-radius: 12px;
-    min-width: 0;
-  }
-
-  .diary-comment-header {
-    font-size: 12px;
-  }
-
-  .diary-comment-content {
-    font-size: 14px;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
-  }
-
-  .diary-comment-time {
-    font-size: 11px;
-  }
-
-  .diary-interactions .diary-comment-remove {
-    width: 28px !important;
-    height: 28px !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    font-size: 18px !important;
-    background: transparent;
-    border: none;
-  }
-
-  .diary-comment-area textarea {
-    width: 100%;
-    min-width: 0;
-    min-height: 65px;
-    font-size: 16px;
-    padding: 10px;
-  }
-
-  .diary-interactions .diary-comment-send {
-    width: 100%;
-    min-height: 40px;
-    font-size: 14px;
-  }
-
+.diary-interactions .diary-comment-send {
+  min-height: 36px;
+}
   /* 7. 圖片與影片 */
 
   main img,
@@ -4554,10 +4545,10 @@ nav button[data-page="profile"] {
     max-width: 100%;
   }
 
-  .diary-note-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
+.diary-note-gallery {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
 
   .diary-polaroid {
     min-width: 0;
@@ -4610,63 +4601,19 @@ nav button[data-page="profile"] {
   display: none;
 }
 /* ===================================
-   生活日記・圖片顯示美化
-=================================== */
 
-.diary-note-gallery {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  gap: 10px;
-  width: 100%;
-  margin: 12px 0;
-}
-
-.diary-note .diary-polaroid {
-  width: 100%;
-  min-width: 0;
-  height: auto !important;
-  aspect-ratio: auto !important;
-  padding: 0 !important;
-  margin: 0;
-  background: transparent !important;
-  border: none !important;
-  border-radius: 8px;
-  box-shadow: none !important;
-  transform: none !important;
-  overflow: hidden;
-}
-
-.diary-note .diary-polaroid img,
-.diary-note .diary-note-gallery img {
-  display: block;
-  width: 100% !important;
-  height: auto !important;
-  max-width: 100%;
-  max-height: none !important;
-  aspect-ratio: auto !important;
-  object-fit: contain !important;
-  border-radius: 8px;
-  margin: 0 auto;
-}
 /* ===================================
    生活便條・極簡線條風格
 =================================== */
 
-/* 移除編輯區前後分隔線 */
-.diary-note .diary-actions,
-.diary-note .diary-interactions {
-  border-top: none !important;
-  border-bottom: none !important;
-  padding-top: 0 !important;
-  margin-top: 10px;
-}
+/* 奶霧手帳・互動區分隔線 */
 
-/* 編輯與刪除按鈕 */
-.diary-note .diary-actions button {
-  background: transparent !important;
-  color: #8583A6;
-  box-shadow: none;
+.diary-note .diary-interactions {
+  border-top: 1px dashed #E6DFEE;
+  margin-top: 10px;
+  padding-top: 10px;
 }
+  
 
 /* 表情與留言按鈕 */
 .diary-note .diary-reaction-button,
@@ -6545,13 +6492,7 @@ commentButton.innerHTML =
         ? currentNickname
         : currentNickname === '咪' ? '汪' : '咪';
 
-      const author = document.createElement('span');
 
-      author.textContent =
-        (nickname === '咪' ? '🐱 ' : '🐶 ') +
-        nickname;
-
-      header.appendChild(author);
 
       if (comment.user_id === userId) {
 
@@ -6559,7 +6500,22 @@ commentButton.innerHTML =
 
         remove.type = 'button';
         remove.className = 'diary-comment-remove';
-        remove.textContent = '×';
+ remove.innerHTML = `
+  <svg width="14" height="14"
+       viewBox="0 0 24 24"
+       fill="none"
+       stroke="currentColor"
+       stroke-width="1.5"
+       stroke-linecap="round"
+       stroke-linejoin="round">
+    <path d="M3 6h18"/>
+    <path d="M9 6V3h6v3"/>
+    <path d="M5 6l1 15h12l1-15"/>
+    <path d="M10 10v7M14 10v7"/>
+  </svg>
+`;
+
+remove.setAttribute('aria-label', '刪除留言');
         remove.title = '刪除留言';
 
         remove.addEventListener('click', async () => {
@@ -6599,17 +6555,27 @@ commentButton.innerHTML =
       const time = document.createElement('div');
       time.className = 'diary-comment-time';
 
-      time.textContent = new Date(
-        comment.created_at
-      ).toLocaleString('zh-TW', {
-        timeZone: 'Asia/Taipei',
-        month: 'numeric',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      });
+const commentDate = new Date(
+  comment.created_at
+);
 
+const commentDateText =
+  commentDate.toLocaleDateString('zh-TW', {
+    timeZone: 'Asia/Taipei',
+    month: '2-digit',
+    day: '2-digit'
+  }).replaceAll('/', '.');
+
+const commentTimeText =
+  commentDate.toLocaleTimeString('zh-TW', {
+    timeZone: 'Asia/Taipei',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  });
+
+time.textContent =
+  `${nickname} · ${commentDateText} ${commentTimeText}`;
       item.append(header, content, time);
 
       commentList.appendChild(item);
