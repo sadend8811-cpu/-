@@ -6275,6 +6275,81 @@ function diaryOutlineIcon(emoji) {
 
   const icons = {
 
+    // 喜歡：愛心
+    '💜': `
+      <path d="M12 20
+      L4.5 12.5
+      C-2 6 7 0 12 7
+      C17 0 26 6 19.5 12.5
+      Z"/>
+    `,
+
+    // 心動：雙愛心
+    '🥰': `
+      <path d="M10 21
+      L3 14
+      C-2 9 5 4 10 9
+      C15 4 22 9 17 14 Z"/>
+      <path d="M16 6
+      C12 2 17 -1 19 3
+      C22 0 26 4 22 7
+      L19 10"/>
+    `,
+
+    // 開心：簡約微笑
+    '🤣': `
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M7 10 Q8.5 8 10 10"/>
+      <path d="M14 10 Q15.5 8 17 10"/>
+      <path d="M7 14 Q12 20 17 14"/>
+    `,
+
+    // 抱抱：雙手捧心
+    '🫂': `
+      <path d="M12 12 L8 8
+      C5 4 10 2 12 5
+      C14 2 19 4 16 8 Z"/>
+      <path d="M3 12 V17 L9 21"/>
+      <path d="M21 12 V17 L15 21"/>
+      <path d="M3 12 Q5 10 7 13
+      L10 16 V21"/>
+      <path d="M21 12 Q19 10 17 13
+      L14 16 V21"/>
+    `,
+
+    // 親親：唇形
+    '😘': `
+      <path d="M2 12
+      Q7 5 12 9
+      Q17 5 22 12
+      Q12 23 2 12 Z"/>
+      <path d="M2 12 Q12 15 22 12"/>
+    `,
+
+    // 留言：對話框
+    '💬': `
+      <path d="M20 11
+      A8 8 0 0 1 12 19
+      H8 L3 22 L4 16
+      A8 8 0 1 1 20 11 Z"/>
+    `
+
+  };
+
+  return `
+    <svg
+      class="diary-outline-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      ${icons[emoji] || ''}
+    </svg>
+  `;
+
+}
+
+  const icons = {
+
     '💜': `
       <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7
       10.9 4.6a5.5 5.5 0 0 0-7.8 7.8L12 21
@@ -6343,7 +6418,9 @@ function createDiaryInteractions(entry) {
   const commentButton = document.createElement('button');
   commentButton.type = 'button';
   commentButton.className = 'diary-comment-toggle';
-  commentButton.textContent = '💬 …';
+commentButton.innerHTML =
+  diaryOutlineIcon('💬') +
+  `<span>${commentRows.length}</span>`;
 
   const commentArea = document.createElement('div');
   commentArea.className = 'diary-comment-area';
