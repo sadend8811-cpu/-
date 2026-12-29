@@ -4669,6 +4669,45 @@ nav button[data-page="profile"] {
 .diary-entry h3:empty {
   display: none;
 }
+/* ===================================
+   生活日記・圖片顯示美化
+=================================== */
+
+.diary-note-gallery {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 10px;
+  width: 100%;
+  margin: 12px 0;
+}
+
+.diary-note .diary-polaroid {
+  width: 100%;
+  min-width: 0;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  padding: 0 !important;
+  margin: 0;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 8px;
+  box-shadow: none !important;
+  transform: none !important;
+  overflow: hidden;
+}
+
+.diary-note .diary-polaroid img,
+.diary-note .diary-note-gallery img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100%;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  border-radius: 8px;
+  margin: 0 auto;
+}
 </style>
 </head>
 <body>
