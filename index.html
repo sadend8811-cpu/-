@@ -4428,6 +4428,243 @@ nav button[data-page="profile"] {
 
 }
 
+/* ===================================
+   手機版 RWD 統一排版修正
+=================================== */
+
+@media screen and (max-width: 600px) {
+
+  /* 1. 防止頁面橫向溢出 */
+
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  #site-content,
+  main,
+  .page {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  main {
+    margin: 20px auto;
+    padding: 0 12px 110px;
+  }
+
+  /* 2. 卡片與表單 */
+
+  .card,
+  .diary-form,
+  .diary-list,
+  .future-panel,
+  .profile-panel {
+    min-width: 0;
+    max-width: 100%;
+    padding: 14px;
+    box-sizing: border-box;
+  }
+
+  /* 3. 生活便條改為單欄 */
+
+  #diary-entries,
+  .diary-note-wall {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-count: 1;
+    gap: 22px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .diary-note-wall .diary-note {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 20px 14px 16px;
+    margin: 0;
+  }
+
+  .diary-note-wall .diary-note h3 {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .diary-note .diary-body {
+    font-size: 15px;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+  }
+
+  .diary-note .diary-meta {
+    font-size: 12px;
+  }
+
+  /* 4. 編輯與刪除按鈕 */
+
+  .diary-note .diary-actions button {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 17px !important;
+  }
+
+  /* 5. 表情反應 */
+
+  .diary-interaction-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .diary-reactions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .diary-interactions .diary-reaction-button,
+  .diary-interactions .diary-comment-toggle {
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 32px !important;
+    padding: 5px 8px !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  /* 6. 留言區 */
+
+  .diary-comment-area {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .diary-comment-list {
+    max-height: none;
+    overflow: visible;
+    gap: 8px;
+  }
+
+  .diary-comment-item {
+    padding: 10px 12px;
+    border-radius: 12px;
+    min-width: 0;
+  }
+
+  .diary-comment-header {
+    font-size: 12px;
+  }
+
+  .diary-comment-content {
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+
+  .diary-comment-time {
+    font-size: 11px;
+  }
+
+  .diary-interactions .diary-comment-remove {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 18px !important;
+    background: transparent;
+    border: none;
+  }
+
+  .diary-comment-area textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 65px;
+    font-size: 16px;
+    padding: 10px;
+  }
+
+  .diary-interactions .diary-comment-send {
+    width: 100%;
+    min-height: 40px;
+    font-size: 14px;
+  }
+
+  /* 7. 圖片與影片 */
+
+  main img,
+  main video,
+  main iframe {
+    max-width: 100%;
+  }
+
+  .diary-note-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .diary-polaroid {
+    min-width: 0;
+  }
+
+  /* 8. 底部六格導覽列 */
+
+  nav {
+    position: fixed;
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    transform: none;
+    width: auto !important;
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+    padding: 6px;
+    border-radius: 20px;
+    box-sizing: border-box;
+  }
+
+  nav button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 52px;
+    padding: 7px 0 !important;
+    margin: 0 !important;
+    gap: 3px;
+    border-radius: 12px;
+  }
+
+  nav .nav-icon {
+    font-size: 21px;
+    line-height: 26px;
+  }
+
+  nav .nav-label {
+    font-size: 10px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+
+}
+
 </style>
 </head>
 <body>
