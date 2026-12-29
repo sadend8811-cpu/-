@@ -3938,237 +3938,177 @@ nav button[data-page="profile"] {
 }
   
 /* ===================================
-   柴米油鹽醬醋茶：生活便條牆
+   柴米油鹽醬醋茶：奶霧手帳風
 =================================== */
-
-.diary-note-wall {
-  display: block;
-  column-count: 2;
-  column-gap: 16px;
-  padding: 14px 0;
-}
-
-/* 便條紙 */
-
-.diary-note-wall .diary-note {
-  position: relative;
-  display: inline-block;
-  box-sizing: border-box;
-  width: 100%;
-  break-inside: avoid;
-  margin: 12px 0 18px;
-  padding: 20px 16px 14px;
-  background: var(--note-color, #E8E2F5);
-  border: none;
-  border-radius: 4px 6px 12px 5px;
-  box-shadow: 1px 4px 9px rgba(100, 105, 150, .09);
-  text-align: left;
-  overflow: visible;
-  vertical-align: top;
-  transition: box-shadow .2s ease;
-}
-
-.diary-note-wall .diary-note:hover {
-  box-shadow: 2px 6px 14px rgba(100, 105, 150, .14);
-}
-
-/* 紙膠帶 */
-
-.diary-note::before {
-  content: '';
-  position: absolute;
-  width: 52px;
-  height: 17px;
-  top: -8px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-3deg);
-  background: var(--tape-color, #CDC2E6);
-  opacity: .85;
-  pointer-events: none;
-}
-
-.diary-note:nth-child(even)::before {
-  transform: translateX(-50%) rotate(3deg);
-}
-
-/* 作者與日期 */
-
-.diary-note .diary-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin: 0 0 12px;
-  color: #8588A5;
-  font-size: 11px;
-}
-
-/* 便條標題 */
-
-.diary-note-wall .diary-note h3 {
-  margin: 0 0 9px;
-  color: #55536F;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-/* 便條文字 */
-
-.diary-note .diary-body {
-  color: #666982;
-  font-size: 13px;
-  line-height: 1.85;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-/* 拍立得相片 */
-
-.diary-note-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.diary-polaroid {
-  min-width: 0;
-  padding: 5px 5px 12px;
-  background: #FFFEFF;
-  border-radius: 2px;
-  box-shadow: 1px 2px 5px rgba(100, 105, 150, .12);
-}
-
-.diary-polaroid:only-child {
-  grid-column: 1 / -1;
-}
-
-.diary-polaroid img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  cursor: pointer;
-  border-radius: 1px;
-}
-
-/* 小巧編輯按鈕 */
-
-.diary-note .diary-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 7px;
-  margin-top: 12px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(116, 121, 155, .12);
-}
-
-.diary-note .diary-actions button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 27px;
-  height: 27px;
-  min-width: 0;
-  padding: 0;
-  margin: 0;
-  border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, .45);
-  color: #8585A3;
-  font-size: 17px;
-  line-height: 1;
-}
-
-.diary-note .diary-actions button:hover {
-  background: rgba(255, 255, 255, .85);
-}
-
-/* 手機維持雙欄 */
-
-@media (max-width: 600px) {
-
-  .diary-note-wall {
-    column-gap: 10px;
-  }
-
-  .diary-note-wall .diary-note {
-    padding: 18px 11px 12px;
-    margin-bottom: 14px;
-  }
-
-  .diary-note-wall .diary-note h3 {
-    font-size: 14px;
-  }
-
-  .diary-note .diary-body {
-    font-size: 12px;
-    line-height: 1.8;
-  }
-
-  .diary-note .diary-meta {
-    font-size: 10px;
-  }
-
-  .diary-note::before {
-    width: 40px;
-    height: 14px;
-  }
-
-  .diary-note-gallery {
-    gap: 5px;
-  }
-
-}
-
-/* 極窄螢幕才切換單欄 */
-
-@media (max-width: 320px) {
-
-  .diary-note-wall {
-    column-count: 1;
-  }
-
-}
-/* 修正生活便條雙欄排列 */
 
 .diary-note-wall {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  column-count: auto;
-  gap: 24px 16px;
-  padding: 20px 0;
+  gap: 16px;
+  padding: 14px 0;
 }
 
+/* 奶霧手帳卡片 */
+
 .diary-note-wall .diary-note {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 17px 15px;
+  background: #FFFDFD;
+  border: 1px solid #E9E1EF;
+  border-radius: 21px;
+  box-shadow: 0 5px 16px rgba(117, 99, 140, .045);
+  text-align: left;
+  transition: box-shadow .2s ease;
+}
+
+/* 作者與日期 */
+
+.diary-note .diary-meta {
   display: block;
   width: 100%;
-  min-width: 0;
-  margin: 0;
+  margin: 14px 0 8px;
+  padding: 0;
+  border: none;
+  color: #A39BAD;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: right;
+  letter-spacing: .2px;
 }
+/* 日記標題 */
+
+.diary-note-wall .diary-note h3 {
+  margin: 14px 0 8px;
+  color: #55536F;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* 日記內文 */
+
+.diary-note .diary-body {
+  color: #666982;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 手帳照片 */
+
+.diary-note-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 14px 0 5px;
+}
+
+.diary-note .diary-polaroid {
+  min-width: 0;
+  padding: 5px;
+  background: #F7F3F9;
+  border-radius: 13px;
+}
+
+.diary-note .diary-polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* 編輯與刪除 */
+
+.diary-note .diary-actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: block;
+  margin: 0;
+  z-index: 5;
+}
+
+.diary-note .diary-actions summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: #A39BAD;
+  cursor: pointer;
+  list-style: none;
+}
+
+.diary-note .diary-actions summary::-webkit-details-marker {
+  display: none;
+}
+
+.diary-note .diary-actions summary:hover {
+  background: #F0EAF6;
+}
+
+.diary-note .diary-action-menu {
+  position: absolute;
+  top: 33px;
+  right: 0;
+  display: grid;
+  gap: 3px;
+  min-width: 120px;
+  padding: 6px;
+  background: #FFFDFD;
+  border: 1px solid #E9E1EF;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(117, 99, 140, .12);
+}
+
+.diary-note .diary-action-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  height: auto;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #74708A;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.diary-note .diary-action-menu button:hover {
+  background: #F5F0F8;
+}
+
+.diary-note .diary-action-menu button:last-child {
+  color: #B9818D;
+}
+
+/* 避免文字與三點選單重疊 */
+
+.diary-note:has(.diary-actions) > h3,
+.diary-note:has(.diary-actions) > .diary-body:first-child {
+  padding-right: 30px;
+}
+/* 手機版單欄 */
 
 @media (max-width: 600px) {
   .diary-note-wall {
-    gap: 20px 10px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
   }
 }
-
-@media (max-width: 320px) {
-  .diary-note-wall {
-    grid-template-columns: 1fr;
-  }
-}
-
-  
-/* ===================================
-   生活便條：互動留言區
-=================================== */
-
 .diary-interactions {
   margin-top: 12px;
   padding-top: 10px;
@@ -4503,7 +4443,7 @@ nav button[data-page="profile"] {
   }
 
   .diary-note .diary-meta {
-    font-size: 12px;
+    font-size: 11px;
   }
 
   /* 4. 編輯與刪除按鈕 */
@@ -6845,26 +6785,26 @@ async function loadDiaryEntries() {
       '--tape-color', tapes[colorIndex]
     );
 
-    // 作者與日期
+// 作者與日期：右下角簡約版
 
-    const meta = document.createElement('div');
-    meta.className = 'diary-meta';
+const meta = document.createElement('div');
+meta.className = 'diary-meta';
 
-    const author = document.createElement('span');
+const nickname = entry.author_nickname || '我們';
 
-    const nickname = entry.author_nickname || '我們';
+const dateText = entry.entry_date.replaceAll('-', '.');
 
-    author.textContent =
-      (nickname === '咪' ? '🐱 ' :
-       nickname === '汪' ? '🐶 ' : '♡ ') +
-      nickname;
+const timeText = entry.created_at
+  ? new Date(entry.created_at).toLocaleTimeString('zh-TW', {
+      timeZone: 'Asia/Taipei',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    })
+  : '';
 
-    const date = document.createElement('span');
-
-    date.textContent =
-      entry.entry_date.replaceAll('-', '.');
-
-    meta.append(author, date);
+meta.textContent =
+  `${nickname} · ${dateText}${timeText ? ' ' + timeText : ''}`;
 
     // 標題
 
@@ -6877,7 +6817,11 @@ async function loadDiaryEntries() {
     body.className = 'diary-body';
     body.textContent = entry.content;
 
-    article.append(meta, title, body);
+if (entry.title?.trim()) {
+  article.appendChild(title);
+}
+
+article.appendChild(body);
 
     // 拍立得照片
 
@@ -6923,18 +6867,46 @@ async function loadDiaryEntries() {
       article.appendChild(gallery);
 
     }
-
+article.appendChild(meta);
     // 作者專屬操作
 
     if (entry.user_id === userId) {
 
-      const actions = document.createElement('div');
-      actions.className = 'diary-actions';
+const actions = document.createElement('details');
+actions.className = 'diary-actions';
+
+const menuToggle = document.createElement('summary');
+
+menuToggle.setAttribute('aria-label', '更多操作');
+
+menuToggle.innerHTML = `
+  <svg width="20" height="20"
+       viewBox="0 0 24 24"
+       fill="currentColor">
+    <circle cx="5" cy="12" r="1.5"/>
+    <circle cx="12" cy="12" r="1.5"/>
+    <circle cx="19" cy="12" r="1.5"/>
+  </svg>
+`;
+
+const menu = document.createElement('div');
+menu.className = 'diary-action-menu';
 
       const editButton = document.createElement('button');
 
       editButton.type = 'button';
-      editButton.textContent = '✎';
+      editButton.innerHTML = `
+  <svg width="15" height="15"
+       viewBox="0 0 24 24"
+       fill="none" stroke="currentColor"
+       stroke-width="1.5"
+       stroke-linecap="round"
+       stroke-linejoin="round">
+    <path d="m16 3 5 5-13 13H3v-5L16 3z"/>
+    <path d="m13 6 5 5"/>
+  </svg>
+  編輯日記
+`;
       editButton.title = '編輯便條';
       editButton.setAttribute('aria-label', '編輯便條');
 
@@ -6954,10 +6926,10 @@ async function loadDiaryEntries() {
 
         if (newContent === null) return;
 
-        if (!newTitle.trim() || !newContent.trim()) {
-          alert('標題和內容不能留空喔！');
-          return;
-        }
+if (!newContent.trim()) {
+  alert('日記內容不能留空喔！');
+  return;
+}
 
         const { error } = await supabase
           .from('diary_entries')
@@ -7044,8 +7016,16 @@ async function loadDiaryEntries() {
 
       });
 
-      actions.append(editButton, deleteButton);
-      article.appendChild(actions);
+menu.append(editButton, deleteButton);
+actions.append(menuToggle, menu);
+
+menu.addEventListener('click', event => {
+  if (event.target.closest('button')) {
+    actions.open = false;
+  }
+});
+
+article.appendChild(actions);
 
     }
 
