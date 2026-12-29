@@ -6498,8 +6498,9 @@ button.setAttribute('aria-label', emoji);
 
   function renderComments() {
 
-    commentButton.textContent =
-      `💬 ${commentRows.length}`;
+commentButton.innerHTML =
+  diaryOutlineIcon('💬') +
+  `<span>${commentRows.length}</span>`;
 
     commentList.replaceChildren();
 
