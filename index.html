@@ -3936,6 +3936,205 @@ nav button[data-page="profile"] {
 .notification-expand:hover {
   color: var(--dark);
 }
+  
+/* ===================================
+   柴米油鹽醬醋茶：生活便條牆
+=================================== */
+
+.diary-note-wall {
+  display: block;
+  column-count: 2;
+  column-gap: 16px;
+  padding: 14px 0;
+}
+
+/* 便條紙 */
+
+.diary-note-wall .diary-note {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  width: 100%;
+  break-inside: avoid;
+  margin: 12px 0 18px;
+  padding: 20px 16px 14px;
+  background: var(--note-color, #E8E2F5);
+  border: none;
+  border-radius: 4px 6px 12px 5px;
+  box-shadow: 1px 4px 9px rgba(100, 105, 150, .09);
+  text-align: left;
+  overflow: visible;
+  vertical-align: top;
+  transition: box-shadow .2s ease;
+}
+
+.diary-note-wall .diary-note:hover {
+  box-shadow: 2px 6px 14px rgba(100, 105, 150, .14);
+}
+
+/* 紙膠帶 */
+
+.diary-note::before {
+  content: '';
+  position: absolute;
+  width: 52px;
+  height: 17px;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  background: var(--tape-color, #CDC2E6);
+  opacity: .85;
+  pointer-events: none;
+}
+
+.diary-note:nth-child(even)::before {
+  transform: translateX(-50%) rotate(3deg);
+}
+
+/* 作者與日期 */
+
+.diary-note .diary-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 12px;
+  color: #8588A5;
+  font-size: 11px;
+}
+
+/* 便條標題 */
+
+.diary-note-wall .diary-note h3 {
+  margin: 0 0 9px;
+  color: #55536F;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* 便條文字 */
+
+.diary-note .diary-body {
+  color: #666982;
+  font-size: 13px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 拍立得相片 */
+
+.diary-note-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.diary-polaroid {
+  min-width: 0;
+  padding: 5px 5px 12px;
+  background: #FFFEFF;
+  border-radius: 2px;
+  box-shadow: 1px 2px 5px rgba(100, 105, 150, .12);
+}
+
+.diary-polaroid:only-child {
+  grid-column: 1 / -1;
+}
+
+.diary-polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: 1px;
+}
+
+/* 小巧編輯按鈕 */
+
+.diary-note .diary-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(116, 121, 155, .12);
+}
+
+.diary-note .diary-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .45);
+  color: #8585A3;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.diary-note .diary-actions button:hover {
+  background: rgba(255, 255, 255, .85);
+}
+
+/* 手機維持雙欄 */
+
+@media (max-width: 600px) {
+
+  .diary-note-wall {
+    column-gap: 10px;
+  }
+
+  .diary-note-wall .diary-note {
+    padding: 18px 11px 12px;
+    margin-bottom: 14px;
+  }
+
+  .diary-note-wall .diary-note h3 {
+    font-size: 14px;
+  }
+
+  .diary-note .diary-body {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .diary-note .diary-meta {
+    font-size: 10px;
+  }
+
+  .diary-note::before {
+    width: 40px;
+    height: 14px;
+  }
+
+  .diary-note-gallery {
+    gap: 5px;
+  }
+
+}
+
+/* 極窄螢幕才切換單欄 */
+
+@media (max-width: 320px) {
+
+  .diary-note-wall {
+    column-count: 1;
+  }
+
+}
+
 </style>
 </head>
 <body>
@@ -4610,7 +4809,7 @@ nav button[data-page="profile"] {
   </div>
 
   <div class="profile-panel">
-   <div class="profile-notification-heading">
+ <div class="profile-notification-heading">
 
   <h3>🔔 生活通知</h3>
 
@@ -4630,23 +4829,17 @@ nav button[data-page="profile"] {
 
 </div>
 
-  <h3>🔔 生活通知</h3>
-
-  <button type="button"
-    id="profile-read-all"
-    disabled>
-    全部標為已讀
-  </button>
+<div id="profile-notifications">
+  目前沒有新通知 ♡
+</div>
 
 </div>
-    <div id="profile-notifications">
-      目前沒有新通知
-    </div>
-  </div>
+
 <button type="button"
   id="profile-logout-button">
   登出帳號
 </button>
+
 </section>
 <section class="page" id="future">
   <div class="eyebrow">OUR FUTURE</div>
@@ -5449,8 +5642,15 @@ const diaryMessage = document.getElementById('diary-message');
 const diaryEntries = document.getElementById('diary-entries');
 
 // 讀取兩個人的共同日記
+
 async function loadDiaryEntries() {
-  diaryEntries.innerHTML = '<p>日記載入中 ♡</p>';
+
+  const userId = currentUserId;
+
+  if (!userId) return;
+
+  diaryEntries.classList.add('diary-note-wall');
+  diaryEntries.textContent = '正在整理生活便條 ♡';
 
   const { data, error } = await supabase
     .from('diary_entries')
@@ -5458,161 +5658,269 @@ async function loadDiaryEntries() {
     .order('entry_date', { ascending: false })
     .order('created_at', { ascending: false });
 
+  if (currentUserId !== userId) return;
+
   if (error) {
-    diaryEntries.textContent = '日記讀取失敗：' + error.message;
+    diaryEntries.textContent =
+      '日記讀取失敗：' + error.message;
     return;
   }
 
   diaryEntries.replaceChildren();
 
   if (!data || data.length === 0) {
-    diaryEntries.textContent = '還沒有日記，來寫下第一篇回憶吧 ♡';
+    diaryEntries.textContent =
+      '還沒有生活便條，留下第一張小紙條吧 ♡';
     return;
   }
 
   data.forEach(entry => {
+
     const article = document.createElement('article');
-    article.className = 'diary-entry';
+
+    article.className = 'diary-entry diary-note';
+
+    // 固定便條顏色
+
+    const colors = [
+      '#E8E2F5',
+      '#E0E9F5',
+      '#E2DDF1',
+      '#E3E7F3',
+      '#E5EFF6'
+    ];
+
+    const tapes = [
+      '#CDC2E6',
+      '#BDCEE5',
+      '#C8BEDF',
+      '#C5CBE1',
+      '#C2D7E6'
+    ];
+
+    const colorIndex = Array.from(entry.id)
+      .reduce((sum, char) =>
+        sum + char.charCodeAt(0), 0
+      ) % colors.length;
+
+    article.style.setProperty(
+      '--note-color', colors[colorIndex]
+    );
+
+    article.style.setProperty(
+      '--tape-color', tapes[colorIndex]
+    );
+
+    // 作者與日期
+
+    const meta = document.createElement('div');
+    meta.className = 'diary-meta';
+
+    const author = document.createElement('span');
+
+    const nickname = entry.author_nickname || '我們';
+
+    author.textContent =
+      (nickname === '咪' ? '🐱 ' :
+       nickname === '汪' ? '🐶 ' : '♡ ') +
+      nickname;
+
+    const date = document.createElement('span');
+
+    date.textContent =
+      entry.entry_date.replaceAll('-', '.');
+
+    meta.append(author, date);
+
+    // 標題
 
     const title = document.createElement('h3');
     title.textContent = entry.title;
 
-    const meta = document.createElement('div');
-    meta.className = 'diary-meta';
-    meta.textContent =
-      `${entry.entry_date} · ${entry.author_nickname || '我們'}`;
+    // 便條內容
 
     const body = document.createElement('div');
     body.className = 'diary-body';
     body.textContent = entry.content;
 
-    article.append(title, meta, body);
+    article.append(meta, title, body);
 
-    
-      // 顯示日記照片
-      if (entry.photo_paths && entry.photo_paths.length > 0) {
-        const gallery = document.createElement('div');
+    // 拍立得照片
 
-        gallery.style.display = 'flex';
-        gallery.style.flexWrap = 'wrap';
-        gallery.style.gap = '10px';
-        gallery.style.marginTop = '15px';
+    if (entry.photo_paths?.length) {
 
-        entry.photo_paths.forEach(async path => {
-          const { data, error } = await supabase.storage
-            .from('diary-photos')
-            .createSignedUrl(path, 3600);
+      const gallery = document.createElement('div');
+      gallery.className = 'diary-note-gallery';
 
-          if (error || !data) return;
+      entry.photo_paths.forEach(async path => {
 
-          const img = document.createElement('img');
+        const { data, error } = await supabase.storage
+          .from('diary-photos')
+          .createSignedUrl(path, 3600);
 
-          img.src = data.signedUrl;
-          img.alt = '日記照片';
-          img.style.width = '140px';
-          img.style.height = '140px';
-          img.style.objectFit = 'cover';
-          img.style.borderRadius = '12px';
-          img.style.cursor = 'pointer';
+        if (
+          error || !data ||
+          currentUserId !== userId ||
+          !article.isConnected
+        ) return;
 
-          img.addEventListener('click', () => {
-            window.open(data.signedUrl, '_blank', 'noopener,noreferrer');
-          });
+        const photo = document.createElement('div');
+        photo.className = 'diary-polaroid';
 
-          gallery.appendChild(img);
+        const img = document.createElement('img');
+
+        img.src = data.signedUrl;
+        img.alt = '生活回憶';
+        img.loading = 'lazy';
+
+        img.addEventListener('click', () => {
+          window.open(
+            data.signedUrl,
+            '_blank',
+            'noopener,noreferrer'
+          );
         });
 
-        article.appendChild(gallery);
-      }
+        photo.appendChild(img);
+        gallery.appendChild(photo);
 
+      });
 
-      // 只有日記作者能看到編輯與刪除按鈕
-      if (entry.user_id === currentUserId) {
-        const actions = document.createElement('div');
-        actions.className = 'diary-actions';
+      article.appendChild(gallery);
 
-        // 編輯按鈕
-        const editButton = document.createElement('button');
-        editButton.textContent = '編輯 ♡';
-
-        editButton.addEventListener('click', async () => {
-          const newTitle = prompt('修改日記標題：', entry.title);
-          if (newTitle === null) return;
-
-          const newContent = prompt('修改日記內容：', entry.content);
-          if (newContent === null) return;
-
-          if (!newTitle.trim() || !newContent.trim()) {
-            alert('標題和內容不能留空喔！');
-            return;
-          }
-
-          const { error } = await supabase
-            .from('diary_entries')
-            .update({
-              title: newTitle.trim(),
-              content: newContent.trim()
-            })
-            .eq('id', entry.id)
-            .eq('user_id', currentUserId);
-
-          if (error) {
-            alert('修改失敗：' + error.message);
-            return;
-          }
-
-          await loadDiaryEntries();
-        });
-
-        // 刪除按鈕
-        const deleteButton = document.createElement('button');
-        deleteButton.textContent = '刪除';
-
-       
-deleteButton.addEventListener('click', async () => {
-  if (!confirm('確定要刪除這篇日記與所有附加照片嗎？')) return;
-
-  deleteButton.disabled = true;
-
-  const { data, error } = await supabase
-    .from('diary_entries')
-    .delete()
-    .eq('id', entry.id)
-    .eq('user_id', currentUserId)
-    .select('id');
-
-  if (error || !data || data.length === 0) {
-    alert('日記刪除失敗：' + (error?.message || '沒有刪除權限'));
-    deleteButton.disabled = false;
-    return;
-  }
-
-  const ownPaths = (entry.photo_paths || []).filter(
-    path => path.startsWith(`${currentUserId}/`)
-  );
-
-  if (ownPaths.length > 0) {
-    const { error: photoError } = await supabase.storage
-      .from('diary-photos')
-      .remove(ownPaths);
-
-    if (photoError) {
-      alert('日記已刪除，但照片清除失敗：' + photoError.message);
     }
-  }
 
-  await loadDiaryEntries();
-});
+    // 作者專屬操作
 
-        actions.append(editButton, deleteButton);
-        article.appendChild(actions);
-      }
+    if (entry.user_id === userId) {
+
+      const actions = document.createElement('div');
+      actions.className = 'diary-actions';
+
+      const editButton = document.createElement('button');
+
+      editButton.type = 'button';
+      editButton.textContent = '✎';
+      editButton.title = '編輯便條';
+      editButton.setAttribute('aria-label', '編輯便條');
+
+      editButton.addEventListener('click', async () => {
+
+        if (currentUserId !== userId) return;
+
+        const newTitle = prompt(
+          '修改便條標題：', entry.title
+        );
+
+        if (newTitle === null) return;
+
+        const newContent = prompt(
+          '修改便條內容：', entry.content
+        );
+
+        if (newContent === null) return;
+
+        if (!newTitle.trim() || !newContent.trim()) {
+          alert('標題和內容不能留空喔！');
+          return;
+        }
+
+        const { error } = await supabase
+          .from('diary_entries')
+          .update({
+            title: newTitle.trim(),
+            content: newContent.trim()
+          })
+          .eq('id', entry.id)
+          .eq('user_id', userId);
+
+        if (currentUserId !== userId) return;
+
+        if (error) {
+          alert('修改失敗：' + error.message);
+          return;
+        }
+
+        await loadDiaryEntries();
+
+      });
+
+      const deleteButton = document.createElement('button');
+
+      deleteButton.type = 'button';
+      deleteButton.textContent = '×';
+      deleteButton.title = '刪除便條';
+      deleteButton.setAttribute('aria-label', '刪除便條');
+
+      deleteButton.addEventListener('click', async () => {
+
+        if (currentUserId !== userId) return;
+
+        if (!confirm(
+          '確定要刪除這張便條與所有附加照片嗎？'
+        )) return;
+
+        deleteButton.disabled = true;
+
+        const { data, error } = await supabase
+          .from('diary_entries')
+          .delete()
+          .eq('id', entry.id)
+          .eq('user_id', userId)
+          .select('id');
+
+        if (currentUserId !== userId) return;
+
+        if (error || !data || data.length === 0) {
+
+          alert(
+            '便條刪除失敗：' +
+            (error?.message || '沒有刪除權限')
+          );
+
+          deleteButton.disabled = false;
+          return;
+
+        }
+
+        const ownPaths = (entry.photo_paths || [])
+          .filter(path =>
+            path.startsWith(`${userId}/`)
+          );
+
+        if (ownPaths.length > 0) {
+
+          const { error: photoError } =
+            await supabase.storage
+              .from('diary-photos')
+              .remove(ownPaths);
+
+          if (photoError) {
+            alert(
+              '便條已刪除，但照片清除失敗：' +
+              photoError.message
+            );
+          }
+
+        }
+
+        if (currentUserId === userId) {
+          await loadDiaryEntries();
+        }
+
+      });
+
+      actions.append(editButton, deleteButton);
+      article.appendChild(actions);
+
+    }
 
     diaryEntries.appendChild(article);
+
   });
+
 }
 
-async function uploadDiaryPhotos() {
   const files = Array.from(diaryImages.files);
   const paths = [];
 
@@ -9020,7 +9328,16 @@ function renderCinemaStatistics() {
 
     panel.className = 'cinema-stats';
 
-cinema.querySelector('.intro').after(panel);
+    const notificationHeading = document.querySelector(
+      '.profile-notification-heading'
+    );
+
+    const notificationCard =
+      notificationHeading?.parentElement;
+
+    if (!notificationCard) return;
+
+    notificationCard.before(panel);
 
   }
 
