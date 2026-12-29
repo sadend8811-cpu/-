@@ -6235,60 +6235,7 @@ function diaryOutlineIcon(emoji) {
 
 }
 
-  const icons = {
 
-    '💜': `
-      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7
-      10.9 4.6a5.5 5.5 0 0 0-7.8 7.8L12 21
-      l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
-    `,
-
-    '🥰': `
-      <circle cx="12" cy="12" r="9"/>
-      <path d="M6 10q2-3 4 0M14 10q2-3 4 0"/>
-      <path d="M8 14q4 5 8 0"/>
-      <path d="M4 14h1M19 14h1"/>
-    `,
-
-    '🤣': `
-      <circle cx="12" cy="12" r="9"/>
-      <path d="m6 8 4 2-4 2M18 8l-4 2 4 2"/>
-      <path d="M7 14h10q-1 6-5 6t-5-6Z"/>
-    `,
-
-    '🫂': `
-      <circle cx="8" cy="7" r="3"/>
-      <circle cx="16" cy="7" r="3"/>
-      <path d="M3 20v-4a5 5 0 0 1 9-3
-      5 5 0 0 1 9 3v4"/>
-      <path d="m5 13 7 5 7-5"/>
-    `,
-
-    '😘': `
-      <circle cx="12" cy="12" r="9"/>
-      <path d="M6 10q2-3 4 0M15 9h3"/>
-      <path d="M10 13q5-2 3 1
-      3 2-2 4"/>
-    `,
-
-    '💬': `
-      <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5
-      H5l-3 2 1.5-6A8.5 8.5 0 1 1 21 11.5Z"/>
-    `
-
-  };
-
-  return `
-    <svg
-      class="diary-outline-icon"
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-    >
-      ${icons[emoji] || ''}
-    </svg>
-  `;
-
-}
 function createDiaryInteractions(entry) {
 
   const userId = currentUserId;
@@ -6307,7 +6254,7 @@ function createDiaryInteractions(entry) {
   commentButton.className = 'diary-comment-toggle';
 commentButton.innerHTML =
   diaryOutlineIcon('💬') +
-  `<span>${commentRows.length}</span>`;
+  '<span>0</span>';
 
   const commentArea = document.createElement('div');
   commentArea.className = 'diary-comment-area';
