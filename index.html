@@ -4345,6 +4345,89 @@ nav button[data-page="profile"] {
 
 }
 
+/* ===================================
+   咪汪電影院：外部作品連結
+=================================== */
+
+.cinema-external-links {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 16px 0;
+}
+
+.cinema-external-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 12px 4px;
+  background: #F0EEF9;
+  border: 1px solid #E2DEF1;
+  border-radius: 12px;
+  color: #7470A4;
+  text-decoration: none;
+  font-size: 12px;
+  text-align: center;
+  transition:
+    background .2s ease,
+    transform .2s ease;
+}
+
+.cinema-external-icon {
+  font-size: 22px;
+  line-height: 1.2;
+  color: #8983B8;
+}
+
+.cinema-external-link:hover {
+  background: #E3DEF3;
+  transform: translateY(-2px);
+}
+
+.cinema-external-link:active {
+  transform: scale(.97);
+}
+
+/* 動漫四個按鈕 */
+
+.cinema-external-links:has(
+  .cinema-external-link:nth-child(4)
+) {
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+}
+
+/* 尚未補充的簡介 */
+
+.cinema-description-pending {
+  color: #9698B0;
+  font-size: 12px;
+}
+
+/* 手機版 */
+
+@media (max-width: 600px) {
+
+  .cinema-external-links {
+    gap: 5px;
+    margin: 12px 0;
+  }
+
+  .cinema-external-link {
+    padding: 10px 3px;
+    font-size: 11px;
+  }
+
+  .cinema-external-icon {
+    font-size: 19px;
+  }
+
+}
+
 </style>
 </head>
 <body>
@@ -8473,12 +8556,108 @@ if (reviewPanel) {
 
   return container;
 }
+  
+// ===================================
+// 咪汪電影院：外部作品搜尋
+// ===================================
+
+function createCinemaExternalLinks(item) {
+
+  const panel = document.createElement('div');
+  panel.className = 'cinema-external-links';
+
+  const title = item.title || '';
+  const original = item.original_title || title;
+  const year = item.release_year || '';
+
+  const search = encodeURIComponent(
+    `${title} ${year}`.trim()
+  );
+
+  const originalSearch = encodeURIComponent(original);
+
+  const trailerSearch = encodeURIComponent(
+    `${title} ${year} ${
+      item.media_type === 'anime'
+        ? '動畫 PV 中文'
+        : '電影 中文預告'
+    }`.trim()
+  );
+
+  function addLink(icon, label, url) {
+
+    const link = document.createElement('a');
+
+    link.className = 'cinema-external-link';
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+
+    const symbol = document.createElement('span');
+    symbol.className = 'cinema-external-icon';
+    symbol.textContent = icon;
+
+    const text = document.createElement('span');
+    text.textContent = label;
+
+    link.append(symbol, text);
+
+    panel.appendChild(link);
+
+  }
+
+  // YouTube 預告片
+
+  addLink(
+    '▷',
+    '觀看預告',
+    `https://www.youtube.com/results?search_query=${trailerSearch}`
+  );
+
+  // TMDB 作品資訊
+
+  addLink(
+    'ⓘ',
+    '作品資訊',
+    `https://www.themoviedb.org/search?query=${originalSearch}&language=zh-TW`
+  );
+
+  // JustWatch 台灣串流平台
+
+  addLink(
+    '▣',
+    '哪裡能看',
+    `https://www.justwatch.com/tw/search?q=${search}`
+  );
+
+  // 動漫專屬搜尋
+
+  if (item.media_type === 'anime') {
+
+    const animeSearch = encodeURIComponent(
+      `site:ani.gamer.com.tw ${title}`
+    );
+
+    addLink(
+      '♡',
+      '動畫瘋',
+      `https://www.google.com/search?q=${animeSearch}`
+    );
+
+  }
+
+  return panel;
+
+}
+
+
+
 function createCinemaTicket(item) {
 
   const card = document.createElement('article');
 
- card.className = 'cinema-ticket';
-card.dataset.titleKey = item.key;
+  card.className = 'cinema-ticket';
+  card.dataset.titleKey = item.key;
 
   function addText(tag, className, text) {
 
@@ -8500,93 +8679,116 @@ card.dataset.titleKey = item.key;
   );
 
   addText('h3', '', item.title);
-if (item.is_custom) {
 
-  card.appendChild(createCinemaHearts(item, card));
+  // 內建片庫的詳細資料
 
-  card.appendChild(createCinemaWatchActions(item));
+  if (!item.is_custom) {
 
- card.appendChild(createCinemaProgress(item));
-card.appendChild(createCinemaReviewPanel(item));
+    addText(
+      'div',
+      'cinema-ticket-original',
+      item.original_title || ''
+    );
+
+    const duration = item.media_type === 'anime'
+      ? `每集約 ${item.duration_minutes} 分鐘`
+      : `${item.duration_minutes} 分鐘`;
+
+    addText(
+      'div',
+      'cinema-ticket-meta',
+      `${item.release_year} · ${item.region} · ${duration}`
+    );
+
+    addText(
+      'div',
+      'cinema-ticket-meta',
+      (item.genres || []).join(' / ')
+    );
+
+    const divider = document.createElement('div');
+
+    divider.className = 'cinema-ticket-divider';
+
+    card.appendChild(divider);
+
+    // 作品簡介
+
+    if (item.description?.trim()) {
+
+      addText(
+        'p',
+        'cinema-ticket-description',
+        item.description
+      );
+
+    } else {
+
+      addText(
+        'p',
+        'cinema-ticket-description cinema-description-pending',
+        '♡ 透過下方連結探索這部作品。'
+      );
+
+    }
+
+    // 動漫觀看時間推薦
+
+    if (
+      item.media_type === 'anime' &&
+      cinemaSelectedTime !== 'all'
+    ) {
+
+      const episodes = Math.floor(
+        Number(cinemaSelectedTime) /
+        item.duration_minutes
+      );
+
+      addText(
+        'p',
+        'cinema-ticket-meta',
+        `♡ 這段時間最多可看約 ${episodes} 集`
+      );
+
+    }
+
+  }
+
+  // 外部作品搜尋
+  // 內建及自訂作品皆適用
+
+  card.appendChild(
+    createCinemaExternalLinks(item)
+  );
+
+  // 雙人愛心
+
+  card.appendChild(
+    createCinemaHearts(item, card)
+  );
+
+  // 觀看狀態
+
+  card.appendChild(
+    createCinemaWatchActions(item)
+  );
+
+  // 動漫觀看進度
+
+  card.appendChild(
+    createCinemaProgress(item)
+  );
+
+  // 評分與心得
+
+  card.appendChild(
+    createCinemaReviewPanel(item)
+  );
 
   return card;
 
 }
-  addText(
-    'div',
-    'cinema-ticket-original',
-    item.original_title || ''
-  );
 
-  const duration = item.media_type === 'anime'
-    ? `每集約 ${item.duration_minutes} 分鐘`
-    : `${item.duration_minutes} 分鐘`;
-
-  addText(
-    'div',
-    'cinema-ticket-meta',
-    `${item.release_year} · ${item.region} · ${duration}`
-  );
-
-  addText(
-    'div',
-    'cinema-ticket-meta',
-    item.genres.join(' / ')
-  );
-
-  const divider = document.createElement('div');
-
-  divider.className = 'cinema-ticket-divider';
-
-  card.appendChild(divider);
-
-  addText(
-    'p',
-    'cinema-ticket-description',
-    item.description || ''
-  );
-
-  // 根據時間推薦動漫觀看集數
-
-  if (
-    item.media_type === 'anime' &&
-    cinemaSelectedTime !== 'all'
-  ) {
-
-    const episodes = Math.floor(
-      Number(cinemaSelectedTime) /
-      item.duration_minutes
-    );
-
-    addText(
-      'p',
-      'cinema-ticket-meta',
-      `♡ 這段時間最多可看約 ${episodes} 集`
-    );
-
-  }
-
-  // 加入雙人愛心標記
-
-card.appendChild(
-  createCinemaHearts(item, card)
-);
-
-card.appendChild(
-  createCinemaWatchActions(item)
-);
-
-card.appendChild(
-  createCinemaProgress(item)
-);
-
-card.appendChild(
-  createCinemaReviewPanel(item)
-);
-
-return card;
-
-}
 
 // ===================================
 // 咪汪電影院：雙向心動收藏區
