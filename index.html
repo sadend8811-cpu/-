@@ -2870,23 +2870,51 @@ footer {
 =================================== */
 
 #profile .cinema-stats {
+  width: 100%;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 20px;
-  margin: 18px 0;
+  border-radius: 16px;
+  margin: 0 auto 12px;
+  padding: 0;
+  box-shadow: 0 3px 12px rgba(116, 121, 155, .035);
   overflow: hidden;
 }
 
-#cinema .cinema-stats summary {
-  padding: 18px;
-  color: var(--brown);
-  font-size: 14px;
+#profile .cinema-stats > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 14px;
+  color: var(--dark);
+  font-size: 15px;
   font-weight: 600;
+  line-height: 1.5;
   cursor: pointer;
+  list-style: none;
+}
+
+#profile .cinema-stats > summary::-webkit-details-marker {
+  display: none;
+}
+
+#profile .cinema-stats > summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-right: 1.5px solid #9690A6;
+  border-bottom: 1.5px solid #9690A6;
+  transform: rotate(45deg);
+  transition: transform .2s ease;
+}
+
+#profile .cinema-stats[open] > summary::after {
+  transform: rotate(225deg);
 }
 
 #profile .cinema-stats-body {
-  padding: 8px 18px 22px;
+  padding: 0 14px 14px;
 }
 
 #profile .cinema-stats-total {
